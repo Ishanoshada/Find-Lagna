@@ -2,7 +2,7 @@
 
 Quick Sri Lankan lagna (ascendant) calculator — all methods, one page.
 
-🌐 Live: https://find-lagna.vercel.app
+🌐 Live: https://lagna.ishanoshada.com/
 
 ## Methods
 
