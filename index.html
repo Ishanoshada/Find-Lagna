@@ -122,7 +122,7 @@ th.sr{cursor:pointer;user-select:none}th.sr:hover{color:var(--q)}
 <form id="gf">
  <div id="gsel"></div>
  <label><span class="t" data-en="From year" data-si="සිට වර්ෂය"></span><input type="number" id="yfrom" value="1945" min="1900" max="2050"></label>
- <label><span class="t" data-en="To year" data-si="දක්වා වර්ෂය"></span><input type="number" id="yto" value="2025" min="1900" max="2050"></label>
+ <label><span class="t" data-en="To year" data-si="දක්වා වර්ෂය"></span><input type="number" id="yto" value="2030" min="1900" max="2050"></label>
  <button type="submit" class="go t" data-en="Find date and lagna" data-si="දිනය සහ ලග්නය සොයන්න"></button>
 </form>
 <div class="bar" id="rbar"></div>
@@ -597,14 +597,21 @@ function rvCalc(){
  RVLAST={inp,out};rvRender()}
 
 function rvRender(){
- if(!RVLAST)return;const {inp,out}=RVLAST,ks=Object.keys(out);
+ if(!RVLAST)return;const {inp,out}=RVLAST;
+ const ks=Object.keys(out).sort((a,b)=>{
+  const ta=out[a].ranked[0],tb=out[b].ranked[0];
+  const sa=ta&&ta.v.n?ta.v.ok/ta.v.n:-1;
+  const sb=tb&&tb.v.n?tb.v.ok/tb.v.n:-1;
+  if(sb!==sa)return sb-sa;
+  return (RV.acc[b][0]||0)-(RV.acc[a][0]||0);
+ });
  const memo={M1:"6 + 3",M2:"4 + 3",M3:"4 + 3",M4:"4 + 3",M5:"2 + 3"};
  $("gstat").textContent=inp.h[0]==null?m("Set the Sun house.","රවි නිවස තෝරන්න."):(out.M1.ignored?m("The nakshatra does not match the houses, so it was ignored (Moon house + ephemeris check used).","නැකත නිවාස සමඟ නොගැළපෙන නිසා නොසලකා හැරියා (චන්ද්‍ර නිවස + ග්‍රහ පරීක්ෂාව භාවිතා කළා)."):"");
  $("rtb").innerHTML=`<tr><th>${m("Method","ක්‍රමය")}</th><th>${m("Memorise (dial numbers + 3 Moon numbers)","මතක තබාගත යුතු (ඩයල් අංක + චන්ද්‍ර අංක 3)")}</th><th>${m("Steps","පියවර")}</th><th>${m("Dates left","ඉතිරි දින")}</th><th>${m("Best date","හොඳම දිනය")}</th><th>${m("Lagna","ලග්නය")}</th><th>${m("Time","වේලාව")}</th><th>${m("Ephemeris check","ග්‍රහ පරීක්ෂාව")}</th><th>${m("Hold-out hit %","hold-out නිවැරදි %")}</th><th>${m("Avg dates left","සාමාන්‍ය ඉතිරි දින")}</th></tr>`+
   ks.map(k=>{const o=out[k],t=o.ranked[0],ok2=t&&t.v.n&&t.v.ok===t.v.n;
    return `<tr><td>${rvName(k)}<button type="button" class="dbtn" data-rdoc="${k}">📖 ${m("Docs","ලේඛන")}</button></td><td>${memo[k]}</td><td class="n">${o.steps}</td><td class="n">${o.res.cl.length}</td><td>${t?(rvDate(t.c.a)+(t.c.b>t.c.a && rvDate(t.c.a)!==rvDate(t.c.b)?" – "+rvDate(t.c.b):"")):"-"}</td><td><b>${t?SG[t.v.tm.lag]:"-"}</b></td><td>${t&&t.v.win?t.v.tm.w.map(w=>clock(w[0])+"–"+clock(w[1])).join(" / "):"-"}</td><td class="${ok2?"o":"w"}">${t?t.v.ok+"/"+t.v.n:"-"}</td><td class="n">${RV.acc[k][0].toFixed(1)}</td><td class="n">${RV.acc[k][1].toFixed(1)}</td></tr>`}).join("");
- $("rlogs").innerHTML=ks.map(k=>{const o=out[k],t=o.ranked[0];
-  return `<details ${k==="M1"?"open":""}><summary><span>${rvName(k)} → ${t?rvDate(t.c.a)+" · "+SG[t.v.tm.lag]:"-"}${`<button type="button" class="dbtn" data-rdoc="${k}">📖 ${m("Docs","ලේඛන")}</button>`}</span><i>${o.steps} ${m("steps","පියවර")} · ${RV.acc[k][0].toFixed(1)}% ${m("hit","නිවැරදි")}</i></summary><ol>${o.log.map(([s,c])=>`<li class="${c}">${s}</li>`).join("")}</ol></details>`}).join("");
+ $("rlogs").innerHTML=ks.map((k,idx)=>{const o=out[k],t=o.ranked[0];
+  return `<details ${idx===0?"open":""}><summary><span>${rvName(k)} → ${t?rvDate(t.c.a)+" · "+SG[t.v.tm.lag]:"-"}${`<button type="button" class="dbtn" data-rdoc="${k}">📖 ${m("Docs","ලේඛන")}</button>`}</span><i>${o.steps} ${m("steps","පියවර")} · ${RV.acc[k][0].toFixed(1)}% ${m("hit","නිවැරදි")}</i></summary><ol>${o.log.map(([s,c])=>`<li class="${c}">${s}</li>`).join("")}</ol></details>`}).join("");
  $("rbar").innerHTML=`<button type="button" data-rdoc="all">📖 ${m("How reverse works","ප්‍රතිලෝමය ක්‍රියා කරන ආකාරය")}</button><button type="button" data-rdoc="tables">📖 ${m("Dial and nakshatra tables","ඩයල් සහ නැකත් වගු")}</button><button type="button" data-rdoc="acc">📖 ${m("Brute-force accuracy","brute-force නිරවද්‍යතාව")}</button>`}
 const rvRefresh=()=>{if(RVLAST)rvCalc()};
 
@@ -682,10 +689,10 @@ document.querySelectorAll(".tab[data-tab]").forEach(t=>t.onclick=()=>{
 
 // Tab 2: build chart grid + graha selectors
 (function(){
- const defH=[9,1,10,10,1,8,10,6,12];
+ const defH=[9,9,6,9,6,8,1,11,5];
  const hOptsFor=sel=>Array.from({length:13},(_,h)=>h===0?'<option value="">?</option>':`<option value="${h}"${h===sel?" selected":""}>${h} වන</option>`).join("");
  $("gsel").innerHTML=GR.map((g,i)=>`<label>${g}<select data-g="${i}" onchange="renderPreview()">${hOptsFor(defH[i])}</select></label>`).join("")
-  +`<label>චන්ද්‍ර නැකත<select id="nksel">${'<option value="">?</option>'+NK.map((n,i)=>`<option value="${i}"${i===14?" selected":""}>${i+1}. ${n}</option>`).join("")}</select></label>`;
+  +`<label>චන්ද්‍ර නැකත<select id="nksel">${'<option value="">?</option>'+NK.map((n,i)=>`<option value="${i}"${i===17?" selected":""}>${i+1}. ${n}</option>`).join("")}</select></label>`;
  $("kgrid").innerHTML=Object.entries(HP).map(([h,p])=>`<div style="grid-column:${p[0]};grid-row:${p[1]};border:1px solid var(--line);border-radius:4px;padding:3px;display:flex;flex-direction:column;gap:2px;overflow:hidden"><b style="font-size:10px;color:var(--mut)">${h}</b><span id="kc${h}" style="font-size:11px;font-weight:600;overflow-wrap:anywhere"></span></div>`).join("")
   +`<div style="grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11px">කොටුව</div>`;
  renderPreview()})();
