@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagna: all methods / ලග්නය</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#17202b;--mut:#5b6672;--line:#d5dbe1;--q:#0f6b6e;--warn:#a65b00;--ok:#1d7a3c}
+@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1b222a;--ink:#e6eaee;--mut:#9aa6b2;--line:#2c3640;--q:#5fc4c7;--warn:#e0a24a;--ok:#6fcf8e}}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Iskoola Pota","Noto Sans Sinhala","Nirmala UI",system-ui,sans-serif}
+main{width:100%;max-width:1280px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{margin:0 0 16px;color:var(--mut)}
+.lg{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}
+label.chk{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1}
+input,button,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=checkbox]{padding:0;width:16px;height:16px}
+button{cursor:pointer;font-weight:600}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--q);outline-offset:2px}
+.r{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--q);border-radius:10px;padding:14px;margin:16px 0 10px}
+.r b{display:block;font-size:2rem;line-height:1.25}
+.r small,#sum{color:var(--mut)}
+#sum{margin:0 0 14px}#sum.warn{color:var(--warn)}#sum.ok{color:var(--ok)}
+h2{font-size:1.05rem;margin:20px 0 8px;color:var(--q)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}
+th{background:var(--bg);color:var(--mut);font-weight:600}
+td.n{text-align:right}
+tr:last-child td{border-bottom:0}
+.w{color:var(--warn)}.o{color:var(--ok)}
+#logs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:12px;align-items:start}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px}
+summary{cursor:pointer;padding:10px 0;font-weight:600;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+summary span{color:var(--q)}
+summary i{font-style:normal;color:var(--mut);font-weight:400;font-size:.85rem}
+.fm{margin:0 0 8px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}
+ol{list-style:none;counter-reset:s;margin:0 0 12px;padding:0 0 0 12px;border-left:2px solid var(--q)}
+li{counter-increment:s;position:relative;padding:5px 0 5px 22px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+li::before{content:counter(s);position:absolute;left:-12px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--q);color:var(--bg);font-size:11px;text-align:center;line-height:22px}
+li.warn{color:var(--warn)}li.ok{color:var(--ok)}li.res{font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.bar button,.dbtn{border-color:var(--q);color:var(--q);background:var(--card)}
+.dbtn{padding:1px 8px;font-size:.76rem;margin-left:8px;font-weight:600}
+dialog{max-width:780px;width:calc(100% - 24px);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:18px 20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:1.15rem}
+dialog h3{margin:16px 0 4px;font-size:1rem;color:var(--q)}
+dialog ul,dialog ol.n{margin:4px 0;padding-left:22px}
+dialog code{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--q)}
+ol.n{list-style:decimal;border:0}
+ol.n li{padding:3px 0;font:inherit;counter-increment:none}
+ol.n li::before{content:none}
+th.sr{cursor:pointer;user-select:none}th.sr:hover{color:var(--q)}
+.hint{color:var(--mut);font-size:.85rem;margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hint button{padding:3px 10px;font-size:.8rem}
+.note{color:var(--mut);font-size:.82rem;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div>
+  <h1 class="t" data-en="Lagna: all methods" data-si="ලග්නය: සියලු ක්‍රම"></h1>
+  <p class="sub t" data-en="Every formula on one input, with accuracy and a full log of steps." data-si="එකම දත්තයකට සියලු සූත්‍ර, නිරවද්‍යතාව සහ සම්පූර්ණ පියවර ලොගය සමඟ."></p>
+ </div>
+ <label class="lg"><span>සිංහල / English</span>
+  <select id="lang"><option value="si">සිංහල</option><option value="en">English</option></select></label>
+</header>
+
+<form id="f">
+ <label><span class="t" data-en="Date" data-si="දිනය"></span><input type="date" id="date" value="2006-05-07" required></label>
+ <label><span class="t" data-en="Local time" data-si="ස්ථානීය වේලාව"></span><input type="time" id="time" value="01:41" required></label>
+ <label class="chk"><input type="checkbox" id="old" checked><span class="t" data-en="Apply old Sri Lanka time rule (1996–2006, automatic by date)" data-si="පැරණි ශ්‍රී ලංකා වේලා රීතිය යොදන්න (1996–2006, දිනය අනුව ස්වයංක්‍රීය)"></span></label>
+ <button type="submit" class="go t" data-en="Calculate" data-si="ගණනය කරන්න"></button>
+ <button type="button" id="tog"></button>
+</form>
+<div class="bar" id="bar"></div>
+
+<div class="r"><small class="t" data-en="Lagna (baseline sun-sign method)" data-si="ලග්නය (මූලික රවි රාශි ක්‍රමය)"></small><b id="lag">-</b><small id="rem"></small></div>
+<p id="sum"></p>
+
+<h2 class="t" data-en="Accuracy and results" data-si="නිරවද්‍යතාව සහ ප්‍රතිඵල"></h2>
+<p class="hint"><span class="t" data-en="Default: steps low → high (ties: higher accuracy first). Click a column header to sort high → low, click again for low → high." data-si="පෙරනිමිය: පියවර අඩු → වැඩි (සමාන නම් නිරවද්‍යතාව වැඩි එක මුලින්). තීරු ශීර්ෂයක් ක්ලික් කළ විට වැඩි → අඩු, නැවත ක්ලික් කළ විට අඩු → වැඩි."></span><button type="button" id="rst" class="t" data-en="Default: steps low → high" data-si="පෙරනිමිය: පියවර අඩු → වැඩි"></button></p>
+<div class="tw"><table id="tb"></table></div>
+
+<h2 class="t" data-en="Steps" data-si="පියවර"></h2>
+<div id="logs"></div>
+<dialog id="dlg"><div id="doc"></div></dialog>
+</main>
+
+<script>
+const SG=["මේෂ","වෘෂභ","මිථුන","කටක","සිංහ","කන්‍යා","තුලා","වෘශ්චික","ධනු","මකර","කුම්භ","මීන"];
+const MNS={en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],si:["ජන","පෙබ","මාර්","අප්‍රේ","මැයි","ජූනි","ජූලි","අගෝ","සැප්","ඔක්","නොවැ","දෙසැ"]};
+const ST=[[4,14],[5,15],[6,15],[7,17],[8,17],[9,17],[10,18],[11,17],[12,16],[1,14],[2,13],[3,14]];
+const TB={15:[645,780,885,1005,1125,1245,1365,45,165,285,405,525],
+ 10:[650,770,880,1010,1120,1250,1370,50,170,290,410,530],
+ 5:[650,775,885,1005,1125,1245,1365,50,170,285,410,530],
+ 1:[650,774,886,1008,1124,1246,1366,46,168,286,408,528]};
+const S0=[5,6,7,8,9,10,11,0,1,2,3,4];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const hm=v=>{const a=Math.abs(Math.round(v));return(v<0?"-":"")+Math.floor(a/60)+"."+pad(a%60)};
+const mod=(a,n)=>((a%n)+n)%n;
+let lang="si";try{lang=localStorage.getItem("lg")||"si"}catch(e){}
+const m=(e,s)=>lang==="si"?s:e;          // pick English / Sinhala text
+const mn=i=>MNS[lang][i];
+
+function slOff(y,mo,d){const t=Date.UTC(y,mo-1,d);
+ if(t>=Date.UTC(1996,4,25)&&t<=Date.UTC(1996,9,25))return 6.5;
+ if(t>=Date.UTC(1996,9,26)&&t<=Date.UTC(2006,3,14))return 6;
+ return 5.5}
+
+function statics(){
+ document.documentElement.lang=lang;$("lang").value=lang;
+ document.querySelectorAll(".t").forEach(e=>e.textContent=e.dataset[lang]);
+}
+
+function run(){
+ statics();
+ const [y0,m0,d0]=$("date").value.split("-").map(Number),[hh,mi]=$("time").value.split(":").map(Number);
+ let t=hh*60+mi,day=Date.UTC(y0,m0-1,d0);const t0=t,pre=[];
+ if($("old").checked){const adj=Math.round((slOff(y0,m0,d0)-5.5)*60);
+  if(adj){t-=adj;pre.push(m(`Step 0: old Sri Lanka time, subtract ${hm(adj)} -> ${hm(t)}`,`පියවර 0: පැරණි ශ්‍රී ලංකා වේලාව, ${hm(adj)} අඩු කරන්න -> ${hm(t)}`))}
+  else pre.push(m("Step 0: standard time, no old-time adjustment","පියවර 0: සම්මත වේලාව, පැරණි වේලා ගැලපුමක් නැත"))}
+ else pre.push(m("Step 0: old-time rule switched off","පියවර 0: පැරණි වේලා රීතිය අක්‍රියයි"));
+ if(t<0){t+=1440;day-=864e5;pre.push(m(`Below 0, moved to previous day: ${hm(t)}`,`0ට අඩු නිසා පෙර දිනයට මාරු කළා: ${hm(t)}`))}
+ const Dd=new Date(day),Y=Dd.getUTCFullYear(),M=Dd.getUTCMonth()+1,DT=Dd.getUTCDate();
+ const doy=Math.round((day-Date.UTC(Y,0,0))/864e5);
+ const inp=m(`Input: ${y0}.${pad(m0)}.${pad(d0)}, time ${hm(t0)} (hours.minutes, base 60)`,`ආදානය: ${y0}.${pad(m0)}.${pad(d0)}, වේලාව ${hm(t0)} (පැය.විනාඩි, 60 පදනම)`);
+ const out=[];
+ const head=q=>{q(inp);pre.forEach(s=>q(s))};
+
+ // ---- baseline (page method)
+ {const L=[],q=(s,c="")=>L.push([s,c]);head(q);let tt=t;
+  if(tt<375){tt+=1440;q(m(`Before 6.15, add 24h -> ${hm(tt)}`,`6.15ට කලින්, පැය 24ක් එකතු කරන්න -> ${hm(tt)}`))}
+  let b;ST.forEach(([sm,sd],i)=>[Y,Y-1].forEach(yy=>{const s=Date.UTC(yy,sm-1,sd);
+   if(s<=day){const g=Math.round((day-s)/864e5);if(!b||g<b.g)b={i,g,sm,sd}}}));
+  q(m(`Step 1: Sun sign from table = ${SG[b.i]} (entered ${mn(b.sm-1)} ${b.sd})`,`පියවර 1: වගුවෙන් රවි රාශිය = ${SG[b.i]} (${mn(b.sm-1)} ${b.sd} දින ඇතුළු විය)`));
+  q(m(`Step 2: d = days since entry = ${b.g}`,`පියවර 2: d = ඇතුළු වූ දා සිට ගතවූ දවස් = ${b.g}`));
+  const sh=b.g*4;q(m(`Step 3: shift = d x 4 min = ${sh} min = ${hm(sh)}`,`පියවර 3: shift = d × විනාඩි 4 = විනාඩි ${sh} = ${hm(sh)}`));
+  const x=tt-375+sh;q(m(`Step 4: x = ${hm(tt)} - 6.15 + ${hm(sh)} = ${hm(x)}`,`පියවර 4: x = ${hm(tt)} - 6.15 + ${hm(sh)} = ${hm(x)}`));
+  const k=Math.floor(x/120),rem=x-k*120,kk=k%12,lag=(b.i+kk)%12;
+  q(m(`Step 5: k = whole part of ${hm(x)} / 2h = ${k}${k>=12?` -> ${kk} (minus 12)`:""}, remainder ${hm(rem)}`,`පියවර 5: k = ${hm(x)} ÷ පැය 2 හි පූර්ණ සංඛ්‍යාව = ${k}${k>=12?` -> ${kk} (12 අඩු කළා)`:""}, ඉතිරිය ${hm(rem)}`));
+  let c=SG[b.i];for(let j=1;j<=kk;j++)c+=` -> ${SG[(b.i+j)%12]}(${j})`;
+  q(m(`Step 6: count ${kk} from the Sun sign: ${c}`,`පියවර 6: රවි රාශියේ සිට ${kk} ගණන් කරන්න: ${c}`));
+  const near=rem<25||rem>95;
+  q(near?m(`Check: remainder ${hm(rem)} is within 25 min of a sign boundary`,`පරීක්ෂාව: ඉතිරිය ${hm(rem)} රාශි මායිමේ විනාඩි 25ක් ඇතුළත`)
+        :m(`Check: remainder ${hm(rem)} is safely inside the sign`,`පරීක්ෂාව: ඉතිරිය ${hm(rem)} රාශිය තුළ ආරක්ෂිතයි`),near?"warn":"ok");
+  q(m(`Quick lagna = ${SG[lag]}`,`ඉක්මන් ලග්නය = ${SG[lag]}`),"res");
+  out.push({id:"Page",name:m("Sun-sign method (baseline)","රවි රාශි ක්‍රමය (මූලික)"),mem:m("12 dates, 4 min/day, 6.15 and rules","දින 12, දිනකට විනාඩි 4, 6.15 සහ රීති"),fm:"x = t − 6.15 + 4d ; lagna = Sun + ⌊x / 2h⌋",ex:90.8,mi:1.6,sign:lag,rem,warn:near,lines:L})}
+
+ // ---- B: month formula (units form)
+ {const L=[],q=(s,c="")=>L.push([s,c]);head(q);
+  q(m(`Date used: ${mn(M-1)} ${DT} (month ${M}), clock ${hm(t)}`,`භාවිත දිනය: ${mn(M-1)} ${DT} (මාසය ${M}), වේලාව ${hm(t)}`));
+  const h=Math.floor(t/60),mm=t%60,N=15*h+Math.round(mm/4);
+  q(m(`Step 1: N = 15 x ${h} + ${mm}/4 = ${N} units (1 hour = 15, 4 min = 1)`,`පියවර 1: N = 15 × ${h} + ${mm}/4 = ඒකක ${N} (පැය 1 = 15, විනාඩි 4 = 1)`));
+  const T=N+DT+12;q(m(`Step 2: T = N + date + 12 = ${N} + ${DT} + 12 = ${T}`,`පියවර 2: T = N + දිනය + 12 = ${N} + ${DT} + 12 = ${T}`));
+  const k=Math.floor(T/30),r=T-30*k;
+  q(m(`Step 3: k = floor(${T} / 30) = ${k}, remainder ${r} units = ${r*4} min`,`පියවර 3: k = ⌊${T} / 30⌋ = ${k}, ඉතිරිය ඒකක ${r} = විනාඩි ${r*4}`));
+  const code=mod(M+4,12)+1;
+  q(m(`Step 4: month code = month + 5 = ${M+5}${M+5>12?` -> ${code} (minus 12)`:""}`,`පියවර 4: මාස කේතය = මාසය + 5 = ${M+5}${M+5>12?` -> ${code} (12 අඩු කළා)`:""}`));
+  const tot=code+k,lag=mod(tot-1,12);
+  q(m(`Step 5: lagna number = ${code} + ${k} = ${tot}${tot>12?` -> ${lag+1} (wrap at 12)`:""} = ${SG[lag]}`,`පියවර 5: ලග්න අංකය = ${code} + ${k} = ${tot}${tot>12?` -> ${lag+1} (12ට වැඩි නම් 12 අඩු කරන්න)`:""} = ${SG[lag]}`));
+  const near=r<5||r>25;
+  q(near?m(`Check: remainder ${r} units is under 5 or over 25, verify with a panchanga`,`පරීක්ෂාව: ඉතිරිය ඒකක ${r} 5ට අඩු හෝ 25ට වැඩියි, පංචාංගයකින් තහවුරු කරන්න`)
+        :m(`Check: remainder ${r} units is safely inside the sign`,`පරීක්ෂාව: ඉතිරිය ඒකක ${r} රාශිය තුළ ආරක්ෂිතයි`),near?"warn":"ok");
+  q(m(`Quick lagna = ${SG[lag]}`,`ඉක්මන් ලග්නය = ${SG[lag]}`),"res");
+  out.push({id:"B",name:m("B. Month-code units method","B. මාස-කේත ඒකක ක්‍රමය"),mem:m("5 and 12, units (1 h = 15)","5 සහ 12, ඒකක (පැය 1 = 15)"),fm:"N = 15·h + min/4 ; lagna = month + 5 + ⌊(N + date + 12) / 30⌋ (wrap 12)",ex:92.6,mi:0.7,sign:lag,rem:r*4,warn:near,lines:L})}
+
+ // ---- minute-based formulas
+ const mk=(id,name,mem,fm,ex,mi2,steps)=>{const L=[],q=(s,c="")=>L.push([s,c]);head(q);
+  q(m(`Date used: ${mn(M-1)} ${DT} (month ${M}), clock ${hm(t)} = ${t} min`,`භාවිත දිනය: ${mn(M-1)} ${DT} (මාසය ${M}), වේලාව ${hm(t)} = විනාඩි ${t}`));
+  const r=steps(q),w=r.w||20,near=r.rem<w||r.rem>120-w;
+  q(near?m(`Check: remainder ${hm(r.rem)} is within ${w} min of a sign boundary, verify with a panchanga`,`පරීක්ෂාව: ඉතිරිය ${hm(r.rem)} රාශි මායිමේ විනාඩි ${w}ක් ඇතුළත, පංචාංගයකින් තහවුරු කරන්න`)
+        :m(`Check: remainder ${hm(r.rem)} is safely inside the sign`,`පරීක්ෂාව: ඉතිරිය ${hm(r.rem)} රාශිය තුළ ආරක්ෂිතයි`),near?"warn":"ok");
+  q(m(`Quick lagna = ${SG[r.sign]}`,`ඉක්මන් ලග්නය = ${SG[r.sign]}`),"res");
+  out.push({id,name,mem,fm,ex,mi:mi2,sign:r.sign,rem:r.rem,warn:near,lines:L})};
+
+ mk("C",m("C. Month start-sign table method","C. මාස ආරම්භක-රාශි වගු ක්‍රමය"),m("12 start signs, 0.48 and ×4","ආරම්භක රාශි 12, 0.48 සහ ×4"),"lagna = start(month) + ⌊(t + 4·date + 0.48) / 2h⌋ (wrap 12)",92.6,0.7,q=>{
+  const s=S0[M-1];q(m(`Step 1: start sign for ${mn(M-1)} from table = ${SG[s]} (${s+1})`,`පියවර 1: ${mn(M-1)} සඳහා වගුවේ ආරම්භක රාශිය = ${SG[s]} (${s+1})`));
+  const x=t+4*DT+48;q(m(`Step 2: x = clock + 4 x date + 0.48 = ${t} + ${4*DT} + 48 = ${x} min = ${hm(x)}`,`පියවර 2: x = වේලාව + 4 × දිනය + 0.48 = ${t} + ${4*DT} + 48 = විනාඩි ${x} = ${hm(x)}`));
+  const k=Math.floor(x/120),rem=x-120*k,lag=mod(s+k,12);
+  q(m(`Step 3: k = floor(${hm(x)} / 2h) = ${k}, remainder ${hm(rem)}`,`පියවර 3: k = ⌊${hm(x)} / පැය 2⌋ = ${k}, ඉතිරිය ${hm(rem)}`));
+  q(m(`Step 4: ${s+1} + ${k} = ${s+1+k}${s+1+k>12?` -> wrap at 12 -> ${lag+1}`:""} = ${SG[lag]}`,`පියවර 4: ${s+1} + ${k} = ${s+1+k}${s+1+k>12?` -> 12 අඩු කර -> ${lag+1}`:""} = ${SG[lag]}`));
+  return{sign:lag,rem}});
+
+ [[15,92.1,1.0],[10,92.3,0.8],[5,92.6,0.7],[1,92.8,0.7]].forEach(([st,ex,mi2])=>
+  mk("D"+st,m(`D. Month-offset table (${st}-min)`,`D. මාස ඕෆ්සෙට් වගුව (විනාඩි ${st})`),m("12 offsets (h.mm) and ×4","ඕෆ්සෙට් 12 (h.mm) සහ ×4"),"lagna = ⌊(t + 4·date + offset(month)) / 2h⌋ mod 12",ex,mi2,q=>{
+  const o=TB[st][M-1];q(m(`Step 1: offset for ${mn(M-1)} (${st}-min table) = ${o} min = ${hm(o)}`,`පියවර 1: ${mn(M-1)} සඳහා ඕෆ්සෙට් (විනාඩි ${st} වගුව) = විනාඩි ${o} = ${hm(o)}`));
+  const x=t+4*DT+o;q(m(`Step 2: x = clock + 4 x date + offset = ${t} + ${4*DT} + ${o} = ${x} min = ${hm(x)}`,`පියවර 2: x = වේලාව + 4 × දිනය + ඕෆ්සෙට් = ${t} + ${4*DT} + ${o} = විනාඩි ${x} = ${hm(x)}`));
+  const k=Math.floor(x/120),rem=x-120*k,lag=mod(k,12);
+  q(m(`Step 3: k = floor(${hm(x)} / 2h) = ${k}${k>=12?` -> ${lag} (minus 12)`:""}, remainder ${hm(rem)}`,`පියවර 3: k = ⌊${hm(x)} / පැය 2⌋ = ${k}${k>=12?` -> ${lag} (12 අඩු කළා)`:""}, ඉතිරිය ${hm(rem)}`));
+  q(m(`Step 4: sign number ${lag} from Mesha (0) = ${SG[lag]}`,`පියවර 4: මේෂ (0) සිට රාශි අංකය ${lag} = ${SG[lag]}`));
+  return{sign:lag,rem}}));
+
+ mk("A",m("A. Day-of-year linear method","A. වසරේ දින රේඛීය ක්‍රමය"),m("day of year, 3.94 and 10.52","වසරේ දිනය, 3.94 සහ 10.52"),"lagna = ⌊(t + 3.94·dayOfYear + 10.52) / 2h⌋ mod 12",92.8,0.6,q=>{
+  q(m(`Step 1: day of year = ${doy}`,`පියවර 1: වසරේ දිනය = ${doy}`));
+  const a=Math.round(3.94*doy);q(m(`Step 2: 3.94 x ${doy} = ${a} min`,`පියවර 2: 3.94 × ${doy} = විනාඩි ${a}`));
+  const x=t+a+652;q(m(`Step 3: x = clock + ${a} + 10.52 (652 min) = ${t} + ${a} + 652 = ${x} min = ${hm(x)}`,`පියවර 3: x = වේලාව + ${a} + 10.52 (විනාඩි 652) = ${t} + ${a} + 652 = විනාඩි ${x} = ${hm(x)}`));
+  const k=Math.floor(x/120),rem=x-120*k,lag=mod(k,12);
+  q(m(`Step 4: k = floor(${hm(x)} / 2h) = ${k}${k>=12?` -> ${lag} (minus 12)`:""}, remainder ${hm(rem)}`,`පියවර 4: k = ⌊${hm(x)} / පැය 2⌋ = ${k}${k>=12?` -> ${lag} (12 අඩු කළා)`:""}, ඉතිරිය ${hm(rem)}`));
+  q(m(`Step 5: sign number ${lag} from Mesha (0) = ${SG[lag]}`,`පියවර 5: මේෂ (0) සිට රාශි අංකය ${lag} = ${SG[lag]}`));
+  return{sign:lag,rem}});
+
+
+ // ---- new fast methods (S2, S3, E3, E3t, S2b, H2)
+ const wr=(tot,lag)=>tot>=12?m(` -> ${lag} (wrap at 12)`,` -> ${lag} (12ට වැඩි නම් 12 අඩු කරන්න)`):"";
+ mk("S2",m("S2. One-constant method","S2. තනි-නියත ක්‍රමය"),m("×4 and 8.48","×4 සහ 8.48"),"x = t + 4·date + 8.48 ; lagna = ⌊x / 2h⌋ + month (Mesha = 0)",92.6,0.7,q=>{
+  const X=t+4*DT+528,hx=Math.floor(X/60),k=Math.floor(X/120),lag=mod(k+M,12);
+  q(m(`Step 1: x = clock + date x 4 min + 8.48 = ${hm(t)} + ${hm(4*DT)} + 8.48 = ${hm(X)}`,`පියවර 1: x = වේලාව + දිනය × විනාඩි 4 + 8.48 = ${hm(t)} + ${hm(4*DT)} + 8.48 = ${hm(X)}`));
+  q(m(`Step 2: hour part ${hx} / 2 = ${k} (drop remainder); ${k} + month ${M} = ${k+M}${wr(k+M,lag)} = ${SG[lag]}`,`පියවර 2: x හි පැය කොටස ${hx} ÷ 2 = ${k} (ඉතිරිය අත්හරින්න); ${k} + මාසය ${M} = ${k+M}${wr(k+M,lag)} = ${SG[lag]}`));
+  return{sign:lag,rem:X%120}});
+ mk("S3",m("S3. Date-shift method","S3. දින-මාරු ක්‍රමය"),m("×4, +12 and +4","×4, +12 සහ +4"),"x = t + 4·(date + 12) ; lagna = ⌊x / 2h⌋ + month + 4 (Mesha = 0)",92.6,0.7,q=>{
+  const X=t+4*(DT+12),hx=Math.floor(X/60),k=Math.floor(X/120),tot=k+M+4,lag=mod(tot,12);
+  q(m(`Step 1: x = clock + 4 x (date + 12) min = ${hm(t)} + ${hm(4*(DT+12))} = ${hm(X)}`,`පියවර 1: x = වේලාව + 4 × (දිනය + 12) විනාඩි = ${hm(t)} + ${hm(4*(DT+12))} = ${hm(X)}`));
+  q(m(`Step 2: k = hour part ${hx} / 2 = ${k} (drop remainder)`,`පියවර 2: k = x හි පැය කොටස ${hx} ÷ 2 = ${k} (ඉතිරිය අත්හරින්න)`));
+  q(m(`Step 3: lagna number = k + month + 4 = ${k} + ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`,`පියවර 3: ලග්න අංකය = k + මාසය + 4 = ${k} + ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`));
+  return{sign:lag,rem:X%120}});
+ mk("E3",m("E3. Two-dial decimal method","E3. ද්විත්ව-ඩයල් දශම ක්‍රමය"),m("÷30 and 4.4","÷30 සහ 4.4"),"lagna = ⌊month + date/30 + hours/2 + 4.4⌋ mod 12 (Mesha = 0)",92.6,0.7,q=>{
+  const P=M+DT/30,hr=t/60,v=P+hr/2+4.4,k=Math.floor(v),lag=mod(k,12);
+  q(m(`Step 1: P = month + date / 30 = ${M} + ${DT}/30 = ${P.toFixed(2)}`,`පියවර 1: P = මාසය + දිනය ÷ 30 = ${M} + ${DT}/30 = ${P.toFixed(2)}`));
+  q(m(`Step 2: v = P + hours / 2 + 4.4 = ${P.toFixed(2)} + ${(hr/2).toFixed(2)} + 4.4 = ${v.toFixed(2)}  (hours ${hm(t)} = ${hr.toFixed(2)})`,`පියවර 2: v = P + පැය ÷ 2 + 4.4 = ${P.toFixed(2)} + ${(hr/2).toFixed(2)} + 4.4 = ${v.toFixed(2)}  (පැය ${hm(t)} = ${hr.toFixed(2)})`));
+  q(m(`Step 3: whole part of v = ${k}${wr(k,lag)} = ${SG[lag]}`,`පියවර 3: v හි පූර්ණ සංඛ්‍යාව = ${k}${wr(k,lag)} = ${SG[lag]}`));
+  return{sign:lag,rem:(v-k)*120}});
+ mk("E3t",m("E3t. Two-dial tenth-hour method","E3t. ද්විත්ව-ඩයල් දශම-පැය ක්‍රමය"),m("÷30, 4.4 and tenth table","÷30, 4.4 සහ දශම වගුව"),"lagna = ⌊month + date/30 + tenths/2 + 4.4⌋ mod 12 (Mesha = 0)",92.5,0.8,q=>{
+  const th=Math.round(t/6)/10,P=M+DT/30,v=P+th/2+4.4,k=Math.floor(v),lag=mod(k,12);
+  q(m(`Step 1: hours in tenths: ${hm(t)} = ${(t/60).toFixed(2)} h -> ${th.toFixed(1)}`,`පියවර 1: පැය දශමයෙන්: ${hm(t)} = ${(t/60).toFixed(2)} පැය -> ${th.toFixed(1)}`));
+  q(m(`Step 2: v = month + date / 30 + tenths / 2 + 4.4 = ${M} + ${(DT/30).toFixed(2)} + ${(th/2).toFixed(2)} + 4.4 = ${v.toFixed(2)}`,`පියවර 2: v = මාසය + දිනය ÷ 30 + දශම ÷ 2 + 4.4 = ${M} + ${(DT/30).toFixed(2)} + ${(th/2).toFixed(2)} + 4.4 = ${v.toFixed(2)}`));
+  q(m(`Step 3: whole part of v = ${k}${wr(k,lag)} = ${SG[lag]}`,`පියවර 3: v හි පූර්ණ සංඛ්‍යාව = ${k}${wr(k,lag)} = ${SG[lag]}`));
+  return{sign:lag,rem:(v-k)*120}});
+ mk("S2b",m("S2b. Whole-hour round-up method","S2b. පූර්ණ-පැය උඩට-වටයන ක්‍රමය"),m("×4, +4 and round up","×4, +4 සහ උඩට වටයන්න"),"x = t + 4·date ; lagna = ⌈hour(x) / 2⌉ + month + 4 (Mesha = 0)",88.3,2.7,q=>{
+  const X=t+4*DT,hx=Math.floor(X/60),k=Math.floor((hx+1)/2),tot=k+M+4,lag=mod(tot,12);
+  q(m(`Step 1: x = clock + date x 4 min = ${hm(t)} + ${hm(4*DT)} = ${hm(X)}`,`පියවර 1: x = වේලාව + දිනය × විනාඩි 4 = ${hm(t)} + ${hm(4*DT)} = ${hm(X)}`));
+  q(m(`Step 2: round up (${hx} + 1) / 2 = ${k}; ${k} + month ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`,`පියවර 2: උඩට වටයන්න (${hx} + 1) ÷ 2 = ${k}; ${k} + මාසය ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`));
+  return{sign:lag,rem:(X+60)%120,w:30}});
+ mk("H2",m("H2. Hour-only method","H2. පැය-පමණක් ක්‍රමය"),m("×4, +4, hour only","×4, +4, පැය පමණක්"),"x = round-to-hour(t) + 4·date ; lagna = ⌈hour(x) / 2⌉ + month + 4 (Mesha = 0)",83.0,7.3,q=>{
+  const rh=Math.round(t/60)*60,X=rh+4*DT,hx=Math.floor(X/60),k=Math.floor((hx+1)/2),tot=k+M+4,lag=mod(tot,12);
+  q(m(`Step 1: x = clock to nearest hour + date x 4 min = ${hm(rh)} + ${hm(4*DT)} = ${hm(X)}`,`පියවර 1: x = ළඟම පැයට වේලාව + දිනය × විනාඩි 4 = ${hm(rh)} + ${hm(4*DT)} = ${hm(X)}`));
+  q(m(`Step 2: round up (${hx} + 1) / 2 = ${k}; ${k} + month ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`,`පියවර 2: උඩට වටයන්න (${hx} + 1) ÷ 2 = ${k}; ${k} + මාසය ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`));
+  return{sign:lag,rem:(X+60)%120,w:45}});
+
+ // ---- render
+ const ORD=["Page","S2","S3","E3","E3t","S2b","H2","B","C","D15","D10","D5","D1","A"];out.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
+ LAST=out;const b0=out[0],agree=out.every(o=>o.sign===b0.sign);
+ $("lag").textContent=SG[b0.sign];$("rem").textContent=m("remainder ","ඉතිරිය ")+hm(b0.rem);
+ const diff=out.filter(o=>o.sign!==b0.sign).map(o=>o.id).join(", ");
+ $("sum").className=agree?"ok":"warn";
+ $("sum").textContent=agree?m(`All ${out.length} methods agree: ${SG[b0.sign]}.`,`ක්‍රම ${out.length} ම එකඟයි: ${SG[b0.sign]}.`)
+  :m(`Methods differ (near a sign boundary): ${diff} disagree with the page method. Confirm with a panchanga.`,`ක්‍රම අතර වෙනසක් ඇත (රාශි මායිමට ආසන්නයි): ${diff} පිටු ක්‍රමයට වෙනස්. පංචාංගයකින් තහවුරු කරගන්න.`);
+ out.forEach(o=>{o.steps=o.lines.filter(([x])=>/^(Step|පියවර) [1-9]/.test(x)).length});renderTb();
+ $("logs").innerHTML=out.map(o=>`<details open><summary><span>${o.name} → ${SG[o.sign]}${db(o.id,"📖 "+m("Docs","ලේඛන"))}</span><i>${o.steps} ${m("steps","පියවර")} · ${o.mem} · ${o.ex.toFixed(1)}% ${m("exact","නිවැරදි")} · ${o.mi.toFixed(1)}% ${m("miss","වැරදි")}</i></summary><p class="fm">${o.fm}</p><ol>${o.lines.map(([s,k])=>`<li class="${k}">${s}</li>`).join("")}</ol></details>`).join("");
+ $("tog").textContent=m("Collapse all","සියල්ල හකුළන්න");bar();
+}
+
+// ---------- docs popups
+let LAST=[];let SORT={k:"steps",dir:1};   // default: steps low -> high
+function renderTb(){
+ const b0=LAST.find(o=>o.id==="Page")||LAST[0],mar=o=>Math.min(o.rem,120-o.rem);
+ const KEY={steps:o=>o.steps,ex:o=>o.ex,mi:o=>o.mi,rem:o=>o.rem,mar};
+ const rows=[...LAST];
+ if(SORT.k)rows.sort((a,b)=>SORT.dir*(KEY[SORT.k](a)-KEY[SORT.k](b))||(b.ex-a.ex));
+ const th=(k,l)=>`<th class="sr" data-sort="${k}">${l}${SORT.k===k?(SORT.dir<0?" ▼":" ▲"):""}</th>`;
+ $("tb").innerHTML=`<tr><th>${m("Method","ක්‍රමය")}</th><th>${m("Memorise","මතක තබාගත යුතු දේ")}</th>${th("steps",m("Steps","පියවර"))}${th("ex",m("Exact %","නිවැරදි %"))}${th("mi",m("Miss >15 min %","විනාඩි 15කට වැඩි වැරදි %"))}<th>${m("Lagna","ලග්නය")}</th>${th("rem",m("Remainder","ඉතිරිය"))}${th("mar",m("Margin (min)","මායිමට දුර (විනාඩි)"))}<th>${m("Check","පරීක්ෂාව")}</th></tr>`+
+  rows.map(o=>`<tr><td>${o.name}${db(o.id,"📖 "+m("Docs","ලේඛන"))}</td><td>${o.mem}${db("memo:"+o.id,"📖 "+m("Docs","ලේඛන"))}</td><td class="n">${o.steps}</td><td class="n">${o.ex.toFixed(1)}</td><td class="n">${o.mi.toFixed(1)}</td><td><b class="${o.sign===b0.sign?"":"w"}">${SG[o.sign]}</b></td><td>${hm(o.rem)}</td><td class="n">${Math.round(mar(o))}</td><td class="${o.warn?"w":"o"}">${o.warn?m("verify","තහවුරු කරන්න"):m("safe","ආරක්ෂිතයි")}</td></tr>`).join("");
+}
+document.addEventListener("click",e=>{const h=e.target.closest("th[data-sort]");if(!h)return;const k=h.dataset.sort;SORT=SORT.k===k?{k,dir:-SORT.dir}:{k,dir:-1};renderTb()});
+$("rst").onclick=()=>{SORT={k:"steps",dir:1};renderTb()};
+const db=(id,l)=>`<button type="button" class="dbtn" data-doc="${id}">${l}</button>`;
+const H=x=>`<h3>${x}</h3>`;
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const OFS=[15,10,5,1],DST=[1,32,60,91,121,152,182,213,244,274,305,335];
+const SEC={
+ order:()=>H(m("Sign order","රාශි අනුපිළිවෙල"))+`<p>${SG.map((x,i)=>`${i+1} ${x}`).join(" → ")} → ${SG[0]}</p>`,
+ sun:()=>H(m("Sun-sign table (රවි රාශි වගුව)","රවි රාශි වගුව"))+tbl([m("Date range","දින පරාසය"),m("Sun sign","රවි රාශිය"),"#"],ST.map(([mo,d],i)=>{const [m2,d2]=ST[(i+1)%12],e=new Date(Date.UTC(2001,m2-1,d2)-864e5);return[`${mn(mo-1)} ${d} – ${mn(e.getUTCMonth())} ${e.getUTCDate()}`,SG[i],i+1]})),
+ shift:()=>H(m("Shift table (4 min per day)","shift වගුව (දිනකට විනාඩි 4)"))+tbl([m("Days d","දවස් d"),"shift"],[10,15,20,25,30].map(d=>[d,hm(4*d)])),
+ old:()=>H(m("Old Sri Lanka time rule","පැරණි ශ්‍රී ලංකා වේලා රීතිය"))+tbl([m("Date range","දින පරාසය"),m("Action","කළ යුතු දේ")],[["1996.05.25 – 1996.10.25",m("subtract 1 h","පැයක් අඩු කරන්න")],["1996.10.26 – 2006.04.14",m("subtract 30 min","විනාඩි 30ක් අඩු කරන්න")]]),
+ units:()=>H(m("Units (method B)","ඒකක (B ක්‍රමය)"))+tbl([m("Quantity","ප්‍රමාණය"),m("Units","ඒකක")],[[m("1 hour","පැය 1"),15],[m("30 min","විනාඩි 30"),"7.5"],[m("4 min","විනාඩි 4"),1],[m("1 sign (2 h)","රාශියක් (පැය 2)"),30],[m("constants","නියත"),m("+5 (month), +12 (date)","+5 (මාසය), +12 (දිනය)")]]),
+ month:()=>H(m("Month code / start-sign table (B and C)","මාස කේත / ආරම්භක රාශි වගුව (B සහ C)"))+tbl([m("Month","මාසය"),m("Code = month + 5","කේතය = මාසය + 5"),m("Start sign","ආරම්භක රාශිය")],MNS.en.map((_,i)=>{const c=mod(i+5,12)+1;return[mn(i),c,SG[c-1]]})),
+ offs:()=>H(m("Month offsets, h.mm (minutes)","මාස ඕෆ්සෙට්, h.mm (විනාඩි)"))+tbl([m("Month","මාසය"),...OFS.map(x=>m(`${x}-min table`,`විනාඩි ${x} වගුව`))],MNS.en.map((_,i)=>[mn(i),...OFS.map(x=>`${hm(TB[x][i])} (${TB[x][i]})`)])),
+ aconst:()=>H(m("Constants and day-of-year (method A)","නියත සහ වසරේ දිනය (A ක්‍රමය)"))+`<p>3.94 ${m("min per day","විනාඩි/දිනය")} · 10.52 (652 ${m("min","විනාඩි")})</p>`+tbl([m("Month","මාසය"),m("Day of year on the 1st","1 වන දිනයේ වසරේ දිනය")],DST.map((v,i)=>[mn(i),v])),
+ quick:()=>H(m("Quick sanity check","ඉක්මන් පරීක්ෂාව"))+tbl([m("Time","වෙලාව"),m("Lagna","ලග්නය")],[[m("Sunrise (6.15)","හිරු උදාව (6.15)"),m("Sun sign","රවි රාශියම")],[m("Noon","මධ්‍යහ්නය"),m("Sun sign +3","රවි රාශියේ සිට +3")],[m("Sunset","හිරු බැසීම"),m("Sun sign +6","රවි රාශියේ සිට +6")],[m("Midnight","මධ්‍යම රාත්‍රිය"),m("Sun sign +9","රවි රාශියේ සිට +9")]]),
+ acc:()=>H(m("Accuracy of every method","සියලු ක්‍රමවල නිරවද්‍යතාව"))+tbl([m("Method","ක්‍රමය"),m("Memorise","මතක තබාගත යුතු දේ"),m("Steps","පියවර"),m("Exact %","නිවැරදි %"),m("Miss >15 min %","විනාඩි 15කට වැඩි වැරදි %")],LAST.map(o=>[o.name,o.mem,o.steps,o.ex.toFixed(1),o.mi.toFixed(1)]))
+};
+const GRP={
+ Page:{t:["order","sun","shift","old","quick"],
+  memo:[["Sign order (12)","රාශි අනුපිළිවෙල (12)"],["Sun-entry date table (12 dates)","රවි ඇතුළුවන දින වගුව (දින 12)"],["4 min per day (15 days = 1 h)","දිනකට විනාඩි 4 (දවස් 15 = පැය 1)"],["Constants 6.15 and 2 h per sign","නියත 6.15 සහ රාශියකට පැය 2"],["Rules: before 6.15 add 24 h; k ≥ 12 subtract 12; old-time rule","රීති: 6.15ට කලින් නම් පැය 24 එකතු; k ≥ 12 නම් 12 අඩු; පැරණි වේලා රීතිය"]],
+  st:[["Find the Sun sign in the table and d = days since it entered","වගුවෙන් රවි රාශිය බලා, ඇතුළු වූ දා සිට ගතවූ දවස් (d) ගණන් කරන්න"],["shift = d × 4 min","shift = d × විනාඩි 4"],["x = time − 6.15 + shift (before 6.15 add 24 h first)","x = වේලාව − 6.15 + shift (6.15ට කලින් නම් පළමුව පැය 24 එකතු)"],["k = whole part of x ÷ 2 h (minus 12 if ≥ 12); lagna = Sun sign + k","k = x ÷ පැය 2 හි පූර්ණ සංඛ්‍යාව (12 හෝ වැඩි නම් 12 අඩු); ලග්නය = රවි රාශිය + k"],["Remainder within 25 min of a boundary: verify","ඉතිරිය මායිමේ විනාඩි 25ක් ඇතුළත නම් තහවුරු කරන්න"]]},
+ B:{t:["order","units","month","old"],
+  memo:[["Sign order (12)","රාශි අනුපිළිවෙල (12)"],["Two constants: 5 (month) and 12 (date)","නියත දෙකක්: 5 (මාසය) සහ 12 (දිනය)"],["Units: 1 h = 15, 4 min = 1, 1 sign = 30","ඒකක: පැය 1 = 15, විනාඩි 4 = 1, රාශියක් = 30"]],
+  st:[["N = 15 × hours + minutes ÷ 4","N = 15 × පැය + විනාඩි ÷ 4"],["T = N + date + 12","T = N + දිනය + 12"],["k = ⌊T ÷ 30⌋, remainder r = T − 30k","k = ⌊T ÷ 30⌋, ඉතිරිය r = T − 30k"],["Lagna = (month + 5) + k, wrap at 12","ලග්නය = (මාසය + 5) + k, 12ට වැඩි නම් 12 අඩු කරන්න"],["r under 5 or over 25: verify","r 5ට අඩු හෝ 25ට වැඩි නම් තහවුරු කරන්න"]]},
+ C:{t:["order","month","old"],
+  memo:[["Sign order (12)","රාශි අනුපිළිවෙල (12)"],["Start sign of each month (12 digits)","මාස 12හි ආරම්භක රාශි (ඉලක්කම් 12)"],["Constant 0.48 and 4 min per date","නියත 0.48 සහ දිනකට විනාඩි 4"]],
+  st:[["Take the start sign of the month from the table","මාසයේ ආරම්භක රාශිය වගුවෙන් ගන්න"],["x = clock + 4 × date + 0.48","x = වේලාව + 4 × දිනය + 0.48"],["k = ⌊x ÷ 2 h⌋","k = ⌊x ÷ පැය 2⌋"],["Lagna = start sign + k, wrap at 12","ලග්නය = ආරම්භක රාශිය + k, 12ට වැඩි නම් 12 අඩු කරන්න"],["Remainder within 20 min of a boundary: verify","ඉතිරිය මායිමේ විනාඩි 20ක් ඇතුළත නම් තහවුරු කරන්න"]]},
+ D:{t:["order","offs","old"],
+  memo:[["Sign order (12)","රාශි අනුපිළිවෙල (12)"],["The 12 offsets (h.mm) of the table you choose","ඔබ තෝරන වගුවේ ඕෆ්සෙට් 12 (h.mm)"],["4 min per date. Finer table = more accurate, more digits","දිනකට විනාඩි 4. සියුම් වගුව = වැඩි නිරවද්‍යතාව, වැඩි ඉලක්කම්"]],
+  st:[["Take the month offset from the table","මාස ඕෆ්සෙට් එක වගුවෙන් ගන්න"],["x = clock + 4 × date + offset","x = වේලාව + 4 × දිනය + ඕෆ්සෙට්"],["Sign number = ⌊x ÷ 2 h⌋ mod 12 (Mesha = 0)","රාශි අංකය = ⌊x ÷ පැය 2⌋ mod 12 (මේෂ = 0)"],["Remainder within 20 min of a boundary: verify","ඉතිරිය මායිමේ විනාඩි 20ක් ඇතුළත නම් තහවුරු කරන්න"]]},
+ A:{t:["order","aconst","old"],
+  memo:[["Sign order (12)","රාශි අනුපිළිවෙල (12)"],["Day of year (month-start table)","වසරේ දිනය (මාස ආරම්භ වගුව)"],["Constants 3.94 min/day and 10.52","නියත 3.94 විනාඩි/දිනය සහ 10.52"]],
+  st:[["Find the day of year","වසරේ දිනය සොයන්න"],["Multiply by 3.94 (minutes)","3.94න් ගුණ කරන්න (විනාඩි)"],["x = clock + that + 10.52","x = වේලාව + එය + 10.52"],["Sign number = ⌊x ÷ 2 h⌋ mod 12 (Mesha = 0)","රාශි අංකය = ⌊x ÷ පැය 2⌋ mod 12 (මේෂ = 0)"],["Remainder within 20 min of a boundary: verify","ඉතිරිය මායිමේ විනාඩි 20ක් ඇතුළත නම් තහවුරු කරන්න"]]}
+};
+
+const HO={Page:91.1,B:92.6,S2:92.6,S3:92.6,E3:92.6,E3t:92.4,S2b:88.9,H2:84.0};
+const SO=["Sign order (12)","රාශි අනුපිළිවෙල (12)"];
+const VR=["Verify: hour part of x even and minutes under 20, or odd and minutes over 40","තහවුරු කරන්න: x හි පැය කොටස ඉරට්ටේ නම් විනාඩි 20ට අඩු, ඔත්තේ නම් විනාඩි 40ට වැඩි"];
+const VW=w=>[`Remainder within ${w} min of a boundary: verify`,`ඉතිරිය මායිමේ විනාඩි ${w}ක් ඇතුළත නම් තහවුරු කරන්න`];
+const VD=["Verify: decimal part of v under 0.17 or over 0.83","තහවුරු කරන්න: v හි දශම කොටස 0.17ට අඩු හෝ 0.83ට වැඩි නම්"];
+const WRAP=["Wrap at 12 (Mesha = 0, Thula = 6, Meena = 11)","12ට වැඩි නම් 12 අඩු කරන්න (මේෂ = 0, තුලා = 6, මීන = 11)"];
+Object.assign(SEC,{
+ s2c:()=>H(m("Constants and verify rule (S2)","නියත සහ තහවුරු කිරීමේ රීතිය (S2)"))+tbl([m("Numbering","අංකනය"),m("Constant","නියතය")],[[m("Mesha = 0","මේෂ = 0"),"8.48"],[m("Mesha = 1","මේෂ = 1"),"10.48"]])+tbl([m("Hour part of x","x හි පැය කොටස"),m("Verify when minutes are","තහවුරු කරන්න, විනාඩි")],[[m("even","ඉරට්ටේ"),m("under 20","20ට අඩු")],[m("odd","ඔත්තේ"),m("over 40","40ට වැඩි")]]),
+ tenth:()=>H(m("Minutes to tenth-hours (min ÷ 6)","විනාඩි → දශම පැය (විනාඩි ÷ 6)"))+tbl([m("Minutes","විනාඩි"),m("Tenth","දශමය")],[["0–2",".0"],["3–8",".1"],["9–14",".2"],["15–20",".3"],["21–26",".4"],["27–32",".5"],["33–38",".6"],["39–44",".7"],["45–50",".8"],["51–56",".9"],["57–59",m("next hour .0","ඊළඟ පැය .0")]])
+});
+Object.assign(GRP,{
+ S2:{t:["order","s2c","shift","old"],memo:[SO,["×4 min per date and the constant 8.48 (10.48 if you count Mesha = 1)","දිනකට ×4 විනාඩි සහ නියත 8.48 (මේෂ = 1 ලෙස ගණන් කරන්නේ නම් 10.48)"],VR],
+  st:[["x = clock + date × 4 min + 8.48 (h.mm, base 60)","x = වේලාව + දිනය × විනාඩි 4 + 8.48 (පැය.විනාඩි, 60 පදනම)"],["Lagna = (hour part of x ÷ 2, drop remainder) + month","ලග්නය = (x හි පැය කොටස ÷ 2, ඉතිරිය අත්හරින්න) + මාසය"],WRAP,VR]},
+ S3:{t:["order","shift","old"],memo:[SO,["×4 min per date, +12 on the date, +4 on the sign","දිනකට ×4 විනාඩි, දිනයට +12, රාශියට +4"]],
+  st:[["x = clock + 4 × (date + 12) min","x = වේලාව + 4 × (දිනය + 12) විනාඩි"],["k = hour part of x ÷ 2 (drop remainder)","k = x හි පැය කොටස ÷ 2 (ඉතිරිය අත්හරින්න)"],["Lagna = k + month + 4","ලග්නය = k + මාසය + 4"],WRAP,VW(20)]},
+ E3:{t:["order","old"],memo:[SO,["Two constants: ÷30 for the date and 4.4","නියත දෙකක්: දිනයට ÷30 සහ 4.4"],["Hours as decimals (13.10 = 13.17)","පැය දශමයෙන් (13.10 = 13.17)"]],
+  st:[["P = month + date ÷ 30","P = මාසය + දිනය ÷ 30"],["v = P + hours ÷ 2 + 4.4 (hours = h + min ÷ 60)","v = P + පැය ÷ 2 + 4.4 (පැය = h + විනාඩි ÷ 60)"],["Lagna = whole part of v","ලග්නය = v හි පූර්ණ සංඛ්‍යාව"],WRAP,VD]},
+ E3t:{t:["order","tenth","old"],memo:[SO,["Two constants: ÷30 and 4.4","නියත දෙකක්: ÷30 සහ 4.4"],["Minutes to tenth-hours (min ÷ 6)","විනාඩි → දශම පැය (විනාඩි ÷ 6)"]],
+  st:[["Clock in tenths of an hour (13.10 → 13.2)","වේලාව පැයෙන් දශමයකට (13.10 → 13.2)"],["v = month + date ÷ 30 + tenths ÷ 2 + 4.4","v = මාසය + දිනය ÷ 30 + දශම ÷ 2 + 4.4"],["Lagna = whole part of v","ලග්නය = v හි පූර්ණ සංඛ්‍යාව"],WRAP,VD]},
+ S2b:{t:["order","shift","old"],memo:[SO,["×4 min per date and +4 on the sign","දිනකට ×4 විනාඩි සහ රාශියට +4"],["Round the hour ÷ 2 UP","පැය ÷ 2 උඩට වටයන්න"]],
+  st:[["x = clock + date × 4 min","x = වේලාව + දිනය × විනාඩි 4"],["Lagna = (hour part of x ÷ 2, rounded up) + month + 4","ලග්නය = (x හි පැය කොටස ÷ 2, උඩට වටයා) + මාසය + 4"],WRAP,VW(30)]},
+ H2:{t:["order","shift","old"],memo:[SO,["×4 min per date and +4 on the sign","දිනකට ×4 විනාඩි සහ රාශියට +4"],["Clock to the nearest whole hour; round the hour ÷ 2 UP","වේලාව ළඟම පැයට; පැය ÷ 2 උඩට වටයන්න"]],
+  st:[["x = clock (nearest hour) + date × 4 min","x = වේලාව (ළඟම පැයට) + දිනය × විනාඩි 4"],["Lagna = (hour part of x ÷ 2, rounded up) + month + 4","ලග්නය = (x හි පැය කොටස ÷ 2, උඩට වටයා) + මාසය + 4"],WRAP,VW(45)]}
+});
+const BARS={all:()=>m("All docs","සියලු ලේඛන"),sun:()=>m("Sun-sign table","රවි රාශි වගුව"),month:()=>m("Month code / sign tables","මාස කේත / රාශි වගු"),offs:()=>m("Month-offset tables","මාස ඕෆ්සෙට් වගු"),quick:()=>m("Quick checks","ඉක්මන් පරීක්ෂා"),fast:()=>m("Fast methods (S2, S3, E3)","වේගවත් ක්‍රම (S2, S3, E3)")};
+const ALLS={fast:["order","s2c","tenth","shift","old"],all:["order","sun","month","offs","shift","units","aconst","old","quick","s2c","tenth","acc"],sun:["order","sun"],month:["order","month","units"],offs:["order","offs"],quick:["shift","quick","old"]};
+function bar(){$("bar").innerHTML=Object.keys(BARS).map(k=>`<button type="button" data-doc="${k}">📖 ${BARS[k]()}</button>`).join("")}
+function openDoc(id){
+ const [kind,mid]=id.includes(":")?id.split(":"):["",id];
+ const G=GRP[/^D\d+$/.test(mid)?"D":mid],o=LAST.find(x=>x.id===mid);
+ const memo=()=>H(m("What to memorise","මතක තබාගත යුතු දේ"))+`<ul>${G.memo.map(([a,b])=>`<li>${m(a,b)}</li>`).join("")}</ul>`;
+ let title,body;
+ if(G&&kind==="memo"){title=`${o.name} — ${m("What to memorise","මතක තබාගත යුතු දේ")}`;body=memo()+G.t.map(x=>SEC[x]()).join("")}
+ else if(G){title=o.name;body=`<p><code>${o.fm}</code></p><p>${o.steps} ${m("steps","පියවර")} · ${o.ex.toFixed(1)}% ${m("exact","නිවැරදි")} · ${o.mi.toFixed(1)}% ${m("miss >15 min","විනාඩි 15කට වැඩි වැරදි")}${HO[o.id]?` · ${m("hold-out","hold-out (නොදුටු දත්ත)")} ${HO[o.id]}%`:""}</p>`+memo()+H(m("Steps","පියවර"))+`<ol class="n"><li>${m("Step 0: apply the old Sri Lanka time rule if needed","පියවර 0: අවශ්‍ය නම් පැරණි ශ්‍රී ලංකා වේලා රීතිය මුලින් යොදන්න")}</li>${G.st.map(([a,b])=>`<li>${m(a,b)}</li>`).join("")}</ol>`+G.t.map(x=>SEC[x]()).join("")}
+ else{title=BARS[mid]();body=ALLS[mid].map(x=>SEC[x]()).join("")}
+ $("doc").innerHTML=`<h2><span>${title}</span><button type="button" id="x">${m("Close","වසන්න")}</button></h2>${body}`;
+ $("x").onclick=()=>$("dlg").close();$("dlg").showModal();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-doc]");if(b){e.preventDefault();e.stopPropagation();openDoc(b.dataset.doc)}});
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+
+$("f").onsubmit=e=>{e.preventDefault();run()};
+$("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("lg",lang)}catch(x){}run()};
+$("tog").onclick=()=>{const ds=[...document.querySelectorAll("details")],o=ds.some(d=>d.open);
+ ds.forEach(d=>d.open=!o);$("tog").textContent=o?m("Expand all","සියල්ල දිගහරින්න"):m("Collapse all","සියල්ල හකුළන්න")};
+run();
+</script>
+</body>
+</html>

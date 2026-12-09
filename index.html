@@ -15,7 +15,13 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 h1{font-size:1.6rem;margin:0 0 4px}
 .sub{margin:0 0 16px;color:var(--mut)}
 .lg{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut)}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.tab{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec{display:none}
+.sec.on{display:block}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+#gf{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}
 label.chk{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1}
 input,button,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
@@ -61,6 +67,11 @@ th.sr{cursor:pointer;user-select:none}th.sr:hover{color:var(--q)}
 .hint{color:var(--mut);font-size:.85rem;margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .hint button{padding:3px 10px;font-size:.8rem}
 .note{color:var(--mut);font-size:.82rem;margin-top:14px}
+.gtable{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:.9rem}
+.gtable th,.gtable td{border:1px solid var(--line);padding:5px 8px;text-align:left;white-space:normal;border-bottom:1px solid var(--line)}
+.gtable th{background:var(--bg);color:var(--mut);font-weight:600}
+#kgrid{border:0;background:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;max-width:260px;aspect-ratio:1;margin:4px 0 14px}
+#gsel{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 </style>
 </head>
 <body>
@@ -68,11 +79,20 @@ th.sr{cursor:pointer;user-select:none}th.sr:hover{color:var(--q)}
 <header>
  <div>
   <h1 class="t" data-en="Lagna: all methods" data-si="ලග්නය: සියලු ක්‍රම"></h1>
-  <p class="sub t" data-en="Every formula on one input, with accuracy and a full log of steps." data-si="එකම දත්තයකට සියලු සූත්‍ර, නිරවද්‍යතාව සහ සම්පූර්ණ පියවර ලොගය සමඟ."></p>
+  <p class="sub t" data-en="Every formula on one input, with accuracy and a full log of steps — plus a reverse-engineering chart search." data-si="එකම දත්තයකට සියලු සූත්‍ර, නිරවද්‍යතාව සහ සම්පූර්ණ පියවර ලොගය — chart එකකින් දිනය/වේලාව සොයන ප්‍රතිලෝම සෙවුමක් සමඟ."></p>
  </div>
  <label class="lg"><span>සිංහල / English</span>
   <select id="lang"><option value="si">සිංහල</option><option value="en">English</option></select></label>
 </header>
+
+<div class="tabs">
+ <button type="button" class="tab on" data-tab="all"><span class="t" data-en="All methods" data-si="සියලු ක්‍රම"></span></button>
+ <button type="button" class="tab" data-tab="quick"><span class="t" data-en="Chart → Date/Lagna (5 quick reverse methods)" data-si="Chart → දිනය/ලග්නය (ප්‍රතිලෝම ක්‍රම 5)"></span></button>
+ <button type="button" id="how" style="margin-left:auto"><span class="t" data-en="How to calculate" data-si="ගණනය කරන ආකාරය"></span></button>
+</div>
+
+<!-- ================= TAB 1: ALL METHODS ================= -->
+<section class="sec on" id="sec-all">
 
 <form id="f">
  <label><span class="t" data-en="Date" data-si="දිනය"></span><input type="date" id="date" value="2006-05-07" required></label>
@@ -92,24 +112,56 @@ th.sr{cursor:pointer;user-select:none}th.sr:hover{color:var(--q)}
 
 <h2 class="t" data-en="Steps" data-si="පියවර"></h2>
 <div id="logs"></div>
+
+</section>
+
+<!-- ================= TAB 2: QUICK REVERSE (5 mental methods, no brute force) ================= -->
+<section class="sec" id="sec-quick">
+<p class="sub t" data-en="Put each known graha in its house (1–12) and pick the Moon nakshatra. Five quick mental methods (no date-by-date search) return the birth date, lagna and a 2-hour time window, each with its steps and docs." data-si="chart කොටුවේ දන්නා ග්‍රහයින් ඔවුන්ගේ නිවසට (1–12) දමා චන්ද්‍ර නැකත තෝරන්න. මනසින් කළ හැකි ඉක්මන් ක්‍රම 5ක් (දිනෙන් දින සෙවීමකින් තොරව) උපන් දිනය, ලග්නය සහ පැය 2ක වේලා කවුළුවක් දෙයි, සෑම එකක්ම පියවර සහ ලේඛන සමඟ."></p>
+<div id="kgrid"></div>
+<form id="gf">
+ <div id="gsel"></div>
+ <label><span class="t" data-en="From year" data-si="සිට වර්ෂය"></span><input type="number" id="yfrom" value="1945" min="1900" max="2050"></label>
+ <label><span class="t" data-en="To year" data-si="දක්වා වර්ෂය"></span><input type="number" id="yto" value="2025" min="1900" max="2050"></label>
+ <button type="submit" class="go t" data-en="Find date and lagna" data-si="දිනය සහ ලග්නය සොයන්න"></button>
+</form>
+<div class="bar" id="rbar"></div>
+<p id="gstat" class="sub"></p>
+<h2 class="t" data-en="Five quick methods" data-si="ඉක්මන් ක්‍රම 5"></h2>
+<div class="tw"><table id="rtb"></table></div>
+<h2 class="t" data-en="Steps" data-si="පියවර"></h2>
+<div id="rlogs"></div>
+
+</section>
+
+<footer style="margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:0.85rem;color:var(--mut)">
+ <a href="https://github.com/Ishanoshada/Find-Lagna" target="_blank" rel="noopener noreferrer" style="color:var(--q);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px">
+  <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+  <span class="t" data-en="GitHub Repository: Ishanoshada/Find-Lagna" data-si="GitHub මූලාශ්‍ර කේතය: Ishanoshada/Find-Lagna">GitHub Repository: Ishanoshada/Find-Lagna</span>
+ </a>
+</footer>
+
 <dialog id="dlg"><div id="doc"></div></dialog>
 </main>
 
 <script>
+/* ====================================================================
+   SHARED UTILITIES (used by both tabs)
+   ==================================================================== */
 const SG=["මේෂ","වෘෂභ","මිථුන","කටක","සිංහ","කන්‍යා","තුලා","වෘශ්චික","ධනු","මකර","කුම්භ","මීන"];
-const MNS={en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],si:["ජන","පෙබ","මාර්","අප්‍රේ","මැයි","ජූනි","ජූලි","අගෝ","සැප්","ඔක්","නොවැ","දෙසැ"]};
+const MNS={en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+          si:["ජන","පෙබ","මාර්","අප්‍රේ","මැයි","ජූනි","ජූලි","අගෝ","සැප්","ඔක්","නොවැ","දෙසැ"]};
+const MN=MNS.en;
 const ST=[[4,14],[5,15],[6,15],[7,17],[8,17],[9,17],[10,18],[11,17],[12,16],[1,14],[2,13],[3,14]];
-const TB={15:[645,780,885,1005,1125,1245,1365,45,165,285,405,525],
- 10:[650,770,880,1010,1120,1250,1370,50,170,290,410,530],
- 5:[650,775,885,1005,1125,1245,1365,50,170,285,410,530],
- 1:[650,774,886,1008,1124,1246,1366,46,168,286,408,528]};
-const S0=[5,6,7,8,9,10,11,0,1,2,3,4];
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
 const hm=v=>{const a=Math.abs(Math.round(v));return(v<0?"-":"")+Math.floor(a/60)+"."+pad(a%60)};
+const clock=v=>{v=((Math.round(v)%1440)+1440)%1440;return pad(Math.floor(v/60))+":"+pad(v%60)};
 const mod=(a,n)=>((a%n)+n)%n;
-let lang="si";try{lang=localStorage.getItem("lg")||"si"}catch(e){}
-const m=(e,s)=>lang==="si"?s:e;          // pick English / Sinhala text
+const n360=x=>{x=x%360;return x<0?x+360:x};
+const n180=x=>((x+180)%360+360)%360-180;
+let lang="si";try{const v=localStorage.getItem("lg");if(v==="si"||v==="en")lang=v}catch(e){}
+const m=(e,s)=>lang==="si"?s:e;
 const mn=i=>MNS[lang][i];
 
 function slOff(y,mo,d){const t=Date.UTC(y,mo-1,d);
@@ -121,6 +173,15 @@ function statics(){
  document.documentElement.lang=lang;$("lang").value=lang;
  document.querySelectorAll(".t").forEach(e=>e.textContent=e.dataset[lang]);
 }
+
+/* ====================================================================
+   TAB 1: ALL METHODS (from index.html)
+   ==================================================================== */
+const TB={15:[645,780,885,1005,1125,1245,1365,45,165,285,405,525],
+ 10:[650,770,880,1010,1120,1250,1370,50,170,290,410,530],
+ 5:[650,775,885,1005,1125,1245,1365,50,170,285,410,530],
+ 1:[650,774,886,1008,1124,1246,1366,46,168,286,408,528]};
+const S0=[5,6,7,8,9,10,11,0,1,2,3,4];
 
 function run(){
  statics();
@@ -209,7 +270,6 @@ function run(){
   q(m(`Step 5: sign number ${lag} from Mesha (0) = ${SG[lag]}`,`පියවර 5: මේෂ (0) සිට රාශි අංකය ${lag} = ${SG[lag]}`));
   return{sign:lag,rem}});
 
-
  // ---- new fast methods (S2, S3, E3, E3t, S2b, H2)
  const wr=(tot,lag)=>tot>=12?m(` -> ${lag} (wrap at 12)`,` -> ${lag} (12ට වැඩි නම් 12 අඩු කරන්න)`):"";
  mk("S2",m("S2. One-constant method","S2. තනි-නියත ක්‍රමය"),m("×4 and 8.48","×4 සහ 8.48"),"x = t + 4·date + 8.48 ; lagna = ⌊x / 2h⌋ + month (Mesha = 0)",92.6,0.7,q=>{
@@ -259,8 +319,8 @@ function run(){
  $("tog").textContent=m("Collapse all","සියල්ල හකුළන්න");bar();
 }
 
-// ---------- docs popups
-let LAST=[];let SORT={k:"steps",dir:1};   // default: steps low -> high
+/* ---------- docs / sort (tab 1) ---------- */
+let LAST=[];let SORT={k:"steps",dir:1};
 function renderTb(){
  const b0=LAST.find(o=>o.id==="Page")||LAST[0],mar=o=>Math.min(o.rem,120-o.rem);
  const KEY={steps:o=>o.steps,ex:o=>o.ex,mi:o=>o.mi,rem:o=>o.rem,mar};
@@ -274,7 +334,7 @@ document.addEventListener("click",e=>{const h=e.target.closest("th[data-sort]");
 $("rst").onclick=()=>{SORT={k:"steps",dir:1};renderTb()};
 const db=(id,l)=>`<button type="button" class="dbtn" data-doc="${id}">${l}</button>`;
 const H=x=>`<h3>${x}</h3>`;
-const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const tbl=(h,r)=>`<div class="tw"><table>${h.map(x=>`<th>${x}</th>`).join("")}${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const OFS=[15,10,5,1],DST=[1,32,60,91,121,152,182,213,244,274,305,335];
 const SEC={
  order:()=>H(m("Sign order","රාශි අනුපිළිවෙල"))+`<p>${SG.map((x,i)=>`${i+1} ${x}`).join(" → ")} → ${SG[0]}</p>`,
@@ -347,11 +407,291 @@ function openDoc(id){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-doc]");if(b){e.preventDefault();e.stopPropagation();openDoc(b.dataset.doc)}});
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 
+/* ====================================================================
+   TAB 2: QUICK METHOD / REVERSE ENG (from temp-index.html)
+   ==================================================================== */
+function sunInfo(day){
+ const Y=new Date(day).getUTCFullYear();let b;
+ ST.forEach(([sm,sd],i)=>[Y,Y-1].forEach(yy=>{const s=Date.UTC(yy,sm-1,sd);
+  if(s<=day){const g=Math.round((day-s)/864e5);if(!b||g<b.g)b={i,g,sm,sd}}}));
+ return b}
+
+const GR=["රවි","චන්ද්‍ර","කුජ","බුධ","ගුරු","සිකුරු","සෙනසුරු","රාහු","කේතු"];
+const GAB=["ර","ච","කු","බු","ගු","සි","සෙ","රා","කේ"];
+const NK=["අස්විද","බරණී","කැටපත","රෙහෙණ","මුවසිරස","අදාල","පුනාවැස","පුෂ","අස්ලිස","මා","පුව (පූර්ව ඵල්ගුනි)","උත්‍ර (උත්තර ඵල්ගුනි)","හත","සිත","සා","විසා","අනුරාධා","ජ්‍යෙෂ්ඨා","මුල","පූරාෂාඪ","උත්‍රාෂාඪ","ශ්‍රවණ","ධනිෂ්ඨා","සතභිස","පුවපුටුප (පූර්වභද්‍ර)","උත්‍රපුටුප (උත්තරභද්‍ර)","රේවතී"];
+const HP={1:[2,1],2:[3,1],3:[4,1],4:[4,2],5:[4,3],6:[4,4],7:[3,4],8:[2,4],9:[1,4],10:[1,3],11:[1,2],12:[1,1]};
+const EL={mercury:[[0.38709927,0.00000037],[0.20563593,0.00001906],[7.00497902,-0.00594749],[252.25032350,149472.67411175],[77.45779628,0.16047689],[48.33076593,-0.12534081]],
+venus:[[0.72333566,0.00000390],[0.00677672,-0.00004107],[3.39467605,-0.00078890],[181.97909950,58517.81538729],[131.60246718,0.00268329],[76.67984255,-0.27769418]],
+earth:[[1.00000261,0.00000562],[0.01671123,-0.00004392],[-0.00001531,-0.01294668],[100.46457166,35999.37244981],[102.93768193,0.32327364],[0,0]],
+mars:[[1.52371034,0.00001847],[0.09339410,0.00007882],[1.84969142,-0.00813131],[-4.55343205,19140.30268499],[-23.94362959,0.44441088],[49.55953891,-0.29257343]],
+jupiter:[[5.20288700,-0.00011607],[0.04838624,-0.00013253],[1.30439695,-0.00183714],[34.39644051,3034.74612775],[14.72847983,0.21252668],[100.47390909,0.20469106]],
+saturn:[[9.53667594,-0.00125060],[0.05386179,-0.00050991],[2.48599187,0.00193609],[49.95424423,1222.49362201],[92.59887831,-0.41897216],[113.66242448,-0.28867794]]};
+function helioXY(p,T){const[a0,ar]=EL[p][0],[e0,er]=EL[p][1],[I0,Ir]=EL[p][2],[L0,Lr]=EL[p][3],[w0,wr_]=EL[p][4],[O0,Or]=EL[p][5];
+ const a=a0+ar*T,e=e0+er*T,I=I0+Ir*T,L=L0+Lr*T,wbar=w0+wr_*T,Om=O0+Or*T,w=wbar-Om;
+ let M=n180(L-wbar);const es=180/Math.PI*e;let E=M+es*Math.sin(M*Math.PI/180);
+ for(let i=0;i<8;i++){const dM=M-(E-es*Math.sin(E*Math.PI/180)),dE=dM/(1-e*Math.cos(E*Math.PI/180));E+=dE;if(Math.abs(dE)<1e-6)break}
+ const xp=a*(Math.cos(E*Math.PI/180)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*Math.PI/180);
+ const wr=w*Math.PI/180,Omr=Om*Math.PI/180,Ir_=I*Math.PI/180;
+ const x=(Math.cos(wr)*Math.cos(Omr)-Math.sin(wr)*Math.sin(Omr)*Math.cos(Ir_))*xp+(-Math.sin(wr)*Math.cos(Omr)-Math.cos(wr)*Math.sin(Omr)*Math.cos(Ir_))*yp;
+ const y=(Math.cos(wr)*Math.sin(Omr)+Math.sin(wr)*Math.cos(Omr)*Math.cos(Ir_))*xp+(-Math.sin(wr)*Math.sin(Omr)+Math.cos(wr)*Math.cos(Omr)*Math.cos(Ir_))*yp;
+ return[x,y]}
+function jdUT0(y,m,d){let yy=y,mm=m;if(mm<=2){yy--;mm+=12}const A=Math.floor(yy/100),B=2-A+Math.floor(A/4);
+ return Math.floor(365.25*(yy+4716))+Math.floor(30.6001*(mm+1))+d+B-1524.5}
+function geoLon(p,T,ex,ey){const[xp,yp]=helioXY(p,T);return n360(Math.atan2(yp-ey,xp-ex)*180/Math.PI)}
+function moonLon(T){const D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,
+ Mp=134.9633964+477198.8675055*T,F=93.2720950+483202.0175233*T,Lp=218.3164477+481267.88123421*T,r=Math.PI/180;
+ const s=6.289*Math.sin(Mp*r)+1.274*Math.sin((2*D-Mp)*r)+0.6583*Math.sin(2*D*r)+0.2136*Math.sin(2*Mp*r)-0.1851*Math.sin(M*r)-0.1143*Math.sin(2*F*r);
+ return n360(Lp+s)}
+function nodeLon(T){return n360(125.04452-1934.136261*T+0.0020708*T*T)}
+function ayan(T){return 23.8571+1.397*T}
+function houseOf(sign,lagna){return((sign-lagna+12)%12)+1}
+function depth(lon,s,w){return w/2-Math.abs(n180(lon-(s*w+w/2)))}
+function eph(y,m,d,tc){
+ const T=(jdUT0(y,m,d)+(tc-330)/1440-2451545)/36525,a=ayan(T),[ex,ey]=helioXY('earth',T),s=l=>n360(l-a),r=s(nodeLon(T));
+ return[null,s(moonLon(T)),s(geoLon('mars',T,ex,ey)),s(geoLon('mercury',T,ex,ey)),s(geoLon('jupiter',T,ex,ey)),s(geoLon('venus',T,ex,ey)),s(geoLon('saturn',T,ex,ey)),r,n360(r+180)]}
+function renderPreview(){
+ const byH={};
+ document.querySelectorAll('#gsel select[data-g]').forEach(s=>{if(s.value){(byH[s.value]=byH[s.value]||[]).push(GAB[+s.dataset.g])}});
+ for(let h=1;h<=12;h++){const c=$("kc"+h);if(c)c.textContent=(byH[h]||[]).join(" ")}
+}
+/*RV-CORE*/
+/* ---- quick reverse methods: constants a person must remember (fitted by brute force in lagna_reverse.py) ---- */
+const RV={
+ dial:{4:[11.7,30.35],6:[25.7,12.22],7:[101.4,-19.34]},   // Jupiter, Saturn, Rahu: sidereal lon ≈ c + rate·(t−2000)
+ n0:14.75,nyr:9.95,npd:27/27.3217,                         // Moon nakshatra dial
+ tol:{4:1,6:1,7:0},                                        // allowed sign error per planet
+ M:{M1:[4,6,7],M2:[6,7],M3:[4,7],M4:[4,6],M5:[7]},
+ acc:{M1:[99.0,2.2],M2:[98.8,3.4],M3:[98.8,3.5],M4:[99.6,8.2],M5:[98.8,11.0]}   // hold-out date hit %, avg candidate dates
+};
+const rvAB=g=>[RV.dial[g][0]/30,RV.dial[g][1]/30];          // sign = floor(a + b·ΔY)
+const rvDoy=ms=>{const d=new Date(ms);return Math.round((ms-Date.UTC(d.getUTCFullYear(),0,0))/864e5)};
+const rvT=ms=>new Date(ms).getUTCFullYear()+(rvDoy(ms)-0.5)/365.25;
+const rvSign=(g,t)=>Math.floor((((RV.dial[g][0]+RV.dial[g][1]*(t-2000))%360)+360)%360/30);
+const rvNakP=ms=>{const d=new Date(ms);return (((RV.n0+RV.nyr*(d.getUTCFullYear()-2000)+RV.npd*(rvDoy(ms)-1))%27)+27)%27};
+const rvMoonOk=(ms,nak,tn)=>Math.abs((((rvNakP(ms)-(nak+0.5)+13.5)%27)+27)%27-13.5)<=tn;
+const rvMoonSigns=nak=>[...new Set([Math.floor(nak*12/27),Math.floor(((nak+1)*12-1)/27)])];
+const rvMoonSignOk=(ms,want)=>Math.abs((((rvNakP(ms)*360/27-(want*30+15))%360)+540)%360-180)<=28.4;
+const rvBand=(g,t,want,tol)=>Math.abs((((rvSign(g,t)-want)%12)+12+6)%12-6)<=tol[g];
+
+/* h: houses by graha index (null = unknown); nak: 0-based or null; gs: slow planets used for the year */
+function rvSolve(h,nak,gs,y1,y2,tolIn,tn){
+ const tol=tolIn||RV.tol,hs=h[0],out={sunSigns:[],per:[],cl:[]},days=[];
+ const used=gs.filter(g=>h[g]!=null);
+ const sSet=nak==null?[0,1,2,3,4,5,6,7,8,9,10,11]:[...new Set(rvMoonSigns(nak).map(s=>(((s-(h[1]-hs))%12)+12)%12))];
+ out.sunSigns=sSet;
+ sSet.forEach(i=>{
+  const P={i,years:{}},ok=[];used.forEach(g=>P.years[g]=[]);
+  for(let Y=y1;Y<=y2;Y++){
+   const st=Date.UTC(Y,ST[i][0]-1,ST[i][1]);let all=true;
+   used.forEach(g=>{const want=(((i+h[g]-hs)%12)+12)%12;
+    const p=rvBand(g,rvT(st),want,tol)||rvBand(g,rvT(st+30*864e5),want,tol);
+    if(p)P.years[g].push(Y);else all=false});
+   if(!all)continue;ok.push(Y);
+   for(let k=0;k<=30;k++){const ms=st+k*864e5;
+    if(nak!=null){if(!rvMoonOk(ms,nak,tn||1))continue}
+    else if(h[1]!=null&&!rvMoonSignOk(ms,(((i+h[1]-hs)%12)+12)%12))continue;
+    if(used.every(g=>rvBand(g,rvT(ms),(((i+h[g]-hs)%12)+12)%12,tol)))days.push([ms,i])}
+  }
+  P.ok=ok;out.per.push(P)});
+ days.sort((a,b)=>a[0]-b[0]);
+ days.forEach(([ms,i])=>{const c=out.cl[out.cl.length-1];
+  if(c&&c.i===i&&ms-c.b<=864e5)c.b=ms;else out.cl.push({a:ms,b:ms,i})});
+ return out}
+
+/* solve with the "loosen Rahu by one sign" retry used in the Python scoring */
+function rvRun(h,nak,gs,y1,y2){
+ let r=rvSolve(h,nak,gs,y1,y2,null,1),loose=false;
+ if(!r.cl.length&&gs.includes(7)){r=rvSolve(h,nak,gs,y1,y2,{4:1,6:1,7:1},1);loose=true}
+ r.loose=loose;return r}
+
+/* lagna and 2-hour clock windows from the Sun house and the date (baseline sun-sign method, run backwards) */
+function rvTime(i,hs,ms,off){
+ const d=new Date(ms),Y=d.getUTCFullYear();
+ let st=Date.UTC(Y,ST[i][0]-1,ST[i][1]);if(st>ms)st=Date.UTC(Y-1,ST[i][0]-1,ST[i][1]);
+ const g=Math.round((ms-st)/864e5),shift=4*g,k=(((1-hs)%12)+12)%12,w=[];
+ [k,k+12].forEach(kk=>{const t0=Math.max(375+120*kk-shift,375),t1=Math.min(375+120*kk+120-shift,1815);if(t1>t0)w.push([t0+off,t1+off])});
+ return{g,shift,k,w,lag:(((i-(hs-1))%12)+12)%12}}
+/*RV-END*/
+/* ---- quick reverse: UI, logs, docs ---- */
+const RVN={M1:["M1. Jupiter + Saturn + Rahu","M1. ගුරු + සෙනසුරු + රාහු"],M2:["M2. Saturn + Rahu","M2. සෙනසුරු + රාහු"],M3:["M3. Jupiter + Rahu","M3. ගුරු + රාහු"],M4:["M4. Jupiter + Saturn (no Rahu)","M4. ගුරු + සෙනසුරු (රාහු නැතිව)"],M5:["M5. Rahu only (fastest)","M5. රාහු පමණක් (වේගවත්ම)"]};
+const rvName=k=>m(RVN[k][0],RVN[k][1]);
+const rvDate=ms=>{const d=new Date(ms);return d.getUTCFullYear()+"."+pad(d.getUTCMonth()+1)};
+const rvAbbr=g=>GR[g];
+let RVLAST=null;
+
+function rvInputs(){
+ const h=[...document.querySelectorAll('#gsel select[data-g]')].map(s=>s.value===""?null:+s.value);
+ const nk=$("nksel").value===""?null:+$("nksel").value;
+ return{h,nak:nk,y1:+$("yfrom").value,y2:+$("yto").value}}
+
+function rvVerify1(i,h,nak,day){
+ let tm=rvTime(i,h[0],day,0);if(!tm.w.length)return null;
+ const dd=new Date(day),Y=dd.getUTCFullYear(),M=dd.getUTCMonth()+1,D=dd.getUTCDate(),off=Math.round((slOff(Y,M,D)-5.5)*60);
+ tm=rvTime(i,h[0],day,off);
+ /* mid of the first window in standard time; a window past 24:00 is the early morning of the SAME date (baseline rule: before 6.15 add 24 h) */
+ const std=(tm.w[0][0]+tm.w[0][1])/2-off,tc=((std%1440)+1440)%1440;
+ const L=eph(Y,M,D,tc);let ok=0,n=0;
+ let mg=0;
+ for(let g=1;g<9;g++)if(h[g]!=null){n++;const dp=depth(L[g],(tm.lag+h[g]-1)%12,30);if(dp>=(g===1?-1.2:-0.6))ok++;mg+=Math.max(-3,Math.min(dp,3))}
+ if(nak!=null){n++;const dp=depth(L[1],nak,360/27);if(dp>=-1.2)ok++}
+ const de=nak==null?0:Math.abs((((rvNakP(day)-(nak+0.5)+13.5)%27)+27)%27-13.5);
+ return{ok,n,mg,de,tm,win:tm.w[0],off,day}}
+function rvVerify(c,h,nak){let best=null;
+ for(let ms=c.a;ms<=c.b;ms+=864e5){const v=rvVerify1(c.i,h,nak,ms);if(v&&(!best||v.ok>best.ok||(v.ok===best.ok&&(v.de<best.de-1e-9||(Math.abs(v.de-best.de)<1e-9&&v.mg>best.mg)))))best=v}
+ return best||{ok:0,n:0,tm:rvTime(c.i,h[0],c.a,0),win:null,day:c.a}}
+const rvRank=(cl,h,nak,cap)=>cl.slice(0,cap).map(c=>{const v=rvVerify(c,h,nak);return{c:{a:v.day,b:v.day,i:c.i},v}}).sort((p,r)=>(r.v.n?r.v.ok/r.v.n:0)-(p.v.n?p.v.ok/p.v.n:0)||(p.v.de||0)-(r.v.de||0)||(r.v.mg||0)-(p.v.mg||0)||p.c.a-r.c.a);
+const rvScore=r=>r.length&&r[0].v.n?r[0].v.ok/r[0].v.n:0;
+
+function rvPlanetLine(g,P,h,hs,i,tol){
+ const [a,b]=rvAB(g),want=(((i+h[g]-hs)%12)+12)%12;
+ const ys=P.years[g],lst=ys.length>16?ys.slice(0,16).join(", ")+" … ("+ys.length+")":ys.join(", ")||m("none","නැත");
+ return m(`Dial ${GR[g]}: sign = ⌊${a.toFixed(3)} ${b<0?"−":"+"} ${Math.abs(b).toFixed(4)}·(year−2000)⌋ must be ${SG[want]}${tol[g]?" ±1":""} → years ${lst}`,
+  `${GR[g]} ඩයලය: රාශිය = ⌊${a.toFixed(3)} ${b<0?"−":"+"} ${Math.abs(b).toFixed(4)}·(වර්ෂය−2000)⌋ = ${SG[want]}${tol[g]?" ±1":""} විය යුතුය → වර්ෂ ${lst}`)}
+
+function rvLog(k,inp,res,ranked){
+ const L=[],q=(s,c="")=>L.push([s,c]),{h,nak}=inp,hs=h[0],gs=RV.M[k].filter(g=>h[g]!=null);
+ q(m(`Input: houses ${[0,1,2,3,4,5,6,7,8].map(g=>GAB[g]+"="+(h[g]??"?")).join(" ")}, nakshatra ${nak==null?"?":NK[nak]}, years ${inp.y1}–${inp.y2}`,
+     `ආදානය: නිවාස ${[0,1,2,3,4,5,6,7,8].map(g=>GAB[g]+"="+(h[g]??"?")).join(" ")}, නැකත ${nak==null?"?":NK[nak]}, වසර ${inp.y1}–${inp.y2}`));
+ if(hs==null||(nak!=null&&h[1]==null)){q(m("Sun house (and Moon house when a nakshatra is given) is needed.","රවි නිවස (සහ නැකත දුන්නේ නම් චන්ද්‍ර නිවස) අවශ්‍යයි."),"warn");return L}
+ if(nak!=null){
+  const ms=rvMoonSigns(nak);
+  q(m(`Step 1: nakshatra ${NK[nak]} (#${nak+1}) → Moon sign = ⌊${nak} × 4/9⌋ = ${ms.map(s=>SG[s]).join(" or ")}${ms.length>1?" (nakshatra straddles two signs, try both)":""}`,
+      `පියවර 1: නැකත ${NK[nak]} (#${nak+1}) → චන්ද්‍ර රාශිය = ⌊${nak} × 4/9⌋ = ${ms.map(s=>SG[s]).join(" හෝ ")}${ms.length>1?" (නැකත රාශි දෙකක් අතර, දෙකම බලන්න)":""}`));
+  q(m(`Step 2: Sun sign = Moon sign − (Moon house − Sun house) = Moon sign − (${h[1]} − ${hs}) → ${res.sunSigns.map(i=>SG[i]+" ("+mn(ST[i][0]-1)+" "+ST[i][1]+" +30 d)").join(" ; ")}`,
+      `පියවර 2: රවි රාශිය = චන්ද්‍ර රාශිය − (චන්ද්‍ර නිවස − රවි නිවස) = චන්ද්‍ර රාශිය − (${h[1]} − ${hs}) → ${res.sunSigns.map(i=>SG[i]+" ("+mn(ST[i][0]-1)+" "+ST[i][1]+" +දින 30)").join(" ; ")}`))}
+ else q(m("No usable nakshatra: all 12 Sun signs are possible; the Moon house and the real ephemeris decide.","භාවිතා කළ හැකි නැකතක් නැත: රවි රාශි 12ම හැකිය; චන්ද්‍ර නිවස සහ සැබෑ ග්‍රහ ගණනය තීරණය කරයි."),"warn");
+ let n=3;
+ res.per.forEach(P=>{gs.forEach((g,gi)=>{const ln=rvPlanetLine(g,P,h,hs,P.i,res.loose?{4:1,6:1,7:1}:RV.tol);q(`${m("Step","පියවර")} 3${"abc"[gi]}${res.per.length>1?" ("+SG[P.i]+")":""}: `+ln)});
+  q(m(`   years kept by all: ${P.ok.length?P.ok.join(", "):"none"}`,`   සියල්ලට ගැළපෙන වර්ෂ: ${P.ok.length?P.ok.join(", "):"නැත"}`),P.ok.length?"ok":"warn")});
+ n+=1;
+ if(res.loose)q(m("Rahu loosened by one sign (nothing fitted exactly).","රාහු රාශියක් ඉඩ දුන්නා (නිවැරදිව කිසිවක් නොගැළපුණි)."),"warn");
+ if(nak==null)q(m(`Step ${n}: Moon dial: Moon sign = Sun sign + (${h[1]??"?"} − ${hs}); keep days whose dial longitude is in that sign (±13°) → ${res.cl.length} date group(s); the ephemeris check below ranks them`,`පියවර ${n}: චන්ද්‍ර ඩයලය: චන්ද්‍ර රාශිය = රවි රාශිය + (${h[1]??"?"} − ${hs}); ඩයල් දේශාංශය ඒ රාශියේ (±13°) පවතින දින තබන්න → දින කණ්ඩායම් ${res.cl.length}; පහත ග්‍රහ පරීක්ෂාවෙන් ඒවා පෙළගස්වයි`));
+ else q(m(`Step ${n}: Moon dial nak = (${RV.n0} + ${RV.nyr}·(year−2000) + 0.988·(day of year−1)) mod 27 must be within ±1 of ${nak+0.5} → ${res.cl.length} date group(s)`,
+  `පියවර ${n}: චන්ද්‍ර ඩයලය නැකත = (${RV.n0} + ${RV.nyr}·(වර්ෂය−2000) + 0.988·(වසරේ දිනය−1)) mod 27, ${nak+0.5} සමඟ ±1ක් ඇතුළත විය යුතුය → දින කණ්ඩායම් ${res.cl.length}`));
+ n++;
+ if(!ranked.length){q(m("No date fits. Check the houses and the nakshatra (a wrong nakshatra is the usual cause), or widen the years.","ගැළපෙන දිනයක් නැත. නිවාස සහ නැකත පරීක්ෂා කරන්න (බොහෝවිට වැරදි නැකතක්), නැතහොත් වසර පරාසය වැඩි කරන්න."),"warn");return L}
+ const top=ranked[0];
+ q(m(`Step ${n}: lagna = Sun sign − (Sun house − 1) = ${SG[top.c.i]} − ${hs-1} = ${SG[top.v.tm.lag]}`,`පියවර ${n}: ලග්නය = රවි රාශිය − (රවි නිවස − 1) = ${SG[top.c.i]} − ${hs-1} = ${SG[top.v.tm.lag]}`));n++;
+ const tm=top.v.tm;
+ q(m(`Step ${n}: k = (1 − ${hs}) mod 12 = ${tm.k}; d = ${tm.g} days since entry, shift = 4·${tm.g} = ${hm(tm.shift)}; time = 6.15 + ${tm.k}×2h − ${hm(tm.shift)} = ${tm.w.map(w=>clock(w[0])+"–"+clock(w[1])).join("  or  ")}${top.v.off?" (old SL clock)":""}`,
+     `පියවර ${n}: k = (1 − ${hs}) mod 12 = ${tm.k}; d = රවි ඇතුළු වී දින ${tm.g}, shift = 4·${tm.g} = ${hm(tm.shift)}; වේලාව = 6.15 + ${tm.k}×පැය 2 − ${hm(tm.shift)} = ${tm.w.map(w=>clock(w[0])+"–"+clock(w[1])).join("  හෝ  ")}${top.v.off?" (පැරණි ශ්‍රී ලංකා වේලාව)":""}`));
+ q(m("Candidates (best first, checked against the real ephemeris):","අපේක්ෂකයන් (හොඳම මුලින්, සැබෑ ග්‍රහ ගණනයෙන් පරීක්ෂා කළ):"));
+ ranked.slice(0,12).forEach((r,j)=>q(`${rvDate(r.c.a)}${(r.c.b>r.c.a && rvDate(r.c.a)!==rvDate(r.c.b))?" – "+rvDate(r.c.b):""} · ${SG[r.v.tm.lag]} · ${r.v.win?r.v.tm.w.map(w=>clock(w[0])+"–"+clock(w[1])).join(" / "):"-"} · ${r.v.ok}/${r.v.n}`,j===0?"res":(r.v.n&&r.v.ok===r.v.n?"ok":"")));
+ return L}
+
+function rvCalc(){
+ statics();
+ const inp=rvInputs(),{h,nak}=inp,out={};
+ const ok=h[0]!=null&&(nak==null||h[1]!=null);
+ Object.keys(RV.M).forEach(k=>{
+  const gs=RV.M[k],o={k,gs,res:null,ranked:[],ignored:false};let useNak=nak;
+  if(ok){o.res=rvRun(h,nak,gs,inp.y1,inp.y2);o.ranked=rvRank(o.res.cl,h,nak,60);
+   if(nak!=null&&rvScore(o.ranked)<1){      /* nakshatra does not fit: retry without it (Moon house + ephemeris) */
+    const r2=rvRun(h,null,gs,inp.y1,inp.y2),k2=rvRank(r2.cl,h,null,150);
+    if(rvScore(k2)>rvScore(o.ranked)){o.res=r2;o.ranked=k2;useNak=null;o.ignored=true}}}
+  else o.res={sunSigns:[],per:[],cl:[]};
+  o.log=rvLog(k,{...inp,nak:useNak},o.res,o.ranked);
+  if(o.ignored)o.log.splice(1,0,[m("The chosen nakshatra does not fit these houses (a nakshatra and the Moon house must be in the same sign), so it was ignored.","තෝරාගත් නැකත මෙම නිවාස සමඟ නොගැළපේ (නැකතක් සහ චන්ද්‍ර නිවස එකම රාශියක විය යුතුය), එනිසා එය නොසලකා හැරියා."),"warn"]);
+  o.steps=5+gs.filter(g=>h[g]!=null).length;
+  out[k]=o});
+ RVLAST={inp,out};rvRender()}
+
+function rvRender(){
+ if(!RVLAST)return;const {inp,out}=RVLAST,ks=Object.keys(out);
+ const memo={M1:"6 + 3",M2:"4 + 3",M3:"4 + 3",M4:"4 + 3",M5:"2 + 3"};
+ $("gstat").textContent=inp.h[0]==null?m("Set the Sun house.","රවි නිවස තෝරන්න."):(out.M1.ignored?m("The nakshatra does not match the houses, so it was ignored (Moon house + ephemeris check used).","නැකත නිවාස සමඟ නොගැළපෙන නිසා නොසලකා හැරියා (චන්ද්‍ර නිවස + ග්‍රහ පරීක්ෂාව භාවිතා කළා)."):"");
+ $("rtb").innerHTML=`<tr><th>${m("Method","ක්‍රමය")}</th><th>${m("Memorise (dial numbers + 3 Moon numbers)","මතක තබාගත යුතු (ඩයල් අංක + චන්ද්‍ර අංක 3)")}</th><th>${m("Steps","පියවර")}</th><th>${m("Dates left","ඉතිරි දින")}</th><th>${m("Best date","හොඳම දිනය")}</th><th>${m("Lagna","ලග්නය")}</th><th>${m("Time","වේලාව")}</th><th>${m("Ephemeris check","ග්‍රහ පරීක්ෂාව")}</th><th>${m("Hold-out hit %","hold-out නිවැරදි %")}</th><th>${m("Avg dates left","සාමාන්‍ය ඉතිරි දින")}</th></tr>`+
+  ks.map(k=>{const o=out[k],t=o.ranked[0],ok2=t&&t.v.n&&t.v.ok===t.v.n;
+   return `<tr><td>${rvName(k)}<button type="button" class="dbtn" data-rdoc="${k}">📖 ${m("Docs","ලේඛන")}</button></td><td>${memo[k]}</td><td class="n">${o.steps}</td><td class="n">${o.res.cl.length}</td><td>${t?(rvDate(t.c.a)+(t.c.b>t.c.a && rvDate(t.c.a)!==rvDate(t.c.b)?" – "+rvDate(t.c.b):"")):"-"}</td><td><b>${t?SG[t.v.tm.lag]:"-"}</b></td><td>${t&&t.v.win?t.v.tm.w.map(w=>clock(w[0])+"–"+clock(w[1])).join(" / "):"-"}</td><td class="${ok2?"o":"w"}">${t?t.v.ok+"/"+t.v.n:"-"}</td><td class="n">${RV.acc[k][0].toFixed(1)}</td><td class="n">${RV.acc[k][1].toFixed(1)}</td></tr>`}).join("");
+ $("rlogs").innerHTML=ks.map(k=>{const o=out[k],t=o.ranked[0];
+  return `<details ${k==="M1"?"open":""}><summary><span>${rvName(k)} → ${t?rvDate(t.c.a)+" · "+SG[t.v.tm.lag]:"-"}${`<button type="button" class="dbtn" data-rdoc="${k}">📖 ${m("Docs","ලේඛන")}</button>`}</span><i>${o.steps} ${m("steps","පියවර")} · ${RV.acc[k][0].toFixed(1)}% ${m("hit","නිවැරදි")}</i></summary><ol>${o.log.map(([s,c])=>`<li class="${c}">${s}</li>`).join("")}</ol></details>`}).join("");
+ $("rbar").innerHTML=`<button type="button" data-rdoc="all">📖 ${m("How reverse works","ප්‍රතිලෝමය ක්‍රියා කරන ආකාරය")}</button><button type="button" data-rdoc="tables">📖 ${m("Dial and nakshatra tables","ඩයල් සහ නැකත් වගු")}</button><button type="button" data-rdoc="acc">📖 ${m("Brute-force accuracy","brute-force නිරවද්‍යතාව")}</button>`}
+const rvRefresh=()=>{if(RVLAST)rvCalc()};
+
+function rvDoc(id){
+ let title,body;const T=(h,r)=>tbl(h,r);
+ const dialTbl=()=>H(m("Slow-planet dials (Mesha = 0, ΔY = year − 2000)","මන්ද ග්‍රහ ඩයල් (මේෂ = 0, ΔY = වර්ෂය − 2000)"))+T([m("Planet","ග්‍රහයා"),m("Sign formula","රාශි සූත්‍රය"),m("Allowed error","ඉඩ")],[4,6,7].map(g=>{const [a,b]=rvAB(g);return[GR[g],`⌊${a.toFixed(3)} ${b<0?"−":"+"} ${Math.abs(b).toFixed(4)}·ΔY⌋ mod 12`,g===7?m("exact","නිවැරදි"):"±1"]}))+`<p>${m("Rahu: about 1 sign per 1.55 years (backwards). Saturn: 1 sign per 2.45 years. Jupiter: 1 sign per 0.99 years.","රාහු: වසර 1.55කට රාශියක් (පසුපසට). සෙනසුරු: වසර 2.45කට රාශියක්. ගුරු: වසර 0.99කට රාශියක්.")}</p>`;
+ const moonTbl=()=>H(m("Moon dial","චන්ද්‍ර ඩයලය"))+`<p><code>nak = (${RV.n0} + ${RV.nyr}·ΔY + 0.988·(day of year − 1)) mod 27</code> — ${m("nakshatra shifts about 10 per year and 1 per day; a date repeats every 27.3 days, the 30-day Sun-sign window picks one.","නැකත වසරකට 10ක් සහ දිනකට 1ක් ඉදිරියට යයි; දිනයක් දින 27.3කට වරක් නැවත එයි, දින 30ක රවි රාශි කවුළුව එකක් තෝරයි.")}</p>`+T([m("Nakshatra","නැකත"),"#",m("Moon sign (⌊n×4/9⌋)","චන්ද්‍ර රාශිය (⌊n×4/9⌋)")],NK.map((n,i)=>[n,i+1,rvMoonSigns(i).map(s=>SG[s]).join(" / ")]));
+ if(id==="all"){title=m("Reverse: chart → date + lagna, no brute force","ප්‍රතිලෝම: chart → දිනය + ලග්නය, brute force නැතිව");
+  body=`<p>${m("The chart gives houses, not signs, but every planet's house minus the Sun's house is a sign difference. Two facts do the work: the nakshatra fixes the Moon's sign, so the Sun sign (the month) follows from the Moon and Sun houses; and slow planets move so predictably that a one-line dial gives their sign for any year. The Moon dial then picks the day.","chart එකේ ඇත්තේ නිවාස මිස රාශි නොවේ, නමුත් ග්‍රහයෙකුගේ නිවස − රවි නිවස රාශි වෙනසකි. කරුණු දෙකක් වැඩේ කරයි: නැකතෙන් චන්ද්‍ර රාශිය තීරණය වන නිසා චන්ද්‍ර සහ රවි නිවස්වලින් රවි රාශිය (මාසය) ලැබේ; මන්ද ග්‍රහයින් ඉතා නිසි ලෙස ගමන් කරන නිසා පේළි එකක සූත්‍රයකින් ඕනෑම වසරක ඔවුන්ගේ රාශිය ලැබේ. ඉන්පසු චන්ද්‍ර ඩයලය දිනය තෝරයි.")}</p>
+  <ol class="n"><li>${m("Nakshatra → Moon sign.","නැකත → චන්ද්‍ර රාශිය.")}</li><li>${m("Moon sign − (Moon house − Sun house) = Sun sign → 30-day month window.","චන්ද්‍ර රාශිය − (චන්ද්‍ර නිවස − රවි නිවස) = රවි රාශිය → දින 30ක මාස කවුළුව.")}</li><li>${m("Slow-planet dials (Jupiter, Saturn, Rahu) keep only the years that fit.","මන්ද ග්‍රහ ඩයල් (ගුරු, සෙනසුරු, රාහු) ගැළපෙන වර්ෂ පමණක් තබයි.")}</li><li>${m("Moon dial picks the day in the window.","චන්ද්‍ර ඩයලය කවුළුවේ දිනය තෝරයි.")}</li><li>${m("Lagna = Sun sign − (Sun house − 1).","ලග්නය = රවි රාශිය − (රවි නිවස − 1).")}</li><li>${m("Birth time = the baseline method run backwards: 6.15 + 2h × k − 4 min × d, a 2-hour window.","උපන් වේලාව = මූලික ක්‍රමය ආපසු: 6.15 + පැය 2 × k − විනාඩි 4 × d, පැය 2ක කවුළුවක්.")}</li></ol>
+  <h3>${m("If nothing fits / several dates remain","කිසිවක් නොගැළපේ නම් / දින කිහිපයක් ඉතිරි නම්")}</h3><ul><li>${m("Nothing fits: Rahu is loosened by one sign automatically; otherwise re-check the nakshatra and houses.","කිසිවක් නොගැළපේ: රාහු රාශියක් ඉඩ දෙයි; නැතිනම් නැකත සහ නිවාස නැවත බලන්න.")}</li><li>${m("Several dates: the page checks each against Mars, Mercury and Venus with the real ephemeris. By hand, compare Mars with its sign list for the year.","දින කිහිපයක්: පිටුව සැබෑ ග්‍රහ ගණනයෙන් කුජ, බුධ, සිකුරු සමඟ බලයි. අතින් නම් වර්ෂයේ කුජගේ රාශි සමඟ සසඳන්න.")}</li></ul>
+  <p>${m("Limits: 1945–2025 (dials are fitted there), Colombo times, a date within ±1 day. Without a nakshatra (or with one that does not fit) the Moon house and the real-ephemeris check pick the date, which is slower for M5.","සීමා: 1945–2025 (ඩයල් එහි සකසා ඇත), කොළඹ වේලා, දිනය ±දින 1ක් ඇතුළත. නැකත නැතිව (හෝ නොගැළපෙන නැකතක් සමඟ) චන්ද්‍ර නිවස සහ සැබෑ ග්‍රහ පරීක්ෂාවෙන් දිනය තෝරයි, M5 සඳහා මෙය මන්දගාමීය.")}</p>`+SEC.order()+SEC.sun()}
+ else if(id==="tables"){title=m("Dial and nakshatra tables","ඩයල් සහ නැකත් වගු");body=dialTbl()+moonTbl()}
+ else if(id==="acc"){title=m("Brute-force accuracy (lagna_reverse.py)","brute-force නිරවද්‍යතාව (lagna_reverse.py)");
+  body=`<p>${m("Real ephemeris charts, 1945–2025. A hit means the true date lies inside a returned date group (±1 day). Hold-out = days and clock time never used to fit the constants. Avg dates left = date groups the person must still choose between.","සැබෑ ග්‍රහ ගණන chart, 1945–2025. නිවැරදි යනු සැබෑ දිනය ආපසු ලැබුණු දින කණ්ඩායමක් (±දින 1) ඇතුළත වීමයි. Hold-out = නියත සකස් කිරීමට නොයෙදූ දින සහ වේලා. සාමාන්‍ය ඉතිරි දින = තවමත් තෝරාගත යුතු දින කණ්ඩායම්.")}</p>`+T([m("Method","ක්‍රමය"),m("Year clues","වර්ෂ සහය"),m("Hold-out hit %","hold-out නිවැරදි %"),m("Avg dates left","සාමාන්‍ය ඉතිරි දින")],Object.keys(RV.M).map(k=>[rvName(k),RV.M[k].map(g=>GR[g]).join(" + "),RV.acc[k][0].toFixed(1),RV.acc[k][1].toFixed(1)]))+`<p>${m("After the real-ephemeris ranking (150 fresh test charts, method M1): the top answer is within ±1 day in 97% with a nakshatra (exact day 83%) and 95% without one (exact day 45%, because the Moon stays in a sign for 2–3 days); the lagna sign is right in the same cases.","සැබෑ ග්‍රහ ගණන පෙළගැස්වීමෙන් පසු (නව පරීක්ෂණ chart 150, M1): ඉහළම පිළිතුර නැකත සහිතව 97%ක් ±දින 1ක් ඇතුළත (නිවැරදි දිනය 83%), නැකතින් තොරව 95% (නිවැරදි දිනය 45%, චන්ද්‍රයා රාශියක දින 2–3ක් රැඳෙන නිසා); ලග්න රාශිය එම අවස්ථාවලම නිවැරදියි.")}</p>`+`<p>${m("Why not 100%: the dials ignore the small wobble in each planet's speed (Jupiter 76%, Saturn 84%, Rahu 99% sign-exact alone), so a planet near a sign edge can be off by one; the ±1 allowance and the Rahu retry cover most of that. Moon dial alone is 64% nakshatra-exact, so the Moon allowance is ±1 nakshatra. Run python lagna_reverse.py score to repeat the search.","100% නොවන්නේ ඇයි: ඩයල් ග්‍රහයින්ගේ වේගයේ කුඩා වෙනස් වීම නොසලකයි (ගුරු 76%, සෙනසුරු 84%, රාහු 99% රාශි-නිවැරදි), එනිසා රාශි මායිමේ සිටින ග්‍රහයෙක් රාශියකින් වැරදිය හැක; ±1 ඉඩ සහ රාහු නැවත උත්සාහය බොහෝමයක් ආවරණය කරයි. චන්ද්‍ර ඩයලය තනිවම 64% නැකත්-නිවැරදි, එනිසා චන්ද්‍ර ඉඩ ±නැකත් 1යි. සෙවුම නැවත කිරීමට python lagna_reverse.py score ධාවනය කරන්න.")}</p>`}
+ else{const gs=RV.M[id],nm=gs.map(g=>GR[g]).join(" + ");title=rvName(id);
+  const pl=gs.map(g=>{const [a,b]=rvAB(g);return`<li>${m(`${GR[g]} dial: sign = ⌊${a.toFixed(3)} ${b<0?"−":"+"} ${Math.abs(b).toFixed(4)}·ΔY⌋ (${g===7?"exact":"±1"})`,`${GR[g]} ඩයලය: රාශිය = ⌊${a.toFixed(3)} ${b<0?"−":"+"} ${Math.abs(b).toFixed(4)}·ΔY⌋ (${g===7?"නිවැරදි":"±1"})`)}</li>`}).join("");
+  body=`<p>${m(`Year from ${nm}; Sun sign from the nakshatra; day from the Moon dial.`,`වර්ෂය ${nm} මගින්; රවි රාශිය නැකතෙන්; දිනය චන්ද්‍ර ඩයලයෙන්.`)} ${RV.acc[id][0].toFixed(1)}% ${m("hold-out hit, about","hold-out නිවැරදි, ආසන්න වශයෙන්")} ${RV.acc[id][1].toFixed(1)} ${m("date groups left","දින කණ්ඩායම් ඉතිරි")}.</p>
+  <h3>${m("What to memorise","මතක තබාගත යුතු දේ")}</h3><ul><li>${m("Sign order and the 12 Sun-entry dates","රාශි අනුපිළිවෙල සහ රවි ඇතුළුවන දින 12")}</li><li>${m("nakshatra × 4/9 = Moon sign","නැකත × 4/9 = චන්ද්‍ර රාශිය")}</li>${pl}<li>${m(`Moon dial ${RV.n0}, ${RV.nyr}, 0.988`,`චන්ද්‍ර ඩයලය ${RV.n0}, ${RV.nyr}, 0.988`)}</li></ul>
+  <h3>${m("Steps","පියවර")}</h3><ol class="n"><li>${m("Nakshatra → Moon sign (try both signs if it straddles).","නැකත → චන්ද්‍ර රාශිය (රාශි දෙකක් අතර නම් දෙකම බලන්න).")}</li><li>${m("Sun sign = Moon sign − (Moon house − Sun house); note its 30-day window.","රවි රාශිය = චන්ද්‍ර රාශිය − (චන්ද්‍ර නිවස − රවි නිවස); එහි දින 30ක කවුළුව සටහන් කරන්න.")}</li>${gs.map(g=>`<li>${m(`For every year in range, ${GR[g]} dial must equal Sun sign + (${GR[g]} house − Sun house)${g===7?" exactly":" ±1"}; keep the years that fit.`,`පරාසයේ සෑම වර්ෂයකටම ${GR[g]} ඩයලය = රවි රාශිය + (${GR[g]} නිවස − රවි නිවස)${g===7?" නිවැරදිව":" ±1"} විය යුතුය; ගැළපෙන වර්ෂ තබන්න.`)}</li>`).join("")}<li>${m("In each kept year, find the days in the window where the Moon dial is within ±1 nakshatra of the chart; neighbouring days form one date.","තබාගත් සෑම වර්ෂයකම, චන්ද්‍ර ඩයලය chart එකට ±නැකත් 1ක් ඇතුළත වන කවුළුවේ දින සොයන්න; යාබද දින එක දිනයක් වේ.")}</li><li>${m("Lagna = Sun sign − (Sun house − 1).","ලග්නය = රවි රාශිය − (රවි නිවස − 1).")}</li><li>${m("Time window = 6.15 + 2h × ((1 − Sun house) mod 12) − 4 min × d, 2 hours long (add the old Sri Lanka time rule back for 1996–2006).","වේලා කවුළුව = 6.15 + පැය 2 × ((1 − රවි නිවස) mod 12) − විනාඩි 4 × d, පැය 2ක් දිග (1996–2006 සඳහා පැරණි ශ්‍රී ලංකා වේලා රීතිය නැවත එකතු කරන්න).")}</li><li>${m("Several dates left: compare Mars, Mercury, Venus; nothing left: loosen Rahu by one sign or re-check the nakshatra.","දින කිහිපයක් ඉතිරි නම්: කුජ, බුධ, සිකුරු සසඳන්න; කිසිවක් නැත්නම්: රාහු රාශියක් ඉඩ දෙන්න හෝ නැකත නැවත බලන්න.")}</li></ol>`+dialTbl()+SEC.sun()}
+ $("doc").innerHTML=`<h2><span>${title}</span><button type="button" id="x">${m("Close","වසන්න")}</button></h2>${body}`;
+ $("x").onclick=()=>$("dlg").close();$("dlg").showModal()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rdoc]");if(b){e.preventDefault();e.stopPropagation();rvDoc(b.dataset.rdoc)}});
+
+function docHtml(){
+ const rows=ST.map(([m,d],i)=>{const [m2,d2]=ST[(i+1)%12],e=new Date(Date.UTC(2001,m2-1,d2)-864e5);
+  return `<tr><td>${MN[m-1]} ${d} – ${MN[e.getUTCMonth()]} ${e.getUTCDate()}</td><td>${SG[i]}</td></tr>`}).join("");
+ const T=(h,r)=>`<div class="tw"><table class="gtable"><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+ return `<h2>ලග්නය මනසින් ගණනය කිරීම <button type="button" id="x">Close</button></h2>
+ <h3>1. රාශි අනුපිළිවෙල</h3><p>${SG.join(" → ")} → (නැවත ${SG[0]})</p>
+ <h3>2. රවි සිටින රාශි වගුව</h3><div class="tw"><table class="gtable"><tr><th>Date range</th><th>රවි රාශිය</th></tr>${rows}</table></div>
+ <h3>3. පියවර</h3>
+ <ol style="border:0;padding:0;list-style:decimal inside"><li style="all:unset;display:list-item">රවි රාශිය වගුවෙන් බලා, ඒ රාශියට ඇතුල් වූ දිනයේ සිට ගතවූ දවස් (d) ගණන් කරන්න.</li>
+ <li style="all:unset;display:list-item">shift = d × විනාඩි 4 (දවස් 15 = පැය 1).</li>
+ <li style="all:unset;display:list-item">k = (වෙලාව − 6.15 + shift) ÷ පැය 2, පූර්ණ සංඛ්‍යාව පමණක්. ඉතිරිය (remainder) වෙනම බලන්න.</li>
+ <li style="all:unset;display:list-item">ලග්නය = රවි රාශියේ සිට k වන රාශිය.</li></ol>
+ <p>වෙලාව පැය.විනාඩි (60 පදනම) ලෙස ගන්න. 1.28 = පැය 1 විනාඩි 28.</p>
+ <h3>4. විශේෂ අවස්ථා</h3>${T(["අවස්ථාව","කළ යුතු දේ"],[
+  ["6.15ට කලින් උපන්නා","වෙලාවට පැය 24ක් එකතු (4.00 = 28.00)"],
+  ["k 12 හෝ වැඩි","12ක් අඩු කරන්න"],
+  ["1996.05.25 – 1996.10.25","වෙලාවෙන් පැයක් අඩු කරන්න"],
+  ["1996.10.26 – 2006.04.14","වෙලාවෙන් විනාඩි 30ක් අඩු කරන්න"]])}
+ <h3>5. උදාහරණ 1: අගෝස්තු 25, 10.30</h3>${T(["Step","Working"],[
+  ["Sun sign","සිංහ (Aug 17 සිට)"],["d","25 − 17 = 8"],["shift","8 × 4 = 32 min = 0.32"],
+  ["x","10.30 − 6.15 + 0.32 = 4.47"],["k","2 (remainder 0.47)"],["Lagna","සිංහ → කන්‍යා → තුලා = <b>තුලා</b>"]])}
+ <h3>6. උදාහරණ 2: පෙබරවාරි 5 (රවි මකර, d = 22, shift 1.28)</h3>${T(["Time","− 6.15","+ 1.28","k","Lagna"],[
+  ["10.10","3.55","5.23","2","මීන"],["13.10","6.55","8.23","4","වෘෂභ"],["16.10","9.55","11.23","5","මිථුන"]])}
+ <h3>7. ඉක්මන් පරීක්ෂාව</h3>${T(["වෙලාව","ලග්නය"],[
+  ["හිරු උදාව (6.15)","රවි රාශියම"],["මධ්‍යහ්නය","රවි රාශියේ සිට +3"],["හිරු බැසීම","රවි රාශියේ සිට +6"],["මධ්‍යම රාත්‍රිය","රවි රාශියේ සිට +9"]])}
+ <h3>8. සීමාවන්</h3>
+ <p>මෙය approximation එකක්. කොළඹට (අක්ෂාංශ 6°–10°) සහ 1975–2024 දිනවලට සුදුසුයි. ඉතිරිය 0.25ට අඩු හෝ 1.35ට වැඩි නම් සීමාවට ආසන්නයි, පංචාංගයකින් තහවුරු කරගන්න. 1500 / 2100 වැනි පැරණි සහ අනාගත වර්ෂවලට රළු අනුමානයක් පමණි.</p>
+ <h3>9. ප්‍රතිලෝම ක්‍රමය (chart කොටුවේ ලග්නයෙන් උපන් වේලාව සෙවීම)</h3>
+ <p>ලග්නය දැනටමත් දන්නා විට: එදින රවි රාශියේ සිට ඉලක්ක ලග්නය දක්වා ඉදිරියට ගණන් කළ යුතු ගණන kk සොයාගෙන, ඊට අනුරූප පැය 2ක කාලපරාසය (6.15 සිට ගණන් කර, shift=d×4 min අනුව සකස් කර) ආපසු ගණනය කරයි. kk=0 නම් (ලග්නයම රවි රාශිය නම්) දිනයක පරාස දෙකක් ලැබේ — උදෑසන 6.15 ආසන්නයේ එකක් සහ මීළඟ උදාවට පෙර එකක්. දාමයේ දෙකෙළවර විනාඩි 25ක මායිම් කලාප වේ.</p>
+ <h3>10. ප්‍රතිලෝම ක්‍රම 5</h3>
+ <p>Chart → දිනය/ලග්නය tab එකේ ඇත්තේ දිනෙන් දින brute force නොවේ: නැකතෙන් චන්ද්‍ර රාශිය, ඉන් රවි රාශිය (මාසය), ගුරු/සෙනසුරු/රාහු ඩයලවලින් වර්ෂය, චන්ද්‍ර ඩයලයෙන් දිනය, රවි නිවසින් ලග්නය සහ වේලා කවුළුව. ක්‍රම 5ක් සඳහා පියවර ලේඛන එහි ඇත.</p>`}
+
+$("how").onclick=()=>{$("doc").innerHTML=docHtml();$("x").onclick=()=>$("dlg").close();$("dlg").showModal()};
+$("gf").onsubmit=e=>{e.preventDefault();rvCalc()};
+
+/* ====================================================================
+   WIRING / INIT (both tabs)
+   ==================================================================== */
+
+// Tab 1 forms
 $("f").onsubmit=e=>{e.preventDefault();run()};
-$("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("lg",lang)}catch(x){}run()};
+$("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("lg",lang)}catch(x){}run();rvRefresh()};
 $("tog").onclick=()=>{const ds=[...document.querySelectorAll("details")],o=ds.some(d=>d.open);
  ds.forEach(d=>d.open=!o);$("tog").textContent=o?m("Expand all","සියල්ල දිගහරින්න"):m("Collapse all","සියල්ල හකුළන්න")};
-run();
+
+// Tab switching
+document.querySelectorAll(".tab[data-tab]").forEach(t=>t.onclick=()=>{
+ document.querySelectorAll(".tab[data-tab]").forEach(x=>x.classList.toggle("on",x===t));
+ document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.id==="sec-"+t.dataset.tab));
+});
+
+// Tab 2: build chart grid + graha selectors
+(function(){
+ const defH=[9,1,10,10,1,8,10,6,12];
+ const hOptsFor=sel=>Array.from({length:13},(_,h)=>h===0?'<option value="">?</option>':`<option value="${h}"${h===sel?" selected":""}>${h} වන</option>`).join("");
+ $("gsel").innerHTML=GR.map((g,i)=>`<label>${g}<select data-g="${i}" onchange="renderPreview()">${hOptsFor(defH[i])}</select></label>`).join("")
+  +`<label>චන්ද්‍ර නැකත<select id="nksel">${'<option value="">?</option>'+NK.map((n,i)=>`<option value="${i}"${i===14?" selected":""}>${i+1}. ${n}</option>`).join("")}</select></label>`;
+ $("kgrid").innerHTML=Object.entries(HP).map(([h,p])=>`<div style="grid-column:${p[0]};grid-row:${p[1]};border:1px solid var(--line);border-radius:4px;padding:3px;display:flex;flex-direction:column;gap:2px;overflow:hidden"><b style="font-size:10px;color:var(--mut)">${h}</b><span id="kc${h}" style="font-size:11px;font-weight:600;overflow-wrap:anywhere"></span></div>`).join("")
+  +`<div style="grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11px">කොටුව</div>`;
+ renderPreview()})();
+
+/* initial run */
+run();rvCalc();
 </script>
 </body>
 </html>
