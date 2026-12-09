@@ -1,6 +1,7 @@
-# 🔱 Find-Lagna
 
-A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculation methods** and **5 reverse-engineering methods** to crack a chart back to its birth date and time. Complete with step-by-step logs and bilingual (සිංහල / English) support.
+# 🔱 Find-Lagna V4
+
+A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculation methods** and **10 reverse-engineering methods** to crack a chart back to its birth date and time. Complete with step-by-step logs, smart error correction, and bilingual (සිංහල / English) support.
 
 🌐 **Live:** [https://lagna.ishanoshada.com/](https://lagna.ishanoshada.com/)
 
@@ -49,14 +50,13 @@ A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculati
 
 ## 🕵️ Part 2: Reverse Engineering (Chart → Date & Lagna)
 
-**"Cracking" a chart without brute force.** The app can take a known horoscope chart (planetary houses and Moon Nakshatra) and calculate the exact birth date, lagna, and a 2-hour time window. 
+**"Cracking" a chart without brute force.** Enter the planetary houses and Moon Nakshatra to calculate the exact birth date, lagna, and a 2-hour time window.
 
-**How it works:**
-1. The **Nakshatra** fixes the Moon's sign.
-2. The **Sun and Moon houses** determine the Sun sign (the month).
-3. **Slow-planet dials** (Jupiter, Saturn, Rahu) filter the exact year.
-4. The **Moon dial** picks the specific day.
-5. The **Lagna** is calculated backward from the Sun's house.
+### ✨ New in Reverse Engineering:
+*   **Mars Dials Added:** Methods M6–M8 and M10 now use Mars to drastically narrow down the candidate dates.
+*   **Round-Number Dials (M9, M10):** Simplified degrees (e.g., 332°, 191.4°) make mental calculation even faster.
+*   **Compact Steps:** The app merges steps (e.g., Step 1 & 2 combined) for the "Quick" methods to speed up your mental math.
+*   **Smart Nakshatra Check:** If your entered Nakshatra doesn't match the Moon house, the app automatically detects it, tells you which Nakshatras *actually* fit, and solves the date without it!
 
 ### Reverse Methods
 | ID | Method | Planets Used (Dials) | Accuracy (Hold-out) | Avg Dates Left |
@@ -66,8 +66,11 @@ A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculati
 | M3 | Jupiter + Rahu | 2 slow planets | 98.8% | 3.5 |
 | M4 | Jupiter + Saturn (No Rahu) | 2 slow planets | 99.6% | 8.2 |
 | M5 | Rahu only (Fastest) | 1 slow planet | 98.8% | 11.0 |
-
-*(Note: The app also uses the real ephemeris to check Mars, Mercury, and Venus for the final ranking of candidate dates).*
+| **M6** | **Jupiter + Saturn + Rahu + Mars** | **4 dials (fewest dates)** | **99.2%** | **1.0** |
+| **M7** | **Saturn + Rahu + Mars** | **3 dials** | **99.2%** | **1.4** |
+| **M8** | **Rahu + Mars** | **2 dials (sharper than M5)** | **99.2%** | **3.4** |
+| **M9** | **Quick-3 (Round numbers)** | **Rahu + Saturn + Jupiter** | **97.3%** | **6.6** |
+| **M10** | **Quick-4 (Round numbers)** | **Rahu + Saturn + Jupiter + Mars** | **97.3%** | **3.1** |
 
 ---
 
@@ -76,14 +79,13 @@ A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculati
 - **Old Sri Lanka Time Rule (1996–2006):** The app automatically applies the -1h or -30m historical time adjustment based on the date. You can toggle this off.
 - **Boundary Verification:** If your calculated remainder is near a sign boundary (within ~15-25 mins), the app will flag "verify". You should confirm the exact Lagna with a traditional Panchanga.
 - **Sign Numbering:** Forward methods (S2, S3, E3, etc.) use *Mesha = 0* for calculations; the UI handles the +1 numbering for display.
-- **Reverse Limits:** The reverse-engineering dials are fitted for dates between **1945 and 2025** using Colombo time. Ensure the planetary houses you input are mathematically valid (e.g., Rahu and Ketu must be 7 houses apart).
-- **Documentation:** Every method has a built-in "📖 Docs" popup with formulas, memorization tables, and step-by-step logic.
+- **Reverse Limits:** The reverse-engineering dials are fitted for dates between **1945 and 2030** using Colombo time. 
 
 ---
 
 ## 🛠️ Tech Stack & Local Development
 
-- **Stack:** Single `index.html` file — no build process, no dependencies. 
+- **Stack:** Single `index.html` file — no build process, no dependencies. Pure Vanilla JS.
 - **Deploy:** Ready for Vercel, Netlify, or GitHub Pages.
 
 **Run locally:**
@@ -91,6 +93,3 @@ A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculati
 python3 -m http.server 8000
 # Open http://localhost:8000 in your browser
 ```
-
----
-*Created & Maintained by [Ishanoshada](https://github.com/ishanoshada)*
