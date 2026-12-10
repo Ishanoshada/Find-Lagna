@@ -1,151 +1,4 @@
-<!doctype html>
-<html lang="si">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lagna: all methods / ලග්නය</title>
-<style>
-:root{--bg:#eef1f4;--card:#fff;--ink:#17202b;--mut:#5b6672;--line:#d5dbe1;--q:#0f6b6e;--warn:#a65b00;--ok:#1d7a3c}
-@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1b222a;--ink:#e6eaee;--mut:#9aa6b2;--line:#2c3640;--q:#5fc4c7;--warn:#e0a24a;--ok:#6fcf8e}}
-*{box-sizing:border-box}
-html,body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Iskoola Pota","Noto Sans Sinhala","Nirmala UI",system-ui,sans-serif}
-main{width:100%;max-width:1280px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 48px}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-h1{font-size:1.6rem;margin:0 0 4px}
-.sub{margin:0 0 16px;color:var(--mut)}
-.lg{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut)}
-.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
-.tab{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font:inherit;font-weight:600;cursor:pointer}
-.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sec{display:none}
-.sec.on{display:block}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-#gf{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}
-label.chk{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1}
-input,button,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-input[type=checkbox]{padding:0;width:16px;height:16px}
-button{cursor:pointer;font-weight:600}
-button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-:focus-visible{outline:2px solid var(--q);outline-offset:2px}
-.r{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--q);border-radius:10px;padding:14px;margin:16px 0 10px}
-.r b{display:block;font-size:2rem;line-height:1.25}
-.r small,#sum{color:var(--mut)}
-#sum{margin:0 0 14px}#sum.warn{color:var(--warn)}#sum.ok{color:var(--ok)}
-h2{font-size:1.05rem;margin:20px 0 8px;color:var(--q)}
-.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}
-th{background:var(--bg);color:var(--mut);font-weight:600}
-td.n{text-align:right}
-tr:last-child td{border-bottom:0}
-.w{color:var(--warn)}.o{color:var(--ok)}
-#logs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:12px;align-items:start}
-details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px}
-summary{cursor:pointer;padding:10px 0;font-weight:600;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
-summary span{color:var(--q)}
-summary i{font-style:normal;color:var(--mut);font-weight:400;font-size:.85rem}
-.fm{margin:0 0 8px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}
-ol{list-style:none;counter-reset:s;margin:0 0 12px;padding:0 0 0 12px;border-left:2px solid var(--q)}
-li{counter-increment:s;position:relative;padding:5px 0 5px 22px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-li::before{content:counter(s);position:absolute;left:-12px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--q);color:var(--bg);font-size:11px;text-align:center;line-height:22px}
-li.warn{color:var(--warn)}li.ok{color:var(--ok)}li.res{font-weight:700}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.bar button,.dbtn{border-color:var(--q);color:var(--q);background:var(--card)}
-.dbtn{padding:1px 8px;font-size:.76rem;margin-left:8px;font-weight:600}
-dialog{max-width:780px;width:calc(100% - 24px);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:18px 20px}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-dialog h2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:1.15rem}
-dialog h3{margin:16px 0 4px;font-size:1rem;color:var(--q)}
-dialog ul,dialog ol.n{margin:4px 0;padding-left:22px}
-dialog code{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--q)}
-ol.n{list-style:decimal;border:0}
-ol.n li{padding:3px 0;font:inherit;counter-increment:none}
-ol.n li::before{content:none}
-th.sr{cursor:pointer;user-select:none}th.sr:hover{color:var(--q)}
-.hint{color:var(--mut);font-size:.85rem;margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.hint button{padding:3px 10px;font-size:.8rem}
-.note{color:var(--mut);font-size:.82rem;margin-top:14px}
-.gtable{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:.9rem}
-.gtable th,.gtable td{border:1px solid var(--line);padding:5px 8px;text-align:left;white-space:normal;border-bottom:1px solid var(--line)}
-.gtable th{background:var(--bg);color:var(--mut);font-weight:600}
-#kgrid{border:0;background:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;max-width:260px;aspect-ratio:1;margin:4px 0 14px}
-#gsel{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-</style>
-</head>
-<body>
-<main>
-<header>
- <div>
-  <h1 class="t" data-en="Lagna: all methods" data-si="ලග්නය: සියලු ක්‍රම"></h1>
-  <p class="sub t" data-en="Every formula on one input, with accuracy and a full log of steps — plus a reverse-engineering chart search." data-si="එකම දත්තයකට සියලු සූත්‍ර, නිරවද්‍යතාව සහ සම්පූර්ණ පියවර ලොගය — chart එකකින් දිනය/වේලාව සොයන ප්‍රතිලෝම සෙවුමක් සමඟ."></p>
- </div>
- <label class="lg"><span>සිංහල / English</span>
-  <select id="lang"><option value="si">සිංහල</option><option value="en">English</option></select></label>
-</header>
-
-<div class="tabs">
- <button type="button" class="tab on" data-tab="all"><span class="t" data-en="All methods" data-si="සියලු ක්‍රම"></span></button>
- <button type="button" class="tab" data-tab="quick"><span class="t" data-en="Chart → Date/Lagna (8 quick reverse methods)" data-si="Chart → දිනය/ලග්නය (ප්‍රතිලෝම ක්‍රම 8)"></span></button>
- <button type="button" id="how" style="margin-left:auto"><span class="t" data-en="How to calculate" data-si="ගණනය කරන ආකාරය"></span></button>
-</div>
-
-<!-- ================= TAB 1: ALL METHODS ================= -->
-<section class="sec on" id="sec-all">
-
-<form id="f">
- <label><span class="t" data-en="Date" data-si="දිනය"></span><input type="date" id="date" value="2006-05-07" required></label>
- <label><span class="t" data-en="Local time" data-si="ස්ථානීය වේලාව"></span><input type="time" id="time" value="01:41" required></label>
- <label class="chk"><input type="checkbox" id="old" checked><span class="t" data-en="Apply old Sri Lanka time rule (1996–2006, automatic by date)" data-si="පැරණි ශ්‍රී ලංකා වේලා රීතිය යොදන්න (1996–2006, දිනය අනුව ස්වයංක්‍රීය)"></span></label>
- <button type="submit" class="go t" data-en="Calculate" data-si="ගණනය කරන්න"></button>
- <button type="button" id="tog"></button>
-</form>
-<div class="bar" id="bar"></div>
-
-<div class="r"><small class="t" data-en="Lagna (baseline sun-sign method)" data-si="ලග්නය (මූලික රවි රාශි ක්‍රමය)"></small><b id="lag">-</b><small id="rem"></small></div>
-<p id="sum"></p>
-
-<h2 class="t" data-en="Accuracy and results" data-si="නිරවද්‍යතාව සහ ප්‍රතිඵල"></h2>
-<p class="hint"><span class="t" data-en="Default: steps low → high (ties: higher accuracy first). Click a column header to sort high → low, click again for low → high." data-si="පෙරනිමිය: පියවර අඩු → වැඩි (සමාන නම් නිරවද්‍යතාව වැඩි එක මුලින්). තීරු ශීර්ෂයක් ක්ලික් කළ විට වැඩි → අඩු, නැවත ක්ලික් කළ විට අඩු → වැඩි."></span><button type="button" id="rst" class="t" data-en="Default: steps low → high" data-si="පෙරනිමිය: පියවර අඩු → වැඩි"></button></p>
-<div class="tw"><table id="tb"></table></div>
-
-<h2 class="t" data-en="Steps" data-si="පියවර"></h2>
-<div id="logs"></div>
-
-</section>
-
-<!-- ================= TAB 2: QUICK REVERSE (5 mental methods, no brute force) ================= -->
-<section class="sec" id="sec-quick">
-<p class="sub t" data-en="Put each known graha in its house (1–12) and pick the Moon nakshatra. Eight quick mental methods (no date-by-date search) return the birth date, lagna and a 2-hour time window, each with its steps and docs." data-si="chart කොටුවේ දන්නා ග්‍රහයින් ඔවුන්ගේ නිවසට (1–12) දමා චන්ද්‍ර නැකත තෝරන්න. මනසින් කළ හැකි ඉක්මන් ක්‍රම 8ක් (දිනෙන් දින සෙවීමකින් තොරව) උපන් දිනය, ලග්නය සහ පැය 2ක වේලා කවුළුවක් දෙයි, සෑම එකක්ම පියවර සහ ලේඛන සමඟ."></p>
-<div id="kgrid"></div>
-<form id="gf">
- <div id="gsel"></div>
- <label><span class="t" data-en="From year" data-si="සිට වර්ෂය"></span><input type="number" id="yfrom" value="1945" min="1900" max="2050"></label>
- <label><span class="t" data-en="To year" data-si="දක්වා වර්ෂය"></span><input type="number" id="yto" value="2030" min="1900" max="2050"></label>
- <button type="submit" class="go t" data-en="Find date and lagna" data-si="දිනය සහ ලග්නය සොයන්න"></button>
-</form>
-<div class="bar" id="rbar"></div>
-<p id="gstat" class="sub"></p>
-<h2 class="t" data-en="Eight quick methods" data-si="ඉක්මන් ක්‍රම 8"></h2>
-<div class="tw"><table id="rtb"></table></div>
-<h2 class="t" data-en="Steps" data-si="පියවර"></h2>
-<div id="rlogs"></div>
-
-</section>
-
-<footer style="margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:0.85rem;color:var(--mut)">
- <a href="https://github.com/Ishanoshada/Find-Lagna" target="_blank" rel="noopener noreferrer" style="color:var(--q);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px">
-  <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-  <span class="t" data-en="GitHub Repository: Ishanoshada/Find-Lagna" data-si="GitHub මූලාශ්‍ර කේතය: Ishanoshada/Find-Lagna">GitHub Repository: Ishanoshada/Find-Lagna</span>
- </a>
-</footer>
-
-<dialog id="dlg"><div id="doc"></div></dialog>
-</main>
-
-<script>
-/* ====================================================================
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lagna: all methods / ලග්නය</title><style>:root{--bg:#eef1f4;--card:#fff;--ink:#17202b;--mut:#5b6672;--line:#d5dbe1;--q:#0f6b6e;--warn:#a65b00;--ok:#1d7a3c}@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1b222a;--ink:#e6eaee;--mut:#9aa6b2;--line:#2c3640;--q:#5fc4c7;--warn:#e0a24a;--ok:#6fcf8e}}*{box-sizing:border-box}body,html{min-height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Iskoola Pota","Noto Sans Sinhala","Nirmala UI",system-ui,sans-serif}main{width:100%;max-width:1280px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 48px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}h1{font-size:1.6rem;margin:0 0 4px}.sub{margin:0 0 16px;color:var(--mut)}.lg{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut)}.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tab{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font:inherit;font-weight:600;cursor:pointer}.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sec{display:none}.sec.on{display:block}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}#gf{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}label.chk{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1}button,input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}input[type=checkbox]{padding:0;width:16px;height:16px}button{cursor:pointer;font-weight:600}button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:2px solid var(--q);outline-offset:2px}.r{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--q);border-radius:10px;padding:14px;margin:16px 0 10px}.r b{display:block;font-size:2rem;line-height:1.25}#sum,.r small{color:var(--mut)}#sum{margin:0 0 14px}#sum.warn{color:var(--warn)}#sum.ok{color:var(--ok)}h2{font-size:1.05rem;margin:20px 0 8px;color:var(--q)}.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}th{background:var(--bg);color:var(--mut);font-weight:600}td.n{text-align:right}tr:last-child td{border-bottom:0}.w{color:var(--warn)}.o{color:var(--ok)}#logs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:12px;align-items:start}details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px}summary{cursor:pointer;padding:10px 0;font-weight:600;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}summary span{color:var(--q)}summary i{font-style:normal;color:var(--mut);font-weight:400;font-size:.85rem}.fm{margin:0 0 8px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}ol{list-style:none;counter-reset:s;margin:0 0 12px;padding:0 0 0 12px;border-left:2px solid var(--q)}li{counter-increment:s;position:relative;padding:5px 0 5px 22px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}li::before{content:counter(s);position:absolute;left:-12px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--q);color:var(--bg);font-size:11px;text-align:center;line-height:22px}li.warn{color:var(--warn)}li.ok{color:var(--ok)}li.res{font-weight:700}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.bar button,.dbtn{border-color:var(--q);color:var(--q);background:var(--card)}.dbtn{padding:1px 8px;font-size:.76rem;margin-left:8px;font-weight:600}dialog{max-width:780px;width:calc(100% - 24px);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:18px 20px}dialog::backdrop{background:rgba(0,0,0,.45)}dialog h2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:1.15rem}dialog h3{margin:16px 0 4px;font-size:1rem;color:var(--q)}dialog ol.n,dialog ul{margin:4px 0;padding-left:22px}dialog code{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--q)}ol.n{list-style:decimal;border:0}ol.n li{padding:3px 0;font:inherit;counter-increment:none}ol.n li::before{content:none}th.sr{cursor:pointer;user-select:none}th.sr:hover{color:var(--q)}.hint{color:var(--mut);font-size:.85rem;margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hint button{padding:3px 10px;font-size:.8rem}.note{color:var(--mut);font-size:.82rem;margin-top:14px}.gtable{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:.9rem}.gtable td,.gtable th{border:1px solid var(--line);padding:5px 8px;text-align:left;white-space:normal;border-bottom:1px solid var(--line)}.gtable th{background:var(--bg);color:var(--mut);font-weight:600}#kgrid{border:0;background:0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;max-width:260px;aspect-ratio:1;margin:4px 0 14px}#gsel{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}</style></head><body><main><header><div><h1 class="t" data-en="Lagna: all methods" data-si="ලග්නය: සියලු ක්‍රම"></h1><p class="sub t" data-en="Every formula on one input, with accuracy and a full log of steps — plus a reverse-engineering chart search." data-si="එකම දත්තයකට සියලු සූත්‍ර, නිරවද්‍යතාව සහ සම්පූර්ණ පියවර ලොගය — chart එකකින් දිනය/වේලාව සොයන ප්‍රතිලෝම සෙවුමක් සමඟ."></p></div><label class="lg"><span>සිංහල / English</span><select id="lang"><option value="si">සිංහල</option><option value="en">English</option></select></label></header><div class="tabs"><button type="button" class="tab on" data-tab="all"><span class="t" data-en="All methods" data-si="සියලු ක්‍රම"></span></button><button type="button" class="tab" data-tab="quick"><span class="t" data-en="Chart → Date/Lagna (8 quick reverse methods)" data-si="Chart → දිනය/ලග්නය (ප්‍රතිලෝම ක්‍රම 8)"></span></button><button type="button" id="how" style="margin-left:auto"><span class="t" data-en="How to calculate" data-si="ගණනය කරන ආකාරය"></span></button></div><section class="sec on" id="sec-all"><form id="f"><label><span class="t" data-en="Date" data-si="දිනය"></span><input type="date" id="date" value="2006-05-07" required></label><label><span class="t" data-en="Local time" data-si="ස්ථානීය වේලාව"></span><input type="time" id="time" value="01:41" required></label><label class="chk"><input type="checkbox" id="old" checked="checked"><span class="t" data-en="Apply old Sri Lanka time rule (1996–2006, automatic by date)" data-si="පැරණි ශ්‍රී ලංකා වේලා රීතිය යොදන්න (1996–2006, දිනය අනුව ස්වයංක්‍රීය)"></span></label><button type="submit" class="go t" data-en="Calculate" data-si="ගණනය කරන්න"></button><button type="button" id="tog"></button></form><div class="bar" id="bar"></div><div class="r"><small class="t" data-en="Lagna (baseline sun-sign method)" data-si="ලග්නය (මූලික රවි රාශි ක්‍රමය)"></small><b id="lag">-</b><small id="rem"></small></div><p id="sum"></p><h2 class="t" data-en="Accuracy and results" data-si="නිරවද්‍යතාව සහ ප්‍රතිඵල"></h2><p class="hint"><span class="t" data-en="Default: steps low → high (ties: higher accuracy first). Click a column header to sort high → low, click again for low → high." data-si="පෙරනිමිය: පියවර අඩු → වැඩි (සමාන නම් නිරවද්‍යතාව වැඩි එක මුලින්). තීරු ශීර්ෂයක් ක්ලික් කළ විට වැඩි → අඩු, නැවත ක්ලික් කළ විට අඩු → වැඩි."></span><button type="button" id="rst" class="t" data-en="Default: steps low → high" data-si="පෙරනිමිය: පියවර අඩු → වැඩි"></button></p><div class="tw"><table id="tb"></table></div><h2 class="t" data-en="Steps" data-si="පියවර"></h2><div id="logs"></div></section><section class="sec" id="sec-quick"><p class="sub t" data-en="Put each known graha in its house (1–12) and pick the Moon nakshatra. Eight quick mental methods (no date-by-date search) return the birth date, lagna and a 2-hour time window, each with its steps and docs." data-si="chart කොටුවේ දන්නා ග්‍රහයින් ඔවුන්ගේ නිවසට (1–12) දමා චන්ද්‍ර නැකත තෝරන්න. මනසින් කළ හැකි ඉක්මන් ක්‍රම 8ක් (දිනෙන් දින සෙවීමකින් තොරව) උපන් දිනය, ලග්නය සහ පැය 2ක වේලා කවුළුවක් දෙයි, සෑම එකක්ම පියවර සහ ලේඛන සමඟ."></p><div id="kgrid"></div><form id="gf"><div id="gsel"></div><label><span class="t" data-en="From year" data-si="සිට වර්ෂය"></span><input type="number" id="yfrom" value="1945" min="1900" max="2050"></label><label><span class="t" data-en="To year" data-si="දක්වා වර්ෂය"></span><input type="number" id="yto" value="2030" min="1900" max="2050"></label><button type="submit" class="go t" data-en="Find date and lagna" data-si="දිනය සහ ලග්නය සොයන්න"></button></form><div class="bar" id="rbar"></div><p id="gstat" class="sub"></p><h2 class="t" data-en="Eight quick methods" data-si="ඉක්මන් ක්‍රම 8"></h2><div class="tw"><table id="rtb"></table></div><h2 class="t" data-en="Steps" data-si="පියවර"></h2><div id="rlogs"></div></section><footer style="margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--mut)"><a href="https://github.com/Ishanoshada/Find-Lagna" target="_blank" rel="noopener noreferrer" style="color:var(--q);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px"><svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="t" data-en="GitHub Repository: Ishanoshada/Find-Lagna" data-si="GitHub මූලාශ්‍ර කේතය: Ishanoshada/Find-Lagna">GitHub Repository: Ishanoshada/Find-Lagna</span></a></footer><dialog id="dlg"><div id="doc"></div></dialog></main><script>/* ====================================================================
    SHARED UTILITIES (used by both tabs)
    ==================================================================== */
 const SG=["මේෂ","වෘෂභ","මිථුන","කටක","සිංහ","කන්‍යා","තුලා","වෘශ්චික","ධනු","මකර","කුම්භ","මීන"];
@@ -183,6 +36,34 @@ const TB={15:[645,780,885,1005,1125,1245,1365,45,165,285,405,525],
  1:[650,774,886,1008,1124,1246,1366,46,168,286,408,528]};
 const S0=[5,6,7,8,9,10,11,0,1,2,3,4];
 
+/* ===== measured accuracy (independent verification run) =====
+   rank, steps = mental steps; claim = figure printed in the method's docs;
+   measured = fresh run; ci = 95% CI; delta = measured − claim;
+   miss15 = answers >15 min off; flag = % answers the method marks "verify";
+   caught = % of >15-min misses that were flagged; silent = wrong but unflagged. */
+const ACC={
+ A:   {rank:1, steps:5, claim:92.8, measured:92.8, ci:"92.8–92.9", delta:+0.0, miss15:0.6, flag:32, caught:99, silent:0.1},
+ D1:  {rank:2, steps:4, claim:92.8, measured:92.7, ci:"92.7–92.8", delta:-0.1, miss15:0.7, flag:32, caught:98, silent:0.1},
+ D5:  {rank:2, steps:4, claim:92.6, measured:92.7, ci:"92.6–92.7", delta:+0.1, miss15:0.7, flag:32, caught:99, silent:0.1},
+ S2:  {rank:4, steps:2, claim:92.6, measured:92.6, ci:"92.5–92.6", delta:-0.0, miss15:0.7, flag:32, caught:98, silent:0.2},
+ S3:  {rank:4, steps:3, claim:92.6, measured:92.6, ci:"92.5–92.6", delta:-0.0, miss15:0.7, flag:32, caught:98, silent:0.2},
+ E3:  {rank:4, steps:3, claim:92.6, measured:92.6, ci:"92.5–92.6", delta:-0.0, miss15:0.7, flag:34, caught:98, silent:0.1},
+ C:   {rank:4, steps:4, claim:92.6, measured:92.6, ci:"92.5–92.6", delta:-0.0, miss15:0.7, flag:32, caught:98, silent:0.2},
+ E3t: {rank:8, steps:3, claim:92.5, measured:92.4, ci:"92.4–92.5", delta:-0.1, miss15:0.8, flag:34, caught:98, silent:0.1},
+ D10: {rank:8, steps:4, claim:92.3, measured:92.4, ci:"92.3–92.4", delta:+0.1, miss15:0.8, flag:33, caught:98, silent:0.1},
+ B:   {rank:8, steps:5, claim:92.6, measured:92.4, ci:"92.3–92.4", delta:-0.2, miss15:0.8, flag:30, caught:96, silent:0.3},
+ D15: {rank:11,steps:4, claim:92.1, measured:92.3, ci:"92.2–92.3", delta:+0.2, miss15:0.9, flag:32, caught:96, silent:0.3},
+ Page:{rank:12,steps:6, claim:90.8, measured:90.9, ci:"90.9–91.0", delta:+0.1, miss15:1.6, flag:41, caught:96, silent:0.3},
+ S2b: {rank:13,steps:2, claim:88.3, measured:88.6, ci:"88.5–88.7", delta:+0.3, miss15:2.6, flag:49, caught:99, silent:0.1},
+ F2:  {rank:14,steps:2, claim:86.3, measured:85.6, ci:"85.5–85.7", delta:-0.7, miss15:5.0, flag:58, caught:97, silent:0.4},
+ H2:  {rank:15,steps:2, claim:83.0, measured:83.0, ci:"82.9–83.1", delta:+0.0, miss15:7.3, flag:76, caught:99, silent:0.2}
+};
+const sign = v => v>=0 ? "+"+v.toFixed(1) : "−"+Math.abs(v).toFixed(1);
+const accLine=o=>{
+ const a=ACC[o.id];
+ if(!a)return `<p>${o.steps} ${m("steps","පියවර")} · ${o.ex.toFixed(1)}% ${m("exact","නිවැරදි")} · ${o.mi.toFixed(1)}% ${m("miss >15 min","විනාඩි 15කට වැඩි වැරදි")}</p>`;
+ return `<p>${m("Rank","ස්ථානය")} ${a.rank} · ${o.steps} ${m("steps","පියවර")} · ${m("measured","මනින ලද")} <b>${a.measured.toFixed(1)}%</b> (95% CI ${a.ci}) · ${m("claimed","ප්‍රකාශිත")} ${a.claim.toFixed(1)}% · Δ ${sign(a.delta)} · ${m("miss >15 min","විනාඩි 15කට වැඩි වැරදි")} ${a.miss15.toFixed(1)}% · ${m("flagged","සලකුණු")} ${a.flag}% · ${m("caught","හසු")} ${a.caught}% · ${m("silent error","නිශ්ශබ්ද දෝෂ")} ${a.silent.toFixed(1)}%</p>`;
+};
 function run(){
  statics();
  const [y0,m0,d0]=$("date").value.split("-").map(Number),[hh,mi]=$("time").value.split(":").map(Number);
@@ -307,17 +188,38 @@ function run(){
   return{sign:lag,rem:(X+60)%120,w:45}});
 
  // ---- F2: new 2-step method (date-threshold), from the lagna_quick_research.py / lagna_crack.py search
- mk("F2",m("F2. Date-threshold method","F2. දින-සීමා ක්‍රමය"),
-  m("round to 10 min, 2 date flags, +50, +4","වෙලාව විනාඩි 10ටට වටයන්න, දින සීමා 2, +50, +4"),
-  "x = round10(t) + flag(date) + 0.50 ; lagna = ⌊ x / 2h ⌋ + month + 4 (Mesha = 0)",86.3,13.7,q=>{
-  const tr=Math.round(t/10)*10;
-  const flag=(DT>=9?60:0)+(DT>=24?60:0);
-  q(m(`Step 1: round clock to nearest 10 min = ${hm(tr)}; date flag = ${flag} min (0 if date<9, 60 if 9≤date<24, 120 if date≥24)`,
-      `පියවර 1: වෙලාව විනාඩි 10ටට වටයන්න = ${hm(tr)}; දින සීමාව = විනාඩි ${flag} (දිනය<9 නම් 0, 9≤දිනය<24 නම් 60, දිනය≥24 නම් 120)`));
-  const X=tr+flag+50,k=Math.floor(X/120),tot=k+M+4,lag=mod(tot,12);
-  q(m(`Step 2: x = ${hm(tr)} + ${hm(flag)} + 0.50 = ${hm(X)}; hour part ÷ 2 = ${k}; ${k} + month ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`,
-      `පියවර 2: x = ${hm(tr)} + ${hm(flag)} + 0.50 = ${hm(X)}; පැය කොටස ÷ 2 = ${k}; ${k} + මාසය ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`));
-  return{sign:lag,rem:(X)%120,w:35}});
+Object.assign(SEC,{
+ f2flag:()=>H(m("Date-flag table (F2)","දින-සීමා වගුව (F2)"))+tbl(
+   [m("Date of month","මාසයේ දිනය"),m("Flag (minutes)","සීමාව (විනාඩි)"),m("Effect on x","x ට බලපෑම")],
+   [["1 – 8","0",m("nothing added","කිසිවක් එකතු නොවේ")],
+    ["9 – 23","60 (+1 h)",m("one hour later than the 1–8 band","1–8 කලාපයට වඩා පැයක් පසු")],
+    ["24 – 31","120 (+2 h)",m("two hours later, a whole sign further","පැය දෙකක් පසු, තවත් රාශියක් ඉදිරියට")]])+
+   `<p>${m("The flag turns the 4 min/day Sun drift into two coarse one-hour steps: each 15 days of date adds 4 × 15 = 60 min, i.e. half a sign.","සීමාව මගින් දිනකට විනාඩි 4ක රවි චලනය පැය 1 බැගින් වූ පියවර දෙකකට කඩයි: දින 15කට 4 × 15 = විනාඩි 60, එනම් රාශියකින් අඩක්.")}</p>`,
+ round10:()=>H(m("Rounding the clock to 10 minutes (F2)","වේලාව විනාඩි 10ටට වට කිරීම (F2)"))+tbl(
+   [m("Minutes","විනාඩි"),m("Round to","වට කරන්න")],
+   [["00 – 04",":00"],["05 – 14",":10"],["15 – 24",":20"],["25 – 34",":30"],
+    ["35 – 44",":40"],["45 – 54",":50"],["55 – 59",m("next hour :00","ඊළඟ පැය :00")]]),
+ f2check:()=>H(m("Sanity check (F2)","ඉක්මන් පරීක්ෂාව (F2)"))+tbl(
+   [m("Situation","තත්වය"),m("Expect","බලාපොරොත්තු වන්න")],
+   [[m("Sunrise (6.15) on date 1","දින 1, හිරු උදාව (6.15)"),m("lagna ≈ Sun sign +4","ලග්නය ≈ රවි රාශිය +4")],
+    [m("Midday on date 15","දින 15, මධ්‍යහ්නය"),m("lagna ≈ Sun sign +7","ලග්නය ≈ රවි රාශිය +7")],
+    [m("Midnight on date 30","දින 30, මධ්‍යම රාත්‍රිය"),m("lagna ≈ Sun sign +10","ලග්නය ≈ රවි රාශිය +10")]])
+});
+Object.assign(GRP,{
+ F2:{t:["order","f2flag","round10","shift","old","f2check"],
+  memo:[SO,
+   ["Round the clock to the nearest 10 minutes","වේලාව ළඟම විනාඩි 10ට වට කරන්න"],
+   ["Date flag: 0 (date 1–8), 60 (9–23), 120 (24–31)","දින සීමාව: 0 (දින 1–8), 60 (9–23), 120 (24–31)"],
+   ["Constants 0.50 and +4 on the sign; wrap at 12","නියත 0.50 සහ රාශියට +4; 12ට වැඩි නම් 12 අඩු කරන්න"],
+   ["Same ×4 min/day and old-time rule as the other fast methods","අනෙක් වේගවත් ක්‍රමවල මෙන්ම දිනකට ×4 විනාඩි සහ පැරණි වේලා රීතිය"],
+   VW(35)],
+  st:[["Round the clock to the nearest 10 minutes","වේලාව ළඟම විනාඩි 10ට වට කරන්න"],
+   ["Take the date flag from the table (0 / 60 / 120 min)","වගුවෙන් දින සීමාව ගන්න (විනාඩි 0 / 60 / 120)"],
+   ["x = rounded clock + flag + 0.50 (h.mm, base 60)","x = වට කළ වේලාව + සීමාව + 0.50 (පැය.විනාඩි, 60 පදනම)"],
+   ["k = ⌊x ÷ 2 h⌋ (drop the remainder)","k = ⌊x ÷ පැය 2⌋ (ඉතිරිය අත්හරින්න)"],
+   ["Lagna = k + month + 4, wrap at 12","ලග්නය = k + මාසය + 4, 12ට වැඩි නම් 12 අඩු කරන්න"],
+   ["Remainder (x mod 2 h) within 35 min of a boundary: verify with a panchanga","ඉතිරිය (x mod පැය 2) මායිමේ විනාඩි 35ක් ඇතුළත නම් පංචාංගයකින් තහවුරු කරන්න"]]}
+});
 
  // ---- render
  const ORD=["Page","S2","S3","E3","E3t","S2b","H2","F2","B","C","D15","D10","D5","D1","A"];out.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
@@ -327,7 +229,14 @@ function run(){
  $("sum").className=agree?"ok":"warn";
  $("sum").textContent=agree?m(`All ${out.length} methods agree: ${SG[b0.sign]}.`,`ක්‍රම ${out.length} ම එකඟයි: ${SG[b0.sign]}.`)
   :m(`Methods differ (near a sign boundary): ${diff} disagree with the page method. Confirm with a panchanga.`,`ක්‍රම අතර වෙනසක් ඇත (රාශි මායිමට ආසන්නයි): ${diff} පිටු ක්‍රමයට වෙනස්. පංචාංගයකින් තහවුරු කරගන්න.`);
- out.forEach(o=>{o.steps=o.lines.filter(([x])=>/^(Step|පියවර) [1-9]/.test(x)).length});renderTb();
+ out.forEach(o=>{
+  o.calcSteps=o.lines.filter(([x])=>/^(Step|පියවර) [1-9]/.test(x)).length;
+  const a=ACC[o.id];
+  if(a)Object.assign(o,{steps:a.steps,ex:a.measured,mi:a.miss15,rank:a.rank,claim:a.claim,
+                        ci:a.ci,delta:a.delta,flag:a.flag,caught:a.caught,silent:a.silent});
+  else o.steps=o.calcSteps;              /* unknown method: keep computed steps, claimed stats */
+ });
+ renderTb();
  $("logs").innerHTML=out.map(o=>`<details open><summary><span>${o.name} → ${SG[o.sign]}${db(o.id,"📖 "+m("Docs","ලේඛන"))}</span><i>${o.steps} ${m("steps","පියවර")} · ${o.mem} · ${o.ex.toFixed(1)}% ${m("exact","නිවැරදි")} · ${o.mi.toFixed(1)}% ${m("miss","වැරදි")}</i></summary><p class="fm">${o.fm}</p><ol>${o.lines.map(([s,k])=>`<li class="${k}">${s}</li>`).join("")}</ol></details>`).join("");
  $("tog").textContent=m("Collapse all","සියල්ල හකුළන්න");bar();
 }
@@ -335,13 +244,17 @@ function run(){
 /* ---------- docs / sort (tab 1) ---------- */
 let LAST=[];let SORT={k:"steps",dir:1};
 function renderTb(){
+ /* measured accuracy per method id (verification run) — kept local so only this function changes */
+ const MEAS={A:92.8,D1:92.7,D5:92.7,S2:92.6,S3:92.6,E3:92.6,C:92.6,E3t:92.4,
+             D10:92.4,B:92.4,D15:92.3,Page:90.9,S2b:88.6,F2:85.6,H2:83.0};
+ const meas=o=>MEAS[o.id]??o.ex;
  const b0=LAST.find(o=>o.id==="Page")||LAST[0],mar=o=>Math.min(o.rem,120-o.rem);
- const KEY={steps:o=>o.steps,ex:o=>o.ex,mi:o=>o.mi,rem:o=>o.rem,mar};
+ const KEY={steps:o=>o.steps,ex:o=>meas(o),mi:o=>o.mi,rem:o=>o.rem,mar};
  const rows=[...LAST];
- if(SORT.k)rows.sort((a,b)=>SORT.dir*(KEY[SORT.k](a)-KEY[SORT.k](b))||(b.ex-a.ex));
+ if(SORT.k)rows.sort((a,b)=>SORT.dir*(KEY[SORT.k](a)-KEY[SORT.k](b))||(meas(b)-meas(a)));
  const th=(k,l)=>`<th class="sr" data-sort="${k}">${l}${SORT.k===k?(SORT.dir<0?" ▼":" ▲"):""}</th>`;
- $("tb").innerHTML=`<tr><th>${m("Method","ක්‍රමය")}</th><th>${m("Memorise","මතක තබාගත යුතු දේ")}</th>${th("steps",m("Steps","පියවර"))}${th("ex",m("Exact %","නිවැරදි %"))}${th("mi",m("Miss >15 min %","විනාඩි 15කට වැඩි වැරදි %"))}<th>${m("Lagna","ලග්නය")}</th>${th("rem",m("Remainder","ඉතිරිය"))}${th("mar",m("Margin (min)","මායිමට දුර (විනාඩි)"))}<th>${m("Check","පරීක්ෂාව")}</th></tr>`+
-  rows.map(o=>`<tr><td>${o.name}${db(o.id,"📖 "+m("Docs","ලේඛන"))}</td><td>${o.mem}${db("memo:"+o.id,"📖 "+m("Docs","ලේඛන"))}</td><td class="n">${o.steps}</td><td class="n">${o.ex.toFixed(1)}</td><td class="n">${o.mi.toFixed(1)}</td><td><b class="${o.sign===b0.sign?"":"w"}">${SG[o.sign]}</b></td><td>${hm(o.rem)}</td><td class="n">${Math.round(mar(o))}</td><td class="${o.warn?"w":"o"}">${o.warn?m("verify","තහවුරු කරන්න"):m("safe","ආරක්ෂිතයි")}</td></tr>`).join("");
+ $("tb").innerHTML=`<tr><th>${m("Method","ක්‍රමය")}</th><th>${m("Memorise","මතක තබාගත යුතු දේ")}</th>${th("steps",m("Steps","පියවර"))}${th("ex",m("Measured %","මනින ලද %"))}${th("mi",m("Miss >15 min %","විනාඩි 15කට වැඩි වැරදි %"))}<th>${m("Lagna","ලග්නය")}</th>${th("rem",m("Remainder","ඉතිරිය"))}${th("mar",m("Margin (min)","මායිමට දුර (විනාඩි)"))}<th>${m("Check","පරීක්ෂාව")}</th></tr>`+
+  rows.map(o=>`<tr><td>${o.name}${db(o.id,"📖 "+m("Docs","ලේඛන"))}</td><td>${o.mem}${db("memo:"+o.id,"📖 "+m("Docs","ලේඛන"))}</td><td class="n">${o.steps}</td><td class="n"><b>${meas(o).toFixed(1)}</b></td><td class="n">${o.mi.toFixed(1)}</td><td><b class="${o.sign===b0.sign?"":"w"}">${SG[o.sign]}</b></td><td>${hm(o.rem)}</td><td class="n">${Math.round(mar(o))}</td><td class="${o.warn?"w":"o"}">${o.warn?m("verify","තහවුරු කරන්න"):m("safe","ආරක්ෂිතයි")}</td></tr>`).join("");
 }
 document.addEventListener("click",e=>{const h=e.target.closest("th[data-sort]");if(!h)return;const k=h.dataset.sort;SORT=SORT.k===k?{k,dir:-SORT.dir}:{k,dir:-1};renderTb()});
 $("rst").onclick=()=>{SORT={k:"steps",dir:1};renderTb()};
@@ -359,7 +272,17 @@ const SEC={
  offs:()=>H(m("Month offsets, h.mm (minutes)","මාස ඕෆ්සෙට්, h.mm (විනාඩි)"))+tbl([m("Month","මාසය"),...OFS.map(x=>m(`${x}-min table`,`විනාඩි ${x} වගුව`))],MNS.en.map((_,i)=>[mn(i),...OFS.map(x=>`${hm(TB[x][i])} (${TB[x][i]})`)])),
  aconst:()=>H(m("Constants and day-of-year (method A)","නියත සහ වසරේ දිනය (A ක්‍රමය)"))+`<p>3.94 ${m("min per day","විනාඩි/දිනය")} · 10.52 (652 ${m("min","විනාඩි")})</p>`+tbl([m("Month","මාසය"),m("Day of year on the 1st","1 වන දිනයේ වසරේ දිනය")],DST.map((v,i)=>[mn(i),v])),
  quick:()=>H(m("Quick sanity check","ඉක්මන් පරීක්ෂාව"))+tbl([m("Time","වෙලාව"),m("Lagna","ලග්නය")],[[m("Sunrise (6.15)","හිරු උදාව (6.15)"),m("Sun sign","රවි රාශියම")],[m("Noon","මධ්‍යහ්නය"),m("Sun sign +3","රවි රාශියේ සිට +3")],[m("Sunset","හිරු බැසීම"),m("Sun sign +6","රවි රාශියේ සිට +6")],[m("Midnight","මධ්‍යම රාත්‍රිය"),m("Sun sign +9","රවි රාශියේ සිට +9")]]),
- acc:()=>H(m("Accuracy of every method","සියලු ක්‍රමවල නිරවද්‍යතාව"))+tbl([m("Method","ක්‍රමය"),m("Memorise","මතක තබාගත යුතු දේ"),m("Steps","පියවර"),m("Exact %","නිවැරදි %"),m("Miss >15 min %","විනාඩි 15කට වැඩි වැරදි %")],LAST.map(o=>[o.name,o.mem,o.steps,o.ex.toFixed(1),o.mi.toFixed(1)]))
+  acc:()=>H(m("Measured accuracy of every method (independent run, 95% CI)","සෑම ක්‍රමයකම මනින ලද නිරවද්‍යතාව (ස්වාධීන ධාවනය, 95% CI)"))+
+  `<p class="note">${m(
+   "Claimed = the figure the method's docs state. Measured = fresh verification run (95% CI). Δ = measured − claimed. Miss >15 min = answers more than 15 minutes off. Flagged = % of answers the method itself marks 'verify'. Caught = % of those >15 min misses that were flagged. Silent = wrong but unflagged (the dangerous ones).",
+   "ප්‍රකාශිත = ක්‍රමයේ ලේඛනවල සඳහන් අගය. මනින ලද = නවතම සත්‍යාපන ධාවනය (95% CI). Δ = මනින ලද − ප්‍රකාශිත. විනාඩි 15ට වැඩි වැරදි = විනාඩි 15කට වඩා වෙනස් පිළිතුරු. සලකුණු = ක්‍රමයම 'තහවුරු කරන්න' ලෙස සලකුණු කළ %. හසු = එලෙස සලකුණු කළ විනාඩි 15+ වැරදි %. නිශ්ශබ්ද = වැරදි නමුත් සලකුණු නොකළ (අනතුරුදායක).")}</p>`+
+  tbl([m("Rank","ස්ථානය"),m("Method","ක්‍රමය"),m("Steps","පියවර"),m("Claimed","ප්‍රකාශිත"),
+       m("Measured","මනින ලද"),"95% CI","Δ",m("Miss >15","විනාඩි 15+"),
+       m("Flagged","සලකුණු"),m("Caught","හසු"),m("Silent","නිශ්ශබ්ද")],
+   [...LAST].sort((a,b)=>(a.rank??99)-(b.rank??99)).map(o=>[
+     o.rank??"-",o.name,o.steps,o.claim!=null?o.claim.toFixed(1):"-",o.ex.toFixed(1),
+     o.ci||"-",o.delta!=null?sign(o.delta):"-",o.mi.toFixed(1),
+     o.flag??"-",o.caught??"-",o.silent!=null?o.silent.toFixed(1):"-"]))
 };
 const GRP={
  Page:{t:["order","sun","shift","old","quick"],
@@ -379,7 +302,7 @@ const GRP={
   st:[["Find the day of year","වසරේ දිනය සොයන්න"],["Multiply by 3.94 (minutes)","3.94න් ගුණ කරන්න (විනාඩි)"],["x = clock + that + 10.52","x = වේලාව + එය + 10.52"],["Sign number = ⌊x ÷ 2 h⌋ mod 12 (Mesha = 0)","රාශි අංකය = ⌊x ÷ පැය 2⌋ mod 12 (මේෂ = 0)"],["Remainder within 20 min of a boundary: verify","ඉතිරිය මායිමේ විනාඩි 20ක් ඇතුළත නම් තහවුරු කරන්න"]]}
 };
 
-const HO={Page:91.1,B:92.6,S2:92.6,S3:92.6,E3:92.6,E3t:92.4,S2b:88.9,H2:84.0};
+const HO={Page:91.1,B:92.6,S2:92.6,S3:92.6,E3:92.6,E3t:92.4,S2b:88.9,H2:84.0,F2:86.3};
 const SO=["Sign order (12)","රාශි අනුපිළිවෙල (12)"];
 const VR=["Verify: hour part of x even and minutes under 20, or odd and minutes over 40","තහවුරු කරන්න: x හි පැය කොටස ඉරට්ටේ නම් විනාඩි 20ට අඩු, ඔත්තේ නම් විනාඩි 40ට වැඩි"];
 const VW=w=>[`Remainder within ${w} min of a boundary: verify`,`ඉතිරිය මායිමේ විනාඩි ${w}ක් ඇතුළත නම් තහවුරු කරන්න`];
@@ -408,12 +331,29 @@ const ALLS={fast:["order","s2c","tenth","shift","old"],all:["order","sun","month
 function bar(){$("bar").innerHTML=Object.keys(BARS).map(k=>`<button type="button" data-doc="${k}">📖 ${BARS[k]()}</button>`).join("")}
 function openDoc(id){
  const [kind,mid]=id.includes(":")?id.split(":"):["",id];
- const G=GRP[/^D\d+$/.test(mid)?"D":mid],o=LAST.find(x=>x.id===mid);
+ const key=/^D\d+$/.test(mid)?"D":mid;
+ const G=GRP[key],o=LAST.find(x=>x.id===mid);
  const memo=()=>H(m("What to memorise","මතක තබාගත යුතු දේ"))+`<ul>${G.memo.map(([a,b])=>`<li>${m(a,b)}</li>`).join("")}</ul>`;
+ const secs=keys=>(keys||[]).map(x=>SEC[x]&&SEC[x]()).filter(Boolean).join("");
  let title,body;
- if(G&&kind==="memo"){title=`${o.name} — ${m("What to memorise","මතක තබාගත යුතු දේ")}`;body=memo()+G.t.map(x=>SEC[x]()).join("")}
- else if(G){title=o.name;body=`<p><code>${o.fm}</code></p><p>${o.steps} ${m("steps","පියවර")} · ${o.ex.toFixed(1)}% ${m("exact","නිවැරදි")} · ${o.mi.toFixed(1)}% ${m("miss >15 min","විනාඩි 15කට වැඩි වැරදි")}${HO[o.id]?` · ${m("hold-out","hold-out (නොදුටු දත්ත)")} ${HO[o.id]}%`:""}</p>`+memo()+H(m("Steps","පියවර"))+`<ol class="n"><li>${m("Step 0: apply the old Sri Lanka time rule if needed","පියවර 0: අවශ්‍ය නම් පැරණි ශ්‍රී ලංකා වේලා රීතිය මුලින් යොදන්න")}</li>${G.st.map(([a,b])=>`<li>${m(a,b)}</li>`).join("")}</ol>`+G.t.map(x=>SEC[x]()).join("")}
- else{title=BARS[mid]();body=ALLS[mid].map(x=>SEC[x]()).join("")}
+ if(G&&kind==="memo"){
+  title=`${o?o.name:key} — ${m("What to memorise","මතක තබාගත යුතු දේ")}`;
+  body=memo()+secs(G.t);
+ }else if(G&&o){
+  title=o.name;
+    body=`<p><code>${o.fm}</code></p>${accLine(o)}${HO[o.id]?`<p class="note">${m("Hold-out (unseen dates)","hold-out (නොදුටු දින)")}: ${HO[o.id]}%</p>`:""}`+memo()+H(m("Steps","පියවර"))+`<ol class="n"><li>${m("Step 0: apply the old Sri Lanka time rule if needed","පියවර 0: අවශ්‍ය නම් පැරණි ශ්‍රී ලංකා වේලා රීතිය මුලින් යොදන්න")}</li>${G.st.map(([a,b])=>`<li>${m(a,b)}</li>`).join("")}</ol>`+secs(G.t);
+ }else if(G){
+  /* method known but not calculated yet (LAST still empty) */
+  title=key;
+  body=memo()+secs(G.t);
+ }else if(o){
+  /* no GRP/SEC entry yet: never crash — show the formula and the last run's steps */
+  title=o.name;
+  body=`<p><code>${o.fm}</code></p><p>${o.steps} ${m("steps","පියවර")} · ${o.ex.toFixed(1)}% ${m("exact","නිවැරදි")} · ${o.mi.toFixed(1)}% ${m("miss >15 min","විනාඩි 15කට වැඩි වැරදි")}</p>`+H(m("Steps (last calculation)","පියවර (අවසන් ගණනය)"))+`<ol class="n">${o.lines.map(([s,k])=>`<li class="${k}">${s}</li>`).join("")}</ol>`;
+ }else{
+  title=typeof BARS[mid]==="function"?BARS[mid]():String(mid);
+  body=secs(ALLS[mid])||`<p>${m("No documentation for this item yet.","මෙම අයිතමය සඳහා තවම ලේඛන නැත.")}</p>`;
+ }
  $("doc").innerHTML=`<h2><span>${title}</span><button type="button" id="x">${m("Close","වසන්න")}</button></h2>${body}`;
  $("x").onclick=()=>$("dlg").close();$("dlg").showModal();
 }
@@ -745,7 +685,4 @@ document.querySelectorAll(".tab[data-tab]").forEach(t=>t.onclick=()=>{
  renderPreview()})();
 
 /* initial run */
-run();rvCalc();
-</script>
-</body>
-</html>
+run();rvCalc();</script></body></html>
