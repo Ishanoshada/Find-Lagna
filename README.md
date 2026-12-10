@@ -112,25 +112,6 @@ Sorted by measured accuracy, high to low. Ties broken by fewer steps, then lower
 - Most accurate: **A (92.8%)**. Best accuracy-to-effort: **S2 (92.6%, 2 steps)**. Fewest steps with 90%+: **S2**.
 - Worst silent failures: **F2 (0.4%)**, then **B / Page / D15 (0.3%)**. Lowest across S2, S3, E3, E3t, D1, D5, D10, A, C (0.1–0.2%).
 
-### Failure shape
-##### Errors are almost symmetric only for S2, S3, E3, C (off+1 ≈ off−1, ~3.6% each). The coarse methods lean heavily to **off+1** (one sign too late): S2b 10.6% vs 0.8%, H2 14.4% vs 2.6%, F2 8.3% vs 6.1%. Worst months are consistently **Feb, Mar, May, Jan** (5–19% fail depending on method), because Sun entry dates are uneven and the coarser formulas overshoot there.
----
-
-
-
-
-
-# Why it says 24.7 % (and not 99 %)
-
-The problem isn't the methods, it's the **sampling rate**. Your cache has **4 clock samples per day** (00:00, 06:00, 12:00, 18:00). The ascendant spends only ~2 h in each sign. So for ~¾ of charts, the truth lagna window **never coincides** with any of your 4 samples — the search literally can't see the truth. `in_set = 24.7 %` is that ¼ of charts where a sample happened to fall inside the truth window.
-
-Fix — one line:
-
-```python
-TIME_HOURS = tuple(range(24))     # was (0, 6, 12, 18)
-```
-
-Then re-run. `in_set` will climb toward **~99 %** (matches the README) and `|C|` will scale up by ~6×, which is expected — the browser method walks **every minute**, not every 6 h, so the browser's `|C|` is *lower*, not higher, than any fixed-time cache.
 
 ---
 
