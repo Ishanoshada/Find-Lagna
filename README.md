@@ -1,7 +1,6 @@
+# 🔱 Find-Lagna V4.1
 
-# 🔱 Find-Lagna V4
-
-A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculation methods** and **10 reverse-engineering methods** to crack a chart back to its birth date and time. Complete with step-by-step logs, smart error correction, and bilingual (සිංහල / English) support.
+A quick Sri Lankan Lagna (Ascendant) calculator featuring **15 forward calculation methods** and **10 reverse-engineering methods** to crack a chart back to its birth date and time. Complete with step-by-step logs, smart error correction, bilingual (සිංහල / English) support, and a verified accuracy report on 1,000,000 random samples checked against the Swiss Ephemeris.
 
 🌐 **Live:** [https://lagna.ishanoshada.com/](https://lagna.ishanoshada.com/)
 
@@ -10,41 +9,82 @@ A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculati
 ## 🧭 Part 1: Forward Calculation (Date → Lagna)
 
 `t` = local time in minutes · `d` = days since the Sun entered its sign · `doy` = day of year.
-*"Exact / Miss" = exact-sign % / miss-by >15-min % shown in the app; hold-out % in parentheses.*
+"Claimed" is what the page shows. "Measured" is from `analytics/check_methods.py` on 1M samples.
 
 ### Baseline
-| ID | Method | Memorise | Formula | Exact / Miss |
-|----|--------|----------|---------|--------------|
-| Page | Sun-sign baseline | 12 dates + rules | `x = t − 6.15 + 4d`, lagna = Sun + ⌊x/2h⌋ | 90.8 / 1.6 (91.1) |
+| ID | Method | Memorise | Formula | Claimed | Measured |
+|----|--------|----------|---------|---------|----------|
+| Page | Sun-sign baseline | 12 dates + rules | `x = t − 6.15 + 4d`, lagna = Sun + ⌊x/2h⌋ | 90.8 / 1.6 | 90.9 / 1.6 |
 
 ### Fast — Minimal Memory
-| ID | Method | Memorise | Formula | Exact / Miss |
-|----|--------|----------|---------|--------------|
-| S2 | One-constant | ×4 and 8.48 | `x = t + 4·date + 8.48`, lagna = ⌊x/2h⌋ + month (Mesha = 0) | 92.6 / 0.7 (92.6) |
-| S3 | Date-shift | ×4, +12, +4 | `x = t + 4·(date + 12)`, lagna = ⌊x/2h⌋ + month + 4 | 92.6 / 0.7 (92.6) |
-| E3 | Two-dial decimal | ÷30, 4.4 | `lagna = ⌊month + date/30 + hours/2 + 4.4⌋ mod 12` | 92.6 / 0.7 (92.6) |
-| E3t | Two-dial tenth-hour | ÷30, 4.4, tenths table | `lagna = ⌊month + date/30 + tenths/2 + 4.4⌋ mod 12` | 92.5 / 0.8 (92.4) |
+| ID | Method | Memorise | Formula | Claimed | Measured |
+|----|--------|----------|---------|---------|----------|
+| S2 | One-constant | ×4 and 8.48 | `x = t + 4·date + 8.48`, lagna = ⌊x/2h⌋ + month (Mesha = 0) | 92.6 / 0.7 | 92.6 / 0.7 |
+| S3 | Date-shift | ×4, +12, +4 | `x = t + 4·(date + 12)`, lagna = ⌊x/2h⌋ + month + 4 | 92.6 / 0.7 | 92.6 / 0.7 |
+| E3 | Two-dial decimal | ÷30, 4.4 | `lagna = ⌊month + date/30 + hours/2 + 4.4⌋ mod 12` | 92.6 / 0.7 | 92.6 / 0.7 |
+| E3t | Two-dial tenth-hour | ÷30, 4.4, tenths table | `lagna = ⌊month + date/30 + tenths/2 + 4.4⌋ mod 12` | 92.5 / 0.8 | 92.4 / 0.8 |
 
 ### Fast but Coarse
-| ID | Method | Memorise | Formula | Exact / Miss |
-|----|--------|----------|---------|--------------|
-| S2b | Whole-hour round-up | ×4, +4, round up | `x = t + 4·date`, lagna = ⌈hour(x)/2⌉ + month + 4 | 88.3 / 2.7 (88.9) |
-| H2 | Hour-only | ×4, +4, hour only | `x = round-hour(t) + 4·date`, lagna = ⌈hour(x)/2⌉ + month + 4 | 83.0 / 7.3 (84.0) |
+| ID | Method | Memorise | Formula | Claimed | Measured |
+|----|--------|----------|---------|---------|----------|
+| S2b | Whole-hour round-up | ×4, +4, round up | `x = t + 4·date`, lagna = ⌈hour(x)/2⌉ + month + 4 | 88.3 / 2.7 | 88.6 / 2.6 |
+| H2 | Hour-only | ×4, +4, hour only | `x = round-hour(t) + 4·date`, lagna = ⌈hour(x)/2⌉ + month + 4 | 83.0 / 7.3 | 83.0 / 7.3 |
+| F2 | Date-threshold | round10, 2 date flags, +50, +4 | `x = round10(t) + flag(date) + 0.50`, lagna = ⌊x/2h⌋ + month + 4 | 86.3 / 5.0 | 85.6 / 5.0 |
 
 ### Tables & Units
-| ID | Method | Memorise | Formula | Exact / Miss |
-|----|--------|----------|---------|--------------|
-| B | Month-code units | 5, 12 | `N = 15·h + min/4`, lagna = month + 5 + ⌊(N + date + 12)/30⌋ (wrap 12) | 92.6 / 0.7 (92.6) |
-| C | Month → start-sign | 12 digits | `lagna = start(month) + ⌊(t + 4·date + 0.48)/2h⌋` | 92.6 / 0.7 |
-| D15 | Month-offset (15-min) | 12 numbers | `lagna = ⌊(t + 4·date + offset(month))/2h⌋ mod 12` | 92.1 / 1.0 |
-| D10 | Month-offset (10-min) | 12 numbers | same as D15, 10-min table | 92.3 / 0.8 |
-| D5  | Month-offset (5-min)  | 12 numbers | same as D15, 5-min table  | 92.6 / 0.7 |
-| D1  | Month-offset (1-min)  | 12 numbers | same as D15, 1-min table  | 92.8 / 0.7 |
+| ID | Method | Memorise | Formula | Claimed | Measured |
+|----|--------|----------|---------|---------|----------|
+| B | Month-code units | 5, 12 | `N = 15·h + min/4`, lagna = month + 5 + ⌊(N + date + 12)/30⌋ (wrap 12) | 92.6 / 0.8 | 92.4 / 0.8 |
+| C | Month → start-sign | 12 digits | `lagna = start(month) + ⌊(t + 4·date + 0.48)/2h⌋` | 92.6 / 0.7 | 92.6 / 0.7 |
+| D15 | Month-offset (15-min) | 12 numbers | `lagna = ⌊(t + 4·date + offset(month))/2h⌋ mod 12` | 92.1 / 0.9 | 92.3 / 0.9 |
+| D10 | Month-offset (10-min) | 12 numbers | same as D15, 10-min table | 92.3 / 0.8 | 92.4 / 0.8 |
+| D5  | Month-offset (5-min)  | 12 numbers | same as D15, 5-min table  | 92.6 / 0.7 | 92.7 / 0.7 |
+| D1  | Month-offset (1-min)  | 12 numbers | same as D15, 1-min table  | 92.8 / 0.7 | 92.7 / 0.7 |
 
 ### Day-of-Year
-| ID | Method | Memorise | Formula | Exact / Miss |
-|----|--------|----------|---------|--------------|
-| A | Day-of-year linear | 3.94, 10.52 | `lagna = ⌊(t + 3.94·doy + 10.52)/2h⌋ mod 12` | 92.8 / 0.6 |
+| ID | Method | Memorise | Formula | Claimed | Measured |
+|----|--------|----------|---------|---------|----------|
+| A | Day-of-year linear | 3.94, 10.52 | `lagna = ⌊(t + 3.94·doy + 10.52)/2h⌋ mod 12` | 92.8 / 0.6 | 92.8 / 0.6 |
+
+---
+
+## ✅ Accuracy Verification
+
+Dataset: **1,000,000 samples, 1975–2024, seed 42, old Sri Lanka rule ON**, generated by `analytics/make_data.py` with **Swiss Ephemeris (pyswisseph 2.10.03), SIDM_LAHIRI, houses_ex**. The 95% CI at 92% accuracy is about ±0.1.
+
+Lagna spread across the 12 signs (78,226 Mesha … 72,809 Meena) is close to uniform, so the sample is not biased toward any sign. Cross-check against the built-in formula: **max difference 0.0051° (0.02 min)**, lagna sign differs in **136 of 1,000,000 (0.014%)**, so the ephemeris is effectively exact for sign-level work.
+
+| ID | Steps | Claimed | Measured | 95% CI | Δ | Miss>15 | Flagged | Caught | Silent |
+|----|-------|---------|----------|--------|---|---------|---------|--------|--------|
+| S2  | 2 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 32% | 98% | 0.2% |
+| S2b | 2 | 88.3% | 88.6% | 88.5–88.7 | +0.3 | 2.6% | 49% | 99% | 0.1% |
+| F2  | 2 | 86.3% | 85.6% | 85.5–85.7 | −0.7 | 5.0% | 58% | 97% | 0.4% |
+| H2  | 2 | 83.0% | 83.0% | 82.9–83.1 | +0.0 | 7.3% | 76% | 99% | 0.2% |
+| S3  | 3 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 32% | 98% | 0.2% |
+| E3  | 3 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 34% | 98% | 0.1% |
+| E3t | 3 | 92.5% | 92.4% | 92.4–92.5 | −0.1 | 0.8% | 34% | 98% | 0.1% |
+| D1  | 4 | 92.8% | 92.7% | 92.7–92.8 | −0.1 | 0.7% | 32% | 98% | 0.1% |
+| D5  | 4 | 92.6% | 92.7% | 92.6–92.7 | +0.1 | 0.7% | 32% | 99% | 0.1% |
+| C   | 4 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 32% | 98% | 0.2% |
+| D10 | 4 | 92.3% | 92.4% | 92.3–92.4 | +0.1 | 0.8% | 33% | 98% | 0.1% |
+| D15 | 4 | 92.1% | 92.3% | 92.2–92.3 | +0.2 | 0.9% | 32% | 96% | 0.3% |
+| A   | 5 | 92.8% | 92.8% | 92.8–92.9 | +0.0 | 0.6% | 32% | 99% | 0.1% |
+| B   | 5 | 92.6% | 92.4% | 92.3–92.4 | −0.2 | 0.8% | 30% | 96% | 0.3% |
+| Page| 6 | 90.8% | 90.9% | 90.9–91.0 | +0.1 | 1.6% | 41% | 96% | 0.3% |
+
+**Column meanings**
+- **Flagged**: % of samples the page tells you to verify (remainder near a sign boundary)
+- **Caught**: of the actual failures, % that were inside the flagged region
+- **Silent**: % of answers that were wrong and not flagged (the one to worry about)
+
+**Headline numbers**
+- All 15 methods together: **91.1%** over 15,000,000 answers.
+- All 15 agree on **70.3%** of samples; when they agree, the answer is right **98.2%** of the time.
+- Most accurate: **A (92.8%)**. Fewest steps with 90%+: **S2 (2 steps, 92.6%)**.
+- Worst silent failures: **F2 (0.4%)**, then **B / Page / D15 (0.3%)**. Lowest across S2, S3, E3, E3t, D1, D5, D10, A, C (0.1–0.2%).
+
+### Failure shape
+Errors are almost symmetric only for S2, S3, E3, C (off+1 ≈ off−1, ~3.6% each). The coarse methods lean heavily to **off+1** (one sign too late): S2b 10.6% vs 0.8%, H2 14.4% vs 2.6%, F2 8.3% vs 6.1%. Worst months are consistently **Feb, Mar, May, Jan** (5–19% fail depending on method), because Sun entry dates are uneven and the coarser formulas overshoot there.
 
 ---
 
@@ -53,10 +93,10 @@ A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculati
 **"Cracking" a chart without brute force.** Enter the planetary houses and Moon Nakshatra to calculate the exact birth date, lagna, and a 2-hour time window.
 
 ### ✨ New in Reverse Engineering:
-*   **Mars Dials Added:** Methods M6–M8 and M10 now use Mars to drastically narrow down the candidate dates.
-*   **Round-Number Dials (M9, M10):** Simplified degrees (e.g., 332°, 191.4°) make mental calculation even faster.
-*   **Compact Steps:** The app merges steps (e.g., Step 1 & 2 combined) for the "Quick" methods to speed up your mental math.
-*   **Smart Nakshatra Check:** If your entered Nakshatra doesn't match the Moon house, the app automatically detects it, tells you which Nakshatras *actually* fit, and solves the date without it!
+- **Mars Dials Added:** Methods M6–M8 and M10 now use Mars to drastically narrow down the candidate dates.
+- **Round-Number Dials (M9, M10):** Simplified degrees (e.g., 332°, 191.4°) make mental calculation even faster.
+- **Compact Steps:** The app merges steps (e.g., Step 1 & 2 combined) for the "Quick" methods to speed up your mental math.
+- **Smart Nakshatra Check:** If your entered Nakshatra doesn't match the Moon house, the app automatically detects it, tells you which Nakshatras *actually* fit, and solves the date without it.
 
 ### Reverse Methods
 | ID | Method | Planets Used (Dials) | Accuracy (Hold-out) | Avg Dates Left |
@@ -76,16 +116,17 @@ A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculati
 
 ## ⚠️ Important Notes
 
-- **Old Sri Lanka Time Rule (1996–2006):** The app automatically applies the -1h or -30m historical time adjustment based on the date. You can toggle this off.
-- **Boundary Verification:** If your calculated remainder is near a sign boundary (within ~15-25 mins), the app will flag "verify". You should confirm the exact Lagna with a traditional Panchanga.
-- **Sign Numbering:** Forward methods (S2, S3, E3, etc.) use *Mesha = 0* for calculations; the UI handles the +1 numbering for display.
-- **Reverse Limits:** The reverse-engineering dials are fitted for dates between **1945 and 2030** using Colombo time. 
+- **Old Sri Lanka Time Rule (1996–2006):** The app applies the −1h or −30m historical adjustment automatically by date. You can toggle it off.
+- **Boundary Verification:** If the remainder is near a sign boundary (within ~15–25 min) the page flags **verify**. That flag catches 96–99% of actual failures, but 0.1–0.4% slip through unflagged depending on the method. Always confirm with a traditional panchanga for important work.
+- **Sign Numbering:** Forward methods (S2, S3, E3, etc.) use *Mesha = 0* for math; the UI handles the +1 numbering for display.
+- **F2 Date Threshold:** Two date flags (0 for date < 9, +60 for 9 ≤ date < 24, +120 for date ≥ 24) plus a fixed +0.50 h before dividing by 2h. Claimed 86.3% measured 85.6% (Δ −0.7), so it is slightly overclaimed in the docs. Silent failure rate 0.4%, the worst of the 15.
+- **Reverse Limits:** The reverse-engineering dials are fitted for dates between **1945 and 2030** using Colombo time.
 
----
+
 
 ## 🛠️ Tech Stack & Local Development
 
-- **Stack:** Single `index.html` file — no build process, no dependencies. Pure Vanilla JS.
+- **Stack:** Single `index.html` file. No build process, no dependencies. Pure Vanilla JS.
 - **Deploy:** Ready for Vercel, Netlify, or GitHub Pages.
 
 **Run locally:**
@@ -93,3 +134,4 @@ A quick Sri Lankan Lagna (Ascendant) calculator featuring **14 forward calculati
 python3 -m http.server 8000
 # Open http://localhost:8000 in your browser
 ```
+

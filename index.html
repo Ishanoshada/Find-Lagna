@@ -306,8 +306,21 @@ function run(){
   q(m(`Step 2: round up (${hx} + 1) / 2 = ${k}; ${k} + month ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`,`පියවර 2: උඩට වටයන්න (${hx} + 1) ÷ 2 = ${k}; ${k} + මාසය ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`));
   return{sign:lag,rem:(X+60)%120,w:45}});
 
+ // ---- F2: new 2-step method (date-threshold), from the lagna_quick_research.py / lagna_crack.py search
+ mk("F2",m("F2. Date-threshold method","F2. දින-සීමා ක්‍රමය"),
+  m("round to 10 min, 2 date flags, +50, +4","වෙලාව විනාඩි 10ටට වටයන්න, දින සීමා 2, +50, +4"),
+  "x = round10(t) + flag(date) + 0.50 ; lagna = ⌊ x / 2h ⌋ + month + 4 (Mesha = 0)",86.3,13.7,q=>{
+  const tr=Math.round(t/10)*10;
+  const flag=(DT>=9?60:0)+(DT>=24?60:0);
+  q(m(`Step 1: round clock to nearest 10 min = ${hm(tr)}; date flag = ${flag} min (0 if date<9, 60 if 9≤date<24, 120 if date≥24)`,
+      `පියවර 1: වෙලාව විනාඩි 10ටට වටයන්න = ${hm(tr)}; දින සීමාව = විනාඩි ${flag} (දිනය<9 නම් 0, 9≤දිනය<24 නම් 60, දිනය≥24 නම් 120)`));
+  const X=tr+flag+50,k=Math.floor(X/120),tot=k+M+4,lag=mod(tot,12);
+  q(m(`Step 2: x = ${hm(tr)} + ${hm(flag)} + 0.50 = ${hm(X)}; hour part ÷ 2 = ${k}; ${k} + month ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`,
+      `පියවර 2: x = ${hm(tr)} + ${hm(flag)} + 0.50 = ${hm(X)}; පැය කොටස ÷ 2 = ${k}; ${k} + මාසය ${M} + 4 = ${tot}${wr(tot,lag)} = ${SG[lag]}`));
+  return{sign:lag,rem:(X)%120,w:35}});
+
  // ---- render
- const ORD=["Page","S2","S3","E3","E3t","S2b","H2","B","C","D15","D10","D5","D1","A"];out.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
+ const ORD=["Page","S2","S3","E3","E3t","S2b","H2","F2","B","C","D15","D10","D5","D1","A"];out.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
  LAST=out;const b0=out[0],agree=out.every(o=>o.sign===b0.sign);
  $("lag").textContent=SG[b0.sign];$("rem").textContent=m("remainder ","ඉතිරිය ")+hm(b0.rem);
  const diff=out.filter(o=>o.sign!==b0.sign).map(o=>o.id).join(", ");
