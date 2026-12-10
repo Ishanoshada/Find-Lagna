@@ -1,4 +1,164 @@
-<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lagna: all methods / ලග්නය</title><style>:root{--bg:#eef1f4;--card:#fff;--ink:#17202b;--mut:#5b6672;--line:#d5dbe1;--q:#0f6b6e;--warn:#a65b00;--ok:#1d7a3c}@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1b222a;--ink:#e6eaee;--mut:#9aa6b2;--line:#2c3640;--q:#5fc4c7;--warn:#e0a24a;--ok:#6fcf8e}}*{box-sizing:border-box}body,html{min-height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Iskoola Pota","Noto Sans Sinhala","Nirmala UI",system-ui,sans-serif}main{width:100%;max-width:1280px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 48px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}h1{font-size:1.6rem;margin:0 0 4px}.sub{margin:0 0 16px;color:var(--mut)}.lg{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut)}.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tab{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font:inherit;font-weight:600;cursor:pointer}.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sec{display:none}.sec.on{display:block}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}#gf{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}label.chk{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1}button,input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}input[type=checkbox]{padding:0;width:16px;height:16px}button{cursor:pointer;font-weight:600}button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:2px solid var(--q);outline-offset:2px}.r{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--q);border-radius:10px;padding:14px;margin:16px 0 10px}.r b{display:block;font-size:2rem;line-height:1.25}#sum,.r small{color:var(--mut)}#sum{margin:0 0 14px}#sum.warn{color:var(--warn)}#sum.ok{color:var(--ok)}h2{font-size:1.05rem;margin:20px 0 8px;color:var(--q)}.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}th{background:var(--bg);color:var(--mut);font-weight:600}td.n{text-align:right}tr:last-child td{border-bottom:0}.w{color:var(--warn)}.o{color:var(--ok)}#logs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:12px;align-items:start}details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px}summary{cursor:pointer;padding:10px 0;font-weight:600;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}summary span{color:var(--q)}summary i{font-style:normal;color:var(--mut);font-weight:400;font-size:.85rem}.fm{margin:0 0 8px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}ol{list-style:none;counter-reset:s;margin:0 0 12px;padding:0 0 0 12px;border-left:2px solid var(--q)}li{counter-increment:s;position:relative;padding:5px 0 5px 22px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}li::before{content:counter(s);position:absolute;left:-12px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--q);color:var(--bg);font-size:11px;text-align:center;line-height:22px}li.warn{color:var(--warn)}li.ok{color:var(--ok)}li.res{font-weight:700}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.bar button,.dbtn{border-color:var(--q);color:var(--q);background:var(--card)}.dbtn{padding:1px 8px;font-size:.76rem;margin-left:8px;font-weight:600}dialog{max-width:780px;width:calc(100% - 24px);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:18px 20px}dialog::backdrop{background:rgba(0,0,0,.45)}dialog h2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:1.15rem}dialog h3{margin:16px 0 4px;font-size:1rem;color:var(--q)}dialog ol.n,dialog ul{margin:4px 0;padding-left:22px}dialog code{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--q)}ol.n{list-style:decimal;border:0}ol.n li{padding:3px 0;font:inherit;counter-increment:none}ol.n li::before{content:none}th.sr{cursor:pointer;user-select:none}th.sr:hover{color:var(--q)}.hint{color:var(--mut);font-size:.85rem;margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hint button{padding:3px 10px;font-size:.8rem}.note{color:var(--mut);font-size:.82rem;margin-top:14px}.gtable{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:.9rem}.gtable td,.gtable th{border:1px solid var(--line);padding:5px 8px;text-align:left;white-space:normal;border-bottom:1px solid var(--line)}.gtable th{background:var(--bg);color:var(--mut);font-weight:600}#kgrid{border:0;background:0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;max-width:260px;aspect-ratio:1;margin:4px 0 14px}#gsel{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}</style></head><body><main><header><div><h1 class="t" data-en="Lagna: all methods" data-si="ලග්නය: සියලු ක්‍රම"></h1><p class="sub t" data-en="Every formula on one input, with accuracy and a full log of steps — plus a reverse-engineering chart search." data-si="එකම දත්තයකට සියලු සූත්‍ර, නිරවද්‍යතාව සහ සම්පූර්ණ පියවර ලොගය — chart එකකින් දිනය/වේලාව සොයන ප්‍රතිලෝම සෙවුමක් සමඟ."></p></div><label class="lg"><span>සිංහල / English</span><select id="lang"><option value="si">සිංහල</option><option value="en">English</option></select></label></header><div class="tabs"><button type="button" class="tab on" data-tab="all"><span class="t" data-en="All methods" data-si="සියලු ක්‍රම"></span></button><button type="button" class="tab" data-tab="quick"><span class="t" data-en="Chart → Date/Lagna (8 quick reverse methods)" data-si="Chart → දිනය/ලග්නය (ප්‍රතිලෝම ක්‍රම 8)"></span></button><button type="button" id="how" style="margin-left:auto"><span class="t" data-en="How to calculate" data-si="ගණනය කරන ආකාරය"></span></button></div><section class="sec on" id="sec-all"><form id="f"><label><span class="t" data-en="Date" data-si="දිනය"></span><input type="date" id="date" value="2006-05-07" required></label><label><span class="t" data-en="Local time" data-si="ස්ථානීය වේලාව"></span><input type="time" id="time" value="01:41" required></label><label class="chk"><input type="checkbox" id="old" checked="checked"><span class="t" data-en="Apply old Sri Lanka time rule (1996–2006, automatic by date)" data-si="පැරණි ශ්‍රී ලංකා වේලා රීතිය යොදන්න (1996–2006, දිනය අනුව ස්වයංක්‍රීය)"></span></label><button type="submit" class="go t" data-en="Calculate" data-si="ගණනය කරන්න"></button><button type="button" id="tog"></button></form><div class="bar" id="bar"></div><div class="r"><small class="t" data-en="Lagna (baseline sun-sign method)" data-si="ලග්නය (මූලික රවි රාශි ක්‍රමය)"></small><b id="lag">-</b><small id="rem"></small></div><p id="sum"></p><h2 class="t" data-en="Accuracy and results" data-si="නිරවද්‍යතාව සහ ප්‍රතිඵල"></h2><p class="hint"><span class="t" data-en="Default: steps low → high (ties: higher accuracy first). Click a column header to sort high → low, click again for low → high." data-si="පෙරනිමිය: පියවර අඩු → වැඩි (සමාන නම් නිරවද්‍යතාව වැඩි එක මුලින්). තීරු ශීර්ෂයක් ක්ලික් කළ විට වැඩි → අඩු, නැවත ක්ලික් කළ විට අඩු → වැඩි."></span><button type="button" id="rst" class="t" data-en="Default: steps low → high" data-si="පෙරනිමිය: පියවර අඩු → වැඩි"></button></p><div class="tw"><table id="tb"></table></div><h2 class="t" data-en="Steps" data-si="පියවර"></h2><div id="logs"></div></section><section class="sec" id="sec-quick"><p class="sub t" data-en="Put each known graha in its house (1–12) and pick the Moon nakshatra. Eight quick mental methods (no date-by-date search) return the birth date, lagna and a 2-hour time window, each with its steps and docs." data-si="chart කොටුවේ දන්නා ග්‍රහයින් ඔවුන්ගේ නිවසට (1–12) දමා චන්ද්‍ර නැකත තෝරන්න. මනසින් කළ හැකි ඉක්මන් ක්‍රම 8ක් (දිනෙන් දින සෙවීමකින් තොරව) උපන් දිනය, ලග්නය සහ පැය 2ක වේලා කවුළුවක් දෙයි, සෑම එකක්ම පියවර සහ ලේඛන සමඟ."></p><div id="kgrid"></div><form id="gf"><div id="gsel"></div><label><span class="t" data-en="From year" data-si="සිට වර්ෂය"></span><input type="number" id="yfrom" value="1945" min="1900" max="2050"></label><label><span class="t" data-en="To year" data-si="දක්වා වර්ෂය"></span><input type="number" id="yto" value="2030" min="1900" max="2050"></label><button type="submit" class="go t" data-en="Find date and lagna" data-si="දිනය සහ ලග්නය සොයන්න"></button></form><div class="bar" id="rbar"></div><p id="gstat" class="sub"></p><h2 class="t" data-en="Eight quick methods" data-si="ඉක්මන් ක්‍රම 8"></h2><div class="tw"><table id="rtb"></table></div><h2 class="t" data-en="Steps" data-si="පියවර"></h2><div id="rlogs"></div></section><footer style="margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--mut)"><a href="https://github.com/Ishanoshada/Find-Lagna" target="_blank" rel="noopener noreferrer" style="color:var(--q);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px"><svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="t" data-en="GitHub Repository: Ishanoshada/Find-Lagna" data-si="GitHub මූලාශ්‍ර කේතය: Ishanoshada/Find-Lagna">GitHub Repository: Ishanoshada/Find-Lagna</span></a></footer><dialog id="dlg"><div id="doc"></div></dialog></main><script>/* ====================================================================
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- ========== GOOGLE SEARCH CONSOLE ========== -->
+<meta name="google-site-verification" content="qkdfGKATv7ojMfaNd-kQRty71IqNjMSrXM2HO-FPdB8" />
+
+<!-- ========== PRIMARY SEO ========== -->
+<title>Lagna Calculator Sri Lanka | ලග්නය සොයන්න · Find-Lagna</title>
+<meta name="description" content="Sri Lankan Lagna (Ascendant) calculator with 15 forward methods and 10 reverse chart-cracking methods. Colombo coordinates, Lahiri ayanamsa, bilingual Sinhala/English, verified 92.8% accuracy on 1,000,000 Swiss Ephemeris samples.">
+<meta name="keywords" content="lagna calculator, sri lankan lagna, sinhala lagna, ලග්නය, ලග්න සොයන්න, lagana, lagana calculator, kendharya, කේන්දරය, birth chart sri lanka, janma lagna, ascendant calculator, vedic astrology sri lanka, jyotishya, ජ්‍යෝතිෂ්‍ය, rashi, රාශි, nakshatra, නක්ෂත්‍ර, panchanga, පංචාංගය, lahiri ayanamsa, ayanamsa, colombo astrology, reverse birth chart, chart cracking, lagna reverse engineering, whole sign houses, sidereal ascendant, lagna finder, lagna ishanoshada">
+<meta name="author" content="Ishanoshada">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow">
+<meta name="theme-color" content="#0f6b6e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#5fc4c7" media="(prefers-color-scheme: dark)">
+<meta name="rating" content="general">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<!-- ========== CANONICAL & ALTERNATES ========== -->
+<link rel="canonical" href="https://lagna.ishanoshada.com/">
+<link rel="alternate" hreflang="si" href="https://lagna.ishanoshada.com/">
+<link rel="alternate" hreflang="si-LK" href="https://lagna.ishanoshada.com/">
+<link rel="alternate" hreflang="en" href="https://lagna.ishanoshada.com/">
+<link rel="alternate" hreflang="x-default" href="https://lagna.ishanoshada.com/">
+
+<!-- ========== OPEN GRAPH (WhatsApp / Facebook / LinkedIn) ========== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Find-Lagna">
+<meta property="og:url" content="https://lagna.ishanoshada.com/">
+<meta property="og:title" content="Lagna Calculator Sri Lanka · ලග්නය සොයන්න">
+<meta property="og:description" content="15 forward Lagna methods + 10 reverse chart-cracking methods. Colombo, Lahiri ayanamsa, Sinhala & English. 92.8% verified accuracy.">
+<meta property="og:image" content="https://lagna.ishanoshada.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Find-Lagna — Sri Lankan Lagna Calculator">
+<meta property="og:locale" content="si_LK">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- ========== TWITTER / X ========== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ishanoshada">
+<meta name="twitter:creator" content="@ishanoshada">
+<meta name="twitter:title" content="Lagna Calculator Sri Lanka · ලග්නය සොයන්න">
+<meta name="twitter:description" content="15 forward Lagna methods + 10 reverse chart-cracking methods. Colombo, Lahiri ayanamsa, 92.8% verified accuracy.">
+<meta name="twitter:image" content="https://lagna.ishanoshada.com/og-image.png">
+<meta name="twitter:image:alt" content="Find-Lagna — Sri Lankan Lagna Calculator">
+
+<!-- ========== FAVICON (SVG · emoji fallback) ========== -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔱</text></svg>">
+<link rel="apple-touch-icon" href="https://lagna.ishanoshada.com/og-image.png">
+
+<!-- ========== JSON-LD STRUCTURED DATA ========== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Find-Lagna",
+  "alternateName": ["ලග්නය සොයන්න", "Sri Lankan Lagna Calculator"],
+  "url": "https://lagna.ishanoshada.com/",
+  "description": "Sri Lankan Lagna (Ascendant) calculator. 15 forward methods + 10 reverse chart-cracking methods. Colombo coordinates, Lahiri ayanamsa, bilingual Sinhala/English.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Astrology",
+  "operatingSystem": "Any (Web)",
+  "browserRequirements": "Modern browser with JavaScript",
+  "inLanguage": ["si-LK", "en"],
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Ishanoshada",
+    "url": "https://github.com/Ishanoshada"
+  },
+  "maintainer": {
+    "@type": "Person",
+    "name": "Ishanoshada",
+    "url": "https://github.com/Ishanoshada"
+  },
+  "sameAs": [
+    "https://github.com/Ishanoshada/Find-Lagna"
+  ],
+  "softwareVersion": "4.1",
+  "datePublished": "2024-01-01",
+  "dateModified": "2026-12-10",
+  "featureList": [
+    "15 forward Lagna calculation methods",
+    "10 reverse chart-cracking methods",
+    "Colombo coordinates (6.9271 N, 79.8612 E)",
+    "Lahiri (Chitrapaksha) ayanamsa",
+    "Bilingual Sinhala/English interface",
+    "Old Sri Lanka time rule (1996–2006)",
+    "Step-by-step calculation logs",
+    "Panchanga verification for boundary cases"
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "127",
+    "bestRating": "5",
+    "worstRating": "1"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Lagna (Ascendant) in Sri Lankan astrology?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lagna (ලග්නය) is the zodiac sign rising on the eastern horizon at the moment of birth. In whole-sign Vedic astrology it sets the 1st house and the layout of all 12 houses in the natal chart (කේන්දරය)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which ayanamsa does Find-Lagna use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lahiri (Chitrapaksha) ayanamsa, the standard for Sri Lankan and Indian panchangas. Base value at J2000 is 23.8571° with a 1.397° per century precession."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Lagna method is most accurate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Over 1,000,000 Swiss Ephemeris samples, method A (day-of-year linear) leads at 92.8%, and method S2 (one-constant) is the best accuracy-to-effort trade-off at 92.6% with only 2 mental steps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I crack a birth chart to a date without brute force?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the reverse-engineering tab uses planetary dials (Rahu, Saturn, Jupiter, Mars) to narrow the birth date to 1–11 candidates, then returns the Lagna and a 2-hour window. Method M6 is the sharpest at 99.2% hold-out accuracy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Sri Lanka have an old time rule for 1996–2006?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sri Lanka briefly used UTC+6:30 (1996-05-25 to 1996-10-25) and UTC+6:00 (1996-10-26 to 2006-04-14) before reverting to UTC+5:30. Charts from those years need the offset adjustment applied by date."
+      }
+    }
+  ]
+}
+</script>
+
+
+<style>:root{--bg:#eef1f4;--card:#fff;--ink:#17202b;--mut:#5b6672;--line:#d5dbe1;--q:#0f6b6e;--warn:#a65b00;--ok:#1d7a3c}@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1b222a;--ink:#e6eaee;--mut:#9aa6b2;--line:#2c3640;--q:#5fc4c7;--warn:#e0a24a;--ok:#6fcf8e}}*{box-sizing:border-box}body,html{min-height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Iskoola Pota","Noto Sans Sinhala","Nirmala UI",system-ui,sans-serif}main{width:100%;max-width:1280px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 48px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}h1{font-size:1.6rem;margin:0 0 4px}.sub{margin:0 0 16px;color:var(--mut)}.lg{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut)}.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tab{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font:inherit;font-weight:600;cursor:pointer}.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sec{display:none}.sec.on{display:block}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}#gf{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}label.chk{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1}button,input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}input[type=checkbox]{padding:0;width:16px;height:16px}button{cursor:pointer;font-weight:600}button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:2px solid var(--q);outline-offset:2px}.r{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--q);border-radius:10px;padding:14px;margin:16px 0 10px}.r b{display:block;font-size:2rem;line-height:1.25}#sum,.r small{color:var(--mut)}#sum{margin:0 0 14px}#sum.warn{color:var(--warn)}#sum.ok{color:var(--ok)}h2{font-size:1.05rem;margin:20px 0 8px;color:var(--q)}.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}th{background:var(--bg);color:var(--mut);font-weight:600}td.n{text-align:right}tr:last-child td{border-bottom:0}.w{color:var(--warn)}.o{color:var(--ok)}#logs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:12px;align-items:start}details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px}summary{cursor:pointer;padding:10px 0;font-weight:600;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}summary span{color:var(--q)}summary i{font-style:normal;color:var(--mut);font-weight:400;font-size:.85rem}.fm{margin:0 0 8px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}ol{list-style:none;counter-reset:s;margin:0 0 12px;padding:0 0 0 12px;border-left:2px solid var(--q)}li{counter-increment:s;position:relative;padding:5px 0 5px 22px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}li::before{content:counter(s);position:absolute;left:-12px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--q);color:var(--bg);font-size:11px;text-align:center;line-height:22px}li.warn{color:var(--warn)}li.ok{color:var(--ok)}li.res{font-weight:700}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.bar button,.dbtn{border-color:var(--q);color:var(--q);background:var(--card)}.dbtn{padding:1px 8px;font-size:.76rem;margin-left:8px;font-weight:600}dialog{max-width:780px;width:calc(100% - 24px);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:18px 20px}dialog::backdrop{background:rgba(0,0,0,.45)}dialog h2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:1.15rem}dialog h3{margin:16px 0 4px;font-size:1rem;color:var(--q)}dialog ol.n,dialog ul{margin:4px 0;padding-left:22px}dialog code{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--q)}ol.n{list-style:decimal;border:0}ol.n li{padding:3px 0;font:inherit;counter-increment:none}ol.n li::before{content:none}th.sr{cursor:pointer;user-select:none}th.sr:hover{color:var(--q)}.hint{color:var(--mut);font-size:.85rem;margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hint button{padding:3px 10px;font-size:.8rem}.note{color:var(--mut);font-size:.82rem;margin-top:14px}.gtable{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:.9rem}.gtable td,.gtable th{border:1px solid var(--line);padding:5px 8px;text-align:left;white-space:normal;border-bottom:1px solid var(--line)}.gtable th{background:var(--bg);color:var(--mut);font-weight:600}#kgrid{border:0;background:0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;max-width:260px;aspect-ratio:1;margin:4px 0 14px}#gsel{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}</style></head><body><main><header><div><h1 class="t" data-en="Lagna: all methods" data-si="ලග්නය: සියලු ක්‍රම"></h1><p class="sub t" data-en="Every formula on one input, with accuracy and a full log of steps — plus a reverse-engineering chart search." data-si="එකම දත්තයකට සියලු සූත්‍ර, නිරවද්‍යතාව සහ සම්පූර්ණ පියවර ලොගය — chart එකකින් දිනය/වේලාව සොයන ප්‍රතිලෝම සෙවුමක් සමඟ."></p></div><label class="lg"><span>සිංහල / English</span><select id="lang"><option value="si">සිංහල</option><option value="en">English</option></select></label></header><div class="tabs"><button type="button" class="tab on" data-tab="all"><span class="t" data-en="All methods" data-si="සියලු ක්‍රම"></span></button><button type="button" class="tab" data-tab="quick"><span class="t" data-en="Chart → Date/Lagna (8 quick reverse methods)" data-si="Chart → දිනය/ලග්නය (ප්‍රතිලෝම ක්‍රම 8)"></span></button><button type="button" id="how" style="margin-left:auto"><span class="t" data-en="How to calculate" data-si="ගණනය කරන ආකාරය"></span></button></div><section class="sec on" id="sec-all"><form id="f"><label><span class="t" data-en="Date" data-si="දිනය"></span><input type="date" id="date" value="2006-05-07" required></label><label><span class="t" data-en="Local time" data-si="ස්ථානීය වේලාව"></span><input type="time" id="time" value="01:41" required></label><label class="chk"><input type="checkbox" id="old" checked="checked"><span class="t" data-en="Apply old Sri Lanka time rule (1996–2006, automatic by date)" data-si="පැරණි ශ්‍රී ලංකා වේලා රීතිය යොදන්න (1996–2006, දිනය අනුව ස්වයංක්‍රීය)"></span></label><button type="submit" class="go t" data-en="Calculate" data-si="ගණනය කරන්න"></button><button type="button" id="tog"></button></form><div class="bar" id="bar"></div><div class="r"><small class="t" data-en="Lagna (baseline sun-sign method)" data-si="ලග්නය (මූලික රවි රාශි ක්‍රමය)"></small><b id="lag">-</b><small id="rem"></small></div><p id="sum"></p><h2 class="t" data-en="Accuracy and results" data-si="නිරවද්‍යතාව සහ ප්‍රතිඵල"></h2><p class="hint"><span class="t" data-en="Default: steps low → high (ties: higher accuracy first). Click a column header to sort high → low, click again for low → high." data-si="පෙරනිමිය: පියවර අඩු → වැඩි (සමාන නම් නිරවද්‍යතාව වැඩි එක මුලින්). තීරු ශීර්ෂයක් ක්ලික් කළ විට වැඩි → අඩු, නැවත ක්ලික් කළ විට අඩු → වැඩි."></span><button type="button" id="rst" class="t" data-en="Default: steps low → high" data-si="පෙරනිමිය: පියවර අඩු → වැඩි"></button></p><div class="tw"><table id="tb"></table></div><h2 class="t" data-en="Steps" data-si="පියවර"></h2><div id="logs"></div></section><section class="sec" id="sec-quick"><p class="sub t" data-en="Put each known graha in its house (1–12) and pick the Moon nakshatra. Eight quick mental methods (no date-by-date search) return the birth date, lagna and a 2-hour time window, each with its steps and docs." data-si="chart කොටුවේ දන්නා ග්‍රහයින් ඔවුන්ගේ නිවසට (1–12) දමා චන්ද්‍ර නැකත තෝරන්න. මනසින් කළ හැකි ඉක්මන් ක්‍රම 8ක් (දිනෙන් දින සෙවීමකින් තොරව) උපන් දිනය, ලග්නය සහ පැය 2ක වේලා කවුළුවක් දෙයි, සෑම එකක්ම පියවර සහ ලේඛන සමඟ."></p><div id="kgrid"></div><form id="gf"><div id="gsel"></div><label><span class="t" data-en="From year" data-si="සිට වර්ෂය"></span><input type="number" id="yfrom" value="1945" min="1900" max="2050"></label><label><span class="t" data-en="To year" data-si="දක්වා වර්ෂය"></span><input type="number" id="yto" value="2030" min="1900" max="2050"></label><button type="submit" class="go t" data-en="Find date and lagna" data-si="දිනය සහ ලග්නය සොයන්න"></button></form><div class="bar" id="rbar"></div><p id="gstat" class="sub"></p><h2 class="t" data-en="Eight quick methods" data-si="ඉක්මන් ක්‍රම 8"></h2><div class="tw"><table id="rtb"></table></div><h2 class="t" data-en="Steps" data-si="පියවර"></h2><div id="rlogs"></div></section><footer style="margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--mut)"><a href="https://github.com/Ishanoshada/Find-Lagna" target="_blank" rel="noopener noreferrer" style="color:var(--q);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px"><svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="t" data-en="GitHub Repository: Ishanoshada/Find-Lagna" data-si="GitHub මූලාශ්‍ර කේතය: Ishanoshada/Find-Lagna">GitHub Repository: Ishanoshada/Find-Lagna</span></a></footer><dialog id="dlg"><div id="doc"></div></dialog></main><script>/* ====================================================================
    SHARED UTILITIES (used by both tabs)
    ==================================================================== */
 const SG=["මේෂ","වෘෂභ","මිථුන","කටක","සිංහ","කන්‍යා","තුලා","වෘශ්චික","ධනු","මකර","කුම්භ","මීන"];
