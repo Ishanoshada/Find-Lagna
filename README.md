@@ -1,7 +1,7 @@
-# 🔱 Find-Lagna V4.1
+# 🔱 Find-Lagna V4.2
 
 
-A quick Sri Lankan Lagna (Ascendant) calculator featuring **15 forward calculation methods** and **10 reverse-engineering methods** to crack a chart back to its birth date and time. Complete with step-by-step logs, smart error correction, bilingual (සිංහල / English) support, and a verified accuracy report on 1,000,000 random samples checked against the Swiss Ephemeris.
+A quick Sri Lankan Lagna (Ascendant) calculator featuring **15 forward calculation methods**, **10 reverse-engineering methods** to crack a chart back to its birth date, and a **Lagna + Date time-window finder**. Complete with step-by-step logs, smart error correction, bilingual (සිංහල / English) support, and a verified accuracy report on 1,000,000 random samples checked against the Swiss Ephemeris.
 
 
 
@@ -121,6 +121,9 @@ Sorted by measured accuracy, high to low. Ties broken by fewer steps, then lower
 Nakshatra to calculate the exact birth date, lagna, and a 2-hour time window.
 
 ### ✨ New in Reverse Engineering:
+- **Automatic High-to-Low Sorting:** Method results automatically sort by Ephemeris Check accuracy ratio (`ok/n`, e.g., 9/9 → 8/9 → 7/9) by default.
+- **Year-Month Date Display:** Candidate dates display in clean `YYYY.MM` format.
+- **Extended Year Range:** Default year search range configured to **2030**.
 - **Mars Dials Added:** Methods M6–M8 and M10 use Mars to narrow the candidate dates.
 - **Round-Number Dials (M9, M10):** Simplified degrees (e.g. 332°, 191.4°) make mental calculation faster.
 - **Compact Steps:** Merged steps for the "Quick" methods speed up the mental math.
@@ -140,6 +143,17 @@ Nakshatra to calculate the exact birth date, lagna, and a 2-hour time window.
 | **M8**  | **Rahu + Mars**                    | **2 dials (sharper than M5)**              | **99.2 %**          | **3.4**        |
 | **M9**  | **Quick-3 (Round numbers)**        | **Rahu + Saturn + Jupiter**                | **97.3 %**          | **6.6**        |
 | **M10** | **Quick-4 (Round numbers)**        | **Rahu + Saturn + Jupiter + Mars**         | **97.3 %**          | **3.1**        |
+
+
+
+---
+
+## ⏱️ Part 3: Lagna + Date → Time Window Finder
+
+A dedicated tool tab (`Lagna + Date → Time`) to quickly find the matching 2-hour birth time window when the **Lagna** and **Birth Date** are known:
+- **Input:** Select Lagna (1 of 12 Rashi) and Birth Date.
+- **Output:** Returns the exact 2-hour birth time window (e.g., `12:55 – 14:54`). If Lagna equals the Sun sign, returns both morning and night time windows.
+- **Time Rule Integration:** Automatically accounts for Sri Lanka's historical daylight/time offset rules (1996–2006).
 
 
 
