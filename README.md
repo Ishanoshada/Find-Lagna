@@ -86,7 +86,7 @@ Sorted by measured accuracy, high to low. Ties broken by fewer steps, then lower
 - Worst silent failures: **F2 (0.4%)**, then **B / Page / D15 (0.3%)**. Lowest across S2, S3, E3, E3t, D1, D5, D10, A, C (0.1–0.2%).
 
 ### Failure shape
-Errors are almost symmetric only for S2, S3, E3, C (off+1 ≈ off−1, ~3.6% each). The coarse methods lean heavily to **off+1** (one sign too late): S2b 10.6% vs 0.8%, H2 14.4% vs 2.6%, F2 8.3% vs 6.1%. Worst months are consistently **Feb, Mar, May, Jan** (5–19% fail depending on method), because Sun entry dates are uneven and the coarser formulas overshoot there.
+##### Errors are almost symmetric only for S2, S3, E3, C (off+1 ≈ off−1, ~3.6% each). The coarse methods lean heavily to **off+1** (one sign too late): S2b 10.6% vs 0.8%, H2 14.4% vs 2.6%, F2 8.3% vs 6.1%. Worst months are consistently **Feb, Mar, May, Jan** (5–19% fail depending on method), because Sun entry dates are uneven and the coarser formulas overshoot there.
 ---
 
 ## 🕵️ Part 2: Reverse Engineering (Chart → Date & Lagna)
