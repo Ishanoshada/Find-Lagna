@@ -54,23 +54,25 @@ Dataset: **1,000,000 samples, 1975–2024, seed 42, old Sri Lanka rule ON**, gen
 
 Lagna spread across the 12 signs (78,226 Mesha … 72,809 Meena) is close to uniform, so the sample is not biased toward any sign. Cross-check against the built-in formula: **max difference 0.0051° (0.02 min)**, lagna sign differs in **136 of 1,000,000 (0.014%)**, so the ephemeris is effectively exact for sign-level work.
 
-| ID | Steps | Claimed | Measured | 95% CI | Δ | Miss>15 | Flagged | Caught | Silent |
-|----|-------|---------|----------|--------|---|---------|---------|--------|--------|
-| S2  | 2 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 32% | 98% | 0.2% |
-| S2b | 2 | 88.3% | 88.6% | 88.5–88.7 | +0.3 | 2.6% | 49% | 99% | 0.1% |
-| F2  | 2 | 86.3% | 85.6% | 85.5–85.7 | −0.7 | 5.0% | 58% | 97% | 0.4% |
-| H2  | 2 | 83.0% | 83.0% | 82.9–83.1 | +0.0 | 7.3% | 76% | 99% | 0.2% |
-| S3  | 3 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 32% | 98% | 0.2% |
-| E3  | 3 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 34% | 98% | 0.1% |
-| E3t | 3 | 92.5% | 92.4% | 92.4–92.5 | −0.1 | 0.8% | 34% | 98% | 0.1% |
-| D1  | 4 | 92.8% | 92.7% | 92.7–92.8 | −0.1 | 0.7% | 32% | 98% | 0.1% |
-| D5  | 4 | 92.6% | 92.7% | 92.6–92.7 | +0.1 | 0.7% | 32% | 99% | 0.1% |
-| C   | 4 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 32% | 98% | 0.2% |
-| D10 | 4 | 92.3% | 92.4% | 92.3–92.4 | +0.1 | 0.8% | 33% | 98% | 0.1% |
-| D15 | 4 | 92.1% | 92.3% | 92.2–92.3 | +0.2 | 0.9% | 32% | 96% | 0.3% |
-| A   | 5 | 92.8% | 92.8% | 92.8–92.9 | +0.0 | 0.6% | 32% | 99% | 0.1% |
-| B   | 5 | 92.6% | 92.4% | 92.3–92.4 | −0.2 | 0.8% | 30% | 96% | 0.3% |
-| Page| 6 | 90.8% | 90.9% | 90.9–91.0 | +0.1 | 1.6% | 41% | 96% | 0.3% |
+Sorted by measured accuracy, high to low. Ties broken by fewer steps, then lower silent %.
+
+| Rank | ID | Steps | Claimed | Measured | 95% CI | Δ | Miss>15 | Flagged | Caught | Silent |
+|------|----|-------|---------|----------|--------|---|---------|---------|--------|--------|
+| 1 | A   | 5 | 92.8% | 92.8% | 92.8–92.9 | +0.0 | 0.6% | 32% | 99% | 0.1% |
+| 2 | D1  | 4 | 92.8% | 92.7% | 92.7–92.8 | −0.1 | 0.7% | 32% | 98% | 0.1% |
+| 2 | D5  | 4 | 92.6% | 92.7% | 92.6–92.7 | +0.1 | 0.7% | 32% | 99% | 0.1% |
+| 4 | S2  | 2 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 32% | 98% | 0.2% |
+| 4 | S3  | 3 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 32% | 98% | 0.2% |
+| 4 | E3  | 3 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 34% | 98% | 0.1% |
+| 4 | C   | 4 | 92.6% | 92.6% | 92.5–92.6 | −0.0 | 0.7% | 32% | 98% | 0.2% |
+| 8 | E3t | 3 | 92.5% | 92.4% | 92.4–92.5 | −0.1 | 0.8% | 34% | 98% | 0.1% |
+| 8 | D10 | 4 | 92.3% | 92.4% | 92.3–92.4 | +0.1 | 0.8% | 33% | 98% | 0.1% |
+| 8 | B   | 5 | 92.6% | 92.4% | 92.3–92.4 | −0.2 | 0.8% | 30% | 96% | 0.3% |
+| 11 | D15 | 4 | 92.1% | 92.3% | 92.2–92.3 | +0.2 | 0.9% | 32% | 96% | 0.3% |
+| 12 | Page | 6 | 90.8% | 90.9% | 90.9–91.0 | +0.1 | 1.6% | 41% | 96% | 0.3% |
+| 13 | S2b | 2 | 88.3% | 88.6% | 88.5–88.7 | +0.3 | 2.6% | 49% | 99% | 0.1% |
+| 14 | F2  | 2 | 86.3% | 85.6% | 85.5–85.7 | −0.7 | 5.0% | 58% | 97% | 0.4% |
+| 15 | H2  | 2 | 83.0% | 83.0% | 82.9–83.1 | +0.0 | 7.3% | 76% | 99% | 0.2% |
 
 **Column meanings**
 - **Flagged**: % of samples the page tells you to verify (remainder near a sign boundary)
@@ -80,12 +82,11 @@ Lagna spread across the 12 signs (78,226 Mesha … 72,809 Meena) is close to uni
 **Headline numbers**
 - All 15 methods together: **91.1%** over 15,000,000 answers.
 - All 15 agree on **70.3%** of samples; when they agree, the answer is right **98.2%** of the time.
-- Most accurate: **A (92.8%)**. Fewest steps with 90%+: **S2 (2 steps, 92.6%)**.
+- Most accurate: **A (92.8%)**. Best accuracy-to-effort: **S2 (92.6%, 2 steps)**. Fewest steps with 90%+: **S2**.
 - Worst silent failures: **F2 (0.4%)**, then **B / Page / D15 (0.3%)**. Lowest across S2, S3, E3, E3t, D1, D5, D10, A, C (0.1–0.2%).
 
 ### Failure shape
 Errors are almost symmetric only for S2, S3, E3, C (off+1 ≈ off−1, ~3.6% each). The coarse methods lean heavily to **off+1** (one sign too late): S2b 10.6% vs 0.8%, H2 14.4% vs 2.6%, F2 8.3% vs 6.1%. Worst months are consistently **Feb, Mar, May, Jan** (5–19% fail depending on method), because Sun entry dates are uneven and the coarser formulas overshoot there.
-
 ---
 
 ## 🕵️ Part 2: Reverse Engineering (Chart → Date & Lagna)
