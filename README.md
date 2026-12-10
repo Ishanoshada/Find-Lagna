@@ -89,29 +89,51 @@ Sorted by measured accuracy, high to low. Ties broken by fewer steps, then lower
 ##### Errors are almost symmetric only for S2, S3, E3, C (off+1 ≈ off−1, ~3.6% each). The coarse methods lean heavily to **off+1** (one sign too late): S2b 10.6% vs 0.8%, H2 14.4% vs 2.6%, F2 8.3% vs 6.1%. Worst months are consistently **Feb, Mar, May, Jan** (5–19% fail depending on method), because Sun entry dates are uneven and the coarser formulas overshoot there.
 ---
 
+
+
+
+
+# Why it says 24.7 % (and not 99 %)
+
+The problem isn't the methods, it's the **sampling rate**. Your cache has **4 clock samples per day** (00:00, 06:00, 12:00, 18:00). The ascendant spends only ~2 h in each sign. So for ~¾ of charts, the truth lagna window **never coincides** with any of your 4 samples — the search literally can't see the truth. `in_set = 24.7 %` is that ¼ of charts where a sample happened to fall inside the truth window.
+
+Fix — one line:
+
+```python
+TIME_HOURS = tuple(range(24))     # was (0, 6, 12, 18)
+```
+
+Then re-run. `in_set` will climb toward **~99 %** (matches the README) and `|C|` will scale up by ~6×, which is expected — the browser method walks **every minute**, not every 6 h, so the browser's `|C|` is *lower*, not higher, than any fixed-time cache.
+
+---
+
 ## 🕵️ Part 2: Reverse Engineering (Chart → Date & Lagna)
 
-**"Cracking" a chart without brute force.** Enter the planetary houses and Moon Nakshatra to calculate the exact birth date, lagna, and a 2-hour time window.
+**"Cracking" a chart without brute force.** Enter the planetary houses and Moon
+Nakshatra to calculate the exact birth date, lagna, and a 2-hour time window.
 
 ### ✨ New in Reverse Engineering:
-- **Mars Dials Added:** Methods M6–M8 and M10 now use Mars to drastically narrow down the candidate dates.
-- **Round-Number Dials (M9, M10):** Simplified degrees (e.g., 332°, 191.4°) make mental calculation even faster.
-- **Compact Steps:** The app merges steps (e.g., Step 1 & 2 combined) for the "Quick" methods to speed up your mental math.
-- **Smart Nakshatra Check:** If your entered Nakshatra doesn't match the Moon house, the app automatically detects it, tells you which Nakshatras *actually* fit, and solves the date without it.
+- **Mars Dials Added:** Methods M6–M8 and M10 use Mars to narrow the candidate dates.
+- **Round-Number Dials (M9, M10):** Simplified degrees (e.g. 332°, 191.4°) make mental calculation faster.
+- **Compact Steps:** Merged steps for the "Quick" methods speed up the mental math.
+- **Smart Nakshatra Check:** If your entered Nakshatra doesn't match the Moon house, the app detects it, tells you which Nakshatras *actually* fit, and solves the date without it.
 
 ### Reverse Methods
-| ID | Method | Planets Used (Dials) | Accuracy (Hold-out) | Avg Dates Left |
-|----|--------|----------------------|---------------------|----------------|
-| M1 | Jupiter + Saturn + Rahu | 3 slow planets | 99.0% | 2.2 |
-| M2 | Saturn + Rahu | 2 slow planets | 98.8% | 3.4 |
-| M3 | Jupiter + Rahu | 2 slow planets | 98.8% | 3.5 |
-| M4 | Jupiter + Saturn (No Rahu) | 2 slow planets | 99.6% | 8.2 |
-| M5 | Rahu only (Fastest) | 1 slow planet | 98.8% | 11.0 |
-| **M6** | **Jupiter + Saturn + Rahu + Mars** | **4 dials (fewest dates)** | **99.2%** | **1.0** |
-| **M7** | **Saturn + Rahu + Mars** | **3 dials** | **99.2%** | **1.4** |
-| **M8** | **Rahu + Mars** | **2 dials (sharper than M5)** | **99.2%** | **3.4** |
-| **M9** | **Quick-3 (Round numbers)** | **Rahu + Saturn + Jupiter** | **97.3%** | **6.6** |
-| **M10** | **Quick-4 (Round numbers)** | **Rahu + Saturn + Jupiter + Mars** | **97.3%** | **3.1** |
+
+| ID  | Method                              | Planets (Dials)                                 | Accuracy (Hold-out) | Avg Dates Left |
+|-----|-------------------------------------|-------------------------------------------------|---------------------|----------------|
+| M1  | Jupiter + Saturn + Rahu             | 3 slow planets                                  | 99.0 %              | 2.2            |
+| M2  | Saturn + Rahu                       | 2 slow planets                                  | 98.8 %              | 3.4            |
+| M3  | Jupiter + Rahu                      | 2 slow planets                                  | 98.8 %              | 3.5            |
+| M4  | Jupiter + Saturn (No Rahu)          | 2 slow planets                                  | 99.6 %              | 8.2            |
+| M5  | Rahu only (Fastest)                 | 1 slow planet                                   | 98.8 %              | 11.0           |
+| **M6**  | **Jupiter + Saturn + Rahu + Mars** | **4 dials (fewest dates)**                 | **99.2 %**          | **1.0**        |
+| **M7**  | **Saturn + Rahu + Mars**           | **3 dials**                                | **99.2 %**          | **1.4**        |
+| **M8**  | **Rahu + Mars**                    | **2 dials (sharper than M5)**              | **99.2 %**          | **3.4**        |
+| **M9**  | **Quick-3 (Round numbers)**        | **Rahu + Saturn + Jupiter**                | **97.3 %**          | **6.6**        |
+| **M10** | **Quick-4 (Round numbers)**        | **Rahu + Saturn + Jupiter + Mars**         | **97.3 %**          | **3.1**        |
+
+
 
 ---
 
