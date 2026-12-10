@@ -1,8 +1,35 @@
 # 🔱 Find-Lagna V4.1
 
+
 A quick Sri Lankan Lagna (Ascendant) calculator featuring **15 forward calculation methods** and **10 reverse-engineering methods** to crack a chart back to its birth date and time. Complete with step-by-step logs, smart error correction, bilingual (සිංහල / English) support, and a verified accuracy report on 1,000,000 random samples checked against the Swiss Ephemeris.
 
+
+
+> **English** — With prolonged practice, these short methods let you compute the
+> lagna - and even reverse-engineer a birth date and time from a chart - in
+> seconds, using nothing but your own mind. Some people point to those who do
+> this kind of pure mental arithmetic as having **psychic abilities**, but these
+> are *learned skills* that practice can build. There may also be other instant
+> methods that exist beyond the ones listed here.
+>
+> **සිංහල** — මේ කෙටි ක්‍රම දිගු කාලයක් පුහුණු වීමෙන්, ඉතා අඩු කාලයක් තුළ
+> **මනස පමණක්** භාවිතා කරමින් ලග්නය සොයා ගැනීමටත්, කේන්දරය (chart) අනුව
+> **උපන් දිනය හා වේලාව reverse-engineer** කිරීමටත් හැකිය. සමහරු මෙවැනි
+> ගණිතය මනසින්ම කරන අයට **අධිමානසික හැකියාවන්** ඇතැයි කියති; නමුත් ඒවා
+> පුහුණුවෙන් ලබා ගත හැකි **කුසලතා** පමණි. මේ ක්‍රමවලින් ඔබ්බට ගිය තවත්
+> **ක්ෂණික ක්‍රම** ද පැවතිය හැක.
+
+> **⭐ Recommended** — If you want to start somewhere, try **S2 (one-constant, 2 steps)**
+> for forward calculation and **M9 (Quick-3, rounded numbers)** for reverse chart
+> cracking — the highest accuracy you can reach with the fewest mental steps.
+>
+> **⭐ නිර්දේශය** — කොහෙන් හෝ පටන් ගන්නවා නම්, forward ගණනයට
+> **S2 (තනි-නියත, පියවර 2)** ද, කේන්දරය reverse කිරීමට **M9 (වේගවත්-3, වටකුරු අංක)** ද
+> උත්සාහ කරන්න — අඩුම මානසික පියවරවලින් ලබා ගත හැකි ඉහළම නිරවද්‍යතාව මේවාය.
+
 🌐 **Live:** [https://lagna.ishanoshada.com/](https://lagna.ishanoshada.com/)
+
+
 
 ---
 
